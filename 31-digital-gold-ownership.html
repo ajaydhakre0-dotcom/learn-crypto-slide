@@ -1,0 +1,1183 @@
+
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>31 - Digital Gold Ownership | Learn Crypto Academy</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Noto+Sans+Devanagari:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+html,body{
+  width:100%;
+  height:100%;
+  overflow:hidden;
+  background:#03050a;
+  color:#fff;
+  font-family:'Noto Sans Devanagari',sans-serif;
+}
+
+#stage{
+  position:fixed;
+  inset:0;
+  z-index:0;
+}
+
+canvas{
+  display:block;
+}
+
+.shade{
+  position:fixed;
+  inset:0;
+  z-index:1;
+  pointer-events:none;
+  background:
+    linear-gradient(90deg,
+      rgba(0,0,0,.97) 0%,
+      rgba(0,0,0,.91) 36%,
+      rgba(0,0,0,.32) 68%,
+      rgba(0,0,0,.12) 100%),
+    radial-gradient(ellipse,
+      transparent 25%,
+      rgba(0,0,0,.5) 100%);
+}
+
+.top{
+  position:fixed;
+  top:22px;
+  left:4%;
+  z-index:5;
+  color:#dfb967;
+  font:700 12px Arial;
+  letter-spacing:4px;
+}
+
+.copy{
+  position:fixed;
+  left:4%;
+  top:16%;
+  width:43%;
+  z-index:5;
+}
+
+.eyebrow{
+  color:#e8bd67;
+  font-size:13px;
+  font-weight:800;
+  letter-spacing:3px;
+  margin-bottom:16px;
+}
+
+h1{
+  font-size:clamp(42px,4.6vw,72px);
+  line-height:1.13;
+  font-weight:900;
+  text-shadow:0 5px 30px #000;
+}
+
+h1 span{
+  color:#e9bd62;
+}
+
+.desc{
+  margin-top:20px;
+  max-width:570px;
+  font-size:clamp(14px,1.2vw,17px);
+  line-height:1.9;
+  color:#ddd;
+}
+
+.features{
+  margin-top:25px;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:15px;
+  max-width:560px;
+}
+
+.feature{
+  border-left:2px solid #b98c45;
+  padding:5px 0 5px 12px;
+}
+
+.feature strong{
+  display:block;
+  color:#f0cc7c;
+  font-size:12px;
+  margin-bottom:5px;
+}
+
+.feature small{
+  display:block;
+  color:#aaa;
+  font-size:11px;
+  line-height:1.7;
+}
+
+.statement{
+  margin-top:22px;
+  color:#f0cb7c;
+  font-size:12px;
+  font-weight:800;
+  letter-spacing:1px;
+  line-height:1.8;
+}
+
+.scene-label{
+  position:fixed;
+  right:4%;
+  top:8%;
+  z-index:5;
+  font:16px Anton,Arial;
+  letter-spacing:4px;
+  color:#d9b66d;
+}
+
+.footer{
+  position:fixed;
+  bottom:22px;
+  left:4%;
+  right:4%;
+  z-index:5;
+  display:flex;
+  justify-content:space-between;
+  color:#999;
+  font:10px Arial;
+  letter-spacing:2px;
+}
+
+.controls{
+  position:fixed;
+  right:25px;
+  bottom:18px;
+  z-index:20;
+  display:flex;
+  gap:8px;
+}
+
+button{
+  background:#121722;
+  color:#f5d48b;
+  border:1px solid #9e8149;
+  padding:10px 15px;
+  cursor:pointer;
+  font-size:12px;
+  border-radius:25px;
+}
+
+button:hover{
+  background:#51401f;
+}
+
+@media(max-width:700px){
+  .copy{
+    top:13%;
+    width:66%;
+  }
+
+  h1{
+    font-size:34px;
+  }
+
+  .desc{
+    font-size:12px;
+    line-height:1.7;
+  }
+
+  .features{
+    gap:9px;
+  }
+
+  .feature strong{
+    font-size:10px;
+  }
+
+  .feature small{
+    font-size:9px;
+  }
+
+  .statement{
+    font-size:9px;
+  }
+
+  .scene-label{
+    font-size:9px;
+  }
+
+  .footer{
+    font-size:8px;
+  }
+}
+</style>
+
+<script type="importmap">
+{
+  "imports":{
+    "three":"https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js",
+    "three/addons/":"https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/"
+  }
+}
+</script>
+</head>
+
+<body>
+
+<div id="stage"></div>
+<div class="shade"></div>
+
+<div class="top">
+  LEARN CRYPTO ACADEMY / ANUBIS DOCUMENTARY
+</div>
+
+<div class="scene-label">
+  WHO OWNS THE DIGITAL GOLD?
+</div>
+
+<!-- LEFT CONTENT -->
+
+<section class="copy">
+
+  <div class="eyebrow">
+    31 — THE DIGITAL OWNERSHIP REVOLUTION
+  </div>
+
+  <h1>
+    DIGITAL GOLD<br>
+    <span>OWNERSHIP</span><br>
+    अब सोना डिजिटल भी!
+  </h1>
+
+  <p class="desc">
+    पहले सोने का मालिक बनने के लिए Physical Gold खरीदना पड़ता था।
+    लेकिन Tokenization की मदद से किसी गोल्ड एसेट से जुड़े
+    डिजिटल अधिकार Blockchain पर रिकॉर्ड किए जा सकते हैं।
+    अब Ownership को डिजिटल रूप में प्रदर्शित और ट्रांसफर करना संभव है।
+  </p>
+
+  <div class="features">
+
+    <div class="feature">
+      <strong>01. DIGITAL TOKEN</strong>
+      <small>
+        Gold Asset से जुड़े अधिकारों का डिजिटल प्रतिनिधित्व।
+      </small>
+    </div>
+
+    <div class="feature">
+      <strong>02. WALLET OWNERSHIP</strong>
+      <small>
+        डिजिटल टोकन को Crypto Wallet में रखा जा सकता है।
+      </small>
+    </div>
+
+    <div class="feature">
+      <strong>03. BLOCKCHAIN RECORD</strong>
+      <small>
+        Ownership और Transfer का रिकॉर्ड नेटवर्क पर दर्ज हो सकता है।
+      </small>
+    </div>
+
+    <div class="feature">
+      <strong>04. DIGITAL TRANSFER</strong>
+      <small>
+        नेटवर्क की शर्तों के अनुसार डिजिटल टोकन ट्रांसफर हो सकता है।
+      </small>
+    </div>
+
+  </div>
+
+  <div class="statement">
+    PHYSICAL ASSET → DIGITAL TOKEN → WALLET OWNERSHIP
+  </div>
+
+</section>
+
+
+<!-- FOOTER -->
+
+<div class="footer">
+  <span>LEARN CRYPTO ACADEMY / DIGITAL GOLD</span>
+  <span>31 / 40</span>
+</div>
+
+
+<div class="controls">
+  <button id="replay">↻ REPLAY</button>
+  <button id="pause">Ⅱ PAUSE</button>
+</div>
+
+
+<!-- VOICE OVER SCRIPT -->
+
+<script type="text/plain" id="voiceover">
+सोचिए, आपके पास सोने की एक ईंट है।
+
+पहले इस सोने को खरीदने, सुरक्षित रखने और
+एक स्थान से दूसरे स्थान पर ले जाने की प्रक्रिया
+भौतिक रूप से करनी पड़ती थी।
+
+लेकिन Blockchain और Tokenization की तकनीक
+इस प्रक्रिया को डिजिटल रूप दे सकती है।
+
+किसी पात्र गोल्ड एसेट से जुड़े अधिकारों का
+डिजिटल टोकन बनाया जा सकता है।
+
+यह टोकन डिजिटल Wallet में रखा जा सकता है।
+Blockchain पर इसके ट्रांसफर और रिकॉर्ड को
+सत्यापित किया जा सकता है।
+
+लेकिन एक महत्वपूर्ण बात याद रखिए:
+टोकन रखने का मतलब अपने आप असली सोने का
+कानूनी मालिक बन जाना नहीं है।
+
+इसके लिए Issuer, Custody, Redemption और
+Token के कानूनी अधिकारों को समझना जरूरी है।
+</script>
+
+
+<!-- THREE.JS -->
+
+<script type="module">
+
+import * as THREE from 'three';
+
+import {
+  RoomEnvironment
+} from 'three/addons/environments/RoomEnvironment.js';
+
+import {
+  EffectComposer
+} from 'three/addons/postprocessing/EffectComposer.js';
+
+import {
+  RenderPass
+} from 'three/addons/postprocessing/RenderPass.js';
+
+import {
+  UnrealBloomPass
+} from 'three/addons/postprocessing/UnrealBloomPass.js';
+
+import gsap from 'https://cdn.jsdelivr.net/npm/gsap@3.14.2/index.js';
+
+
+// =====================================
+// SCENE
+// =====================================
+
+const scene = new THREE.Scene();
+
+scene.background = new THREE.Color(0x03050a);
+
+scene.fog = new THREE.FogExp2(
+  0x03050a,
+  .025
+);
+
+
+// =====================================
+// CAMERA
+// =====================================
+
+const camera = new THREE.PerspectiveCamera(
+  38,
+  innerWidth/innerHeight,
+  .1,
+  100
+);
+
+camera.position.set(0,5,18);
+
+camera.lookAt(2,0,0);
+
+
+// =====================================
+// RENDERER
+// =====================================
+
+const renderer = new THREE.WebGLRenderer({
+  antialias:true
+});
+
+renderer.setSize(innerWidth,innerHeight);
+
+renderer.setPixelRatio(
+  Math.min(devicePixelRatio,2)
+);
+
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+
+renderer.toneMappingExposure = 1.4;
+
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+
+document.getElementById('stage').appendChild(renderer.domElement);
+
+
+// =====================================
+// ENVIRONMENT
+// =====================================
+
+const pmrem = new THREE.PMREMGenerator(renderer);
+
+scene.environment = pmrem.fromScene(
+  new RoomEnvironment(),
+  .04
+).texture;
+
+
+// =====================================
+// LIGHTS
+// =====================================
+
+scene.add(
+  new THREE.AmbientLight(0xffffff,.65)
+);
+
+const goldLight = new THREE.SpotLight(
+  0xffd47c,
+  260
+);
+
+goldLight.position.set(2,9,7);
+
+goldLight.angle=.65;
+
+goldLight.penumbra=.8;
+
+scene.add(goldLight);
+
+
+const blueLight = new THREE.PointLight(
+  0x1677ff,
+  160,
+  30
+);
+
+blueLight.position.set(5,2,-3);
+
+scene.add(blueLight);
+
+
+const purpleLight = new THREE.PointLight(
+  0x853fff,
+  110,
+  25
+);
+
+purpleLight.position.set(-4,3,1);
+
+scene.add(purpleLight);
+
+
+// =====================================
+// MATERIALS
+// =====================================
+
+const goldMaterial = new THREE.MeshPhysicalMaterial({
+  color:0xe8ad30,
+  metalness:1,
+  roughness:.19,
+  clearcoat:1,
+  clearcoatRoughness:.15
+});
+
+const goldBright = new THREE.MeshPhysicalMaterial({
+  color:0xffd978,
+  metalness:1,
+  roughness:.12,
+  emissive:0x593000,
+  emissiveIntensity:.35
+});
+
+const darkMaterial = new THREE.MeshStandardMaterial({
+  color:0x101827,
+  metalness:.85,
+  roughness:.25
+});
+
+const blueMaterial = new THREE.MeshPhysicalMaterial({
+  color:0x1454a1,
+  metalness:.7,
+  roughness:.2,
+  emissive:0x062c77,
+  emissiveIntensity:.35
+});
+
+
+// =====================================
+// FLOOR
+// =====================================
+
+const floor = new THREE.Mesh(
+  new THREE.PlaneGeometry(100,100),
+  new THREE.MeshStandardMaterial({
+    color:0x070b13,
+    metalness:.6,
+    roughness:.35
+  })
+);
+
+floor.rotation.x=-Math.PI/2;
+
+floor.position.y=-2.2;
+
+scene.add(floor);
+
+
+// =====================================
+// GOLD BAR
+// =====================================
+
+const goldGroup = new THREE.Group();
+
+scene.add(goldGroup);
+
+goldGroup.position.set(1.1,-.4,0);
+
+
+const barGeometry = new THREE.BoxGeometry(
+  2.5,.8,1.2
+);
+
+const bar = new THREE.Mesh(
+  barGeometry,
+  goldMaterial
+);
+
+bar.scale.set(1,.78,.85);
+
+goldGroup.add(bar);
+
+
+// GOLD BAR TOP SURFACE
+
+const barTop = new THREE.Mesh(
+  new THREE.BoxGeometry(2.05,.035,.85),
+  goldBright
+);
+
+barTop.position.y=.33;
+
+goldGroup.add(barTop);
+
+
+// GOLD BAR TEXT
+
+function createTextTexture(text){
+
+  const canvas=document.createElement('canvas');
+
+  canvas.width=512;
+
+  canvas.height=256;
+
+  const ctx=canvas.getContext('2d');
+
+  ctx.fillStyle='#54300a';
+
+  ctx.font='bold 55px Arial';
+
+  ctx.textAlign='center';
+
+  ctx.fillText(text,256,125);
+
+  ctx.font='bold 25px Arial';
+
+  ctx.fillText('DIGITAL ASSET',256,175);
+
+  const texture=new THREE.CanvasTexture(canvas);
+
+  texture.colorSpace=THREE.SRGBColorSpace;
+
+  return texture;
+
+}
+
+const barText = new THREE.Mesh(
+  new THREE.PlaneGeometry(1.65,.7),
+  new THREE.MeshBasicMaterial({
+    map:createTextTexture('GOLD'),
+    transparent:true
+  })
+);
+
+barText.rotation.x=-Math.PI/2;
+
+barText.position.set(0,.37,0);
+
+goldGroup.add(barText);
+
+
+// =====================================
+// DIGITAL TOKEN
+// =====================================
+
+const tokenGroup = new THREE.Group();
+
+scene.add(tokenGroup);
+
+tokenGroup.position.set(4.7,.4,0);
+
+
+const tokenBody = new THREE.Mesh(
+  new THREE.CylinderGeometry(
+    .95,.95,.22,96
+  ),
+  goldBright
+);
+
+tokenBody.rotation.x=Math.PI/2;
+
+tokenGroup.add(tokenBody);
+
+
+const tokenFace = new THREE.Mesh(
+  new THREE.CylinderGeometry(
+    .77,.77,.23,96
+  ),
+  darkMaterial
+);
+
+tokenFace.rotation.x=Math.PI/2;
+
+tokenFace.position.z=.01;
+
+tokenGroup.add(tokenFace);
+
+
+const tokenRing = new THREE.Mesh(
+  new THREE.TorusGeometry(.83,.035,12,96),
+  goldBright
+);
+
+tokenRing.rotation.x=Math.PI/2;
+
+tokenGroup.add(tokenRing);
+
+
+// TOKEN SYMBOL
+
+const tokenCanvas=document.createElement('canvas');
+
+tokenCanvas.width=512;
+
+tokenCanvas.height=512;
+
+const tokenCtx=tokenCanvas.getContext('2d');
+
+tokenCtx.fillStyle='#f7d88a';
+
+tokenCtx.font='bold 230px Arial';
+
+tokenCtx.textAlign='center';
+
+tokenCtx.textBaseline='middle';
+
+tokenCtx.fillText('G',256,240);
+
+tokenCtx.font='bold 43px Arial';
+
+tokenCtx.fillText('GOLD TOKEN',256,405);
+
+const tokenTexture=new THREE.CanvasTexture(tokenCanvas);
+
+tokenTexture.colorSpace=THREE.SRGBColorSpace;
+
+const tokenSymbol=new THREE.Mesh(
+  new THREE.PlaneGeometry(1.35,1.35),
+  new THREE.MeshBasicMaterial({
+    map:tokenTexture,
+    transparent:true
+  })
+);
+
+tokenSymbol.position.z=.14;
+
+tokenGroup.add(tokenSymbol);
+
+
+// =====================================
+// CRYPTO WALLET
+// =====================================
+
+const walletGroup = new THREE.Group();
+
+scene.add(walletGroup);
+
+walletGroup.position.set(7.1,-.3,-.5);
+
+
+const walletBody = new THREE.Mesh(
+  new THREE.BoxGeometry(1.55,1.95,.4),
+  blueMaterial
+);
+
+walletGroup.add(walletBody);
+
+
+const walletTop = new THREE.Mesh(
+  new THREE.BoxGeometry(1.55,.25,.42),
+  goldMaterial
+);
+
+walletTop.position.y=.65;
+
+walletGroup.add(walletTop);
+
+
+const walletPocket = new THREE.Mesh(
+  new THREE.BoxGeometry(1.15,.65,.12),
+  darkMaterial
+);
+
+walletPocket.position.set(.12,-.1,.25);
+
+walletGroup.add(walletPocket);
+
+
+const walletButton = new THREE.Mesh(
+  new THREE.SphereGeometry(.12,24,24),
+  goldBright
+);
+
+walletButton.position.set(.65,-.1,.36);
+
+walletGroup.add(walletButton);
+
+
+// WALLET GOLD COIN
+
+const walletCoin = new THREE.Mesh(
+  new THREE.CylinderGeometry(.25,.25,.1,48),
+  goldBright
+);
+
+walletCoin.rotation.x=Math.PI/2;
+
+walletCoin.position.set(-.3,-.1,.36);
+
+walletGroup.add(walletCoin);
+
+
+// =====================================
+// BLOCKCHAIN NODES
+// =====================================
+
+const network = new THREE.Group();
+
+scene.add(network);
+
+network.position.set(3,-1.35,-2);
+
+
+const nodes=[];
+
+const nodePositions=[];
+
+for(let i=0;i<8;i++){
+
+  const angle=(i/8)*Math.PI*2;
+
+  const x=Math.cos(angle)*2;
+
+  const y=Math.sin(angle)*1.15;
+
+  const node=new THREE.Mesh(
+    new THREE.IcosahedronGeometry(.2,1),
+    blueMaterial
+  );
+
+  node.position.set(x,y,0);
+
+  network.add(node);
+
+  nodes.push(node);
+
+  nodePositions.push(node.position.clone());
+
+}
+
+
+// CONNECTIONS
+
+for(let i=0;i<8;i++){
+
+  const a=nodePositions[i];
+
+  const b=nodePositions[(i+1)%8];
+
+  const geometry=new THREE.BufferGeometry()
+    .setFromPoints([a,b]);
+
+  const line=new THREE.Line(
+    geometry,
+    new THREE.LineBasicMaterial({
+      color:0x329bff,
+      transparent:true,
+      opacity:.65
+    })
+  );
+
+  network.add(line);
+
+}
+
+
+// =====================================
+// CONNECTION BEAM
+// =====================================
+
+const curve1 = new THREE.QuadraticBezierCurve3(
+  new THREE.Vector3(1.2,0,0),
+  new THREE.Vector3(3,2,-1),
+  new THREE.Vector3(4.7,.4,0)
+);
+
+const beam1 = new THREE.Mesh(
+  new THREE.TubeGeometry(curve1,80,.025,8,false),
+  new THREE.MeshBasicMaterial({
+    color:0xffd36d
+  })
+);
+
+scene.add(beam1);
+
+
+const curve2 = new THREE.QuadraticBezierCurve3(
+  new THREE.Vector3(4.7,.4,0),
+  new THREE.Vector3(6,1,-1),
+  new THREE.Vector3(7.1,-.3,-.5)
+);
+
+const beam2 = new THREE.Mesh(
+  new THREE.TubeGeometry(curve2,80,.025,8,false),
+  new THREE.MeshBasicMaterial({
+    color:0x5aabff
+  })
+);
+
+scene.add(beam2);
+
+
+// =====================================
+// GOLD DATA PARTICLES
+// =====================================
+
+const particleCount=1400;
+
+const particlePositions=new Float32Array(
+  particleCount*3
+);
+
+for(let i=0;i<particleCount;i++){
+
+  particlePositions[i*3]=(Math.random()-.5)*22;
+
+  particlePositions[i*3+1]=(Math.random()-.5)*12;
+
+  particlePositions[i*3+2]=(Math.random()-.5)*10;
+
+}
+
+const particleGeometry=new THREE.BufferGeometry();
+
+particleGeometry.setAttribute(
+  'position',
+  new THREE.BufferAttribute(particlePositions,3)
+);
+
+const particles=new THREE.Points(
+  particleGeometry,
+  new THREE.PointsMaterial({
+    color:0xffcb68,
+    size:.035,
+    transparent:true,
+    opacity:.8,
+    blending:THREE.AdditiveBlending
+  })
+);
+
+scene.add(particles);
+
+
+// =====================================
+// FLOATING DATA RINGS
+// =====================================
+
+const rings=[];
+
+for(let i=0;i<4;i++){
+
+  const ring=new THREE.Mesh(
+    new THREE.TorusGeometry(
+      1.3+i*.35,
+      .014,
+      8,
+      120
+    ),
+    new THREE.MeshBasicMaterial({
+      color:i%2===0?0xffc65c:0x398aff,
+      transparent:true,
+      opacity:.45
+    })
+  );
+
+  ring.rotation.x=Math.PI/2;
+
+  ring.position.set(4.7,.4,-1.2);
+
+  scene.add(ring);
+
+  rings.push(ring);
+
+}
+
+
+// =====================================
+// BLOOM
+// =====================================
+
+const composer=new EffectComposer(renderer);
+
+composer.addPass(
+  new RenderPass(scene,camera)
+);
+
+composer.addPass(
+  new UnrealBloomPass(
+    new THREE.Vector2(innerWidth,innerHeight),
+    .85,.65,.2
+  )
+);
+
+
+// =====================================
+// GSAP TIMELINE
+// =====================================
+
+let timeline;
+
+function replay(){
+
+  if(timeline){
+
+    timeline.kill();
+
+  }
+
+  camera.position.set(0,7,22);
+
+  goldGroup.scale.setScalar(.01);
+
+  tokenGroup.scale.setScalar(.01);
+
+  walletGroup.scale.setScalar(.01);
+
+  network.scale.setScalar(.01);
+
+
+  timeline=gsap.timeline();
+
+
+  // CAMERA INTRO
+
+  timeline.to(camera.position,{
+    y:4,
+    z:17,
+    duration:2.5,
+    ease:'power3.out'
+  });
+
+
+  // GOLD BAR ENTERS
+
+  timeline.to(goldGroup.scale,{
+    x:1,
+    y:1,
+    z:1,
+    duration:1.5,
+    ease:'back.out(1.5)'
+  },'-=.8');
+
+
+  // BAR ROTATION
+
+  timeline.to(goldGroup.rotation,{
+    y:Math.PI*2,
+    duration:2.5,
+    ease:'power2.inOut'
+  });
+
+
+  // DIGITAL TOKEN ENTERS
+
+  timeline.to(tokenGroup.scale,{
+    x:1,
+    y:1,
+    z:1,
+    duration:1.3,
+    ease:'back.out(1.6)'
+  },'-=1');
+
+
+  // TOKEN ROTATION
+
+  timeline.to(tokenGroup.rotation,{
+    y:Math.PI*2,
+    duration:2,
+    ease:'power2.inOut'
+  });
+
+
+  // WALLET ENTERS
+
+  timeline.to(walletGroup.scale,{
+    x:1,
+    y:1,
+    z:1,
+    duration:1.3,
+    ease:'back.out(1.5)'
+  },'-=.8');
+
+
+  // BLOCKCHAIN NETWORK
+
+  timeline.to(network.scale,{
+    x:1,
+    y:1,
+    z:1,
+    duration:1.5,
+    ease:'back.out(1.5)'
+  },'-=.7');
+
+
+  // CAMERA FINAL POSITION
+
+  timeline.to(camera.position,{
+    x:1,
+    y:3.5,
+    z:15,
+    duration:2.5,
+    ease:'power2.inOut'
+  },'-=1');
+
+}
+
+replay();
+
+
+// =====================================
+// REPLAY BUTTON
+// =====================================
+
+document.getElementById('replay').onclick=()=>{
+
+  replay();
+
+};
+
+
+// =====================================
+// PAUSE / PLAY
+// =====================================
+
+let paused=false;
+
+document.getElementById('pause').onclick=()=>{
+
+  paused=!paused;
+
+  if(paused){
+
+    timeline.pause();
+
+    document.getElementById('pause').textContent='▶ PLAY';
+
+  }else{
+
+    timeline.resume();
+
+    document.getElementById('pause').textContent='Ⅱ PAUSE';
+
+  }
+
+};
+
+
+// =====================================
+// ANIMATION LOOP
+// =====================================
+
+const clock=new THREE.Clock();
+
+function animate(){
+
+  requestAnimationFrame(animate);
+
+  const t=clock.getElapsedTime();
+
+
+  goldGroup.rotation.z=Math.sin(t*.5)*.035;
+
+  tokenGroup.rotation.z=Math.sin(t*.6)*.04;
+
+  walletGroup.position.y=-.3+Math.sin(t*.7)*.08;
+
+  network.rotation.y=t*.12;
+
+  particles.rotation.y=t*.012;
+
+  rings.forEach((ring,i)=>{
+
+    ring.rotation.z=t*(.12+i*.025);
+
+    ring.material.opacity=
+      .3+Math.sin(t*2+i)*.12;
+
+  });
+
+
+  nodes.forEach((node,i)=>{
+
+    node.position.z=
+      Math.sin(t*1.5+i)*.15;
+
+  });
+
+
+  composer.render();
+
+}
+
+animate();
+
+
+// =====================================
+// RESIZE
+// =====================================
+
+window.addEventListener('resize',()=>{
+
+  camera.aspect=innerWidth/innerHeight;
+
+  camera.updateProjectionMatrix();
+
+  renderer.setSize(innerWidth,innerHeight);
+
+  composer.setSize(innerWidth,innerHeight);
+
+});
+
+</script>
+
+</body>
+</html>

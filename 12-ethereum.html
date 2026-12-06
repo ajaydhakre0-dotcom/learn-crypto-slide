@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5, user-scalable=yes">
+  <title>Ethereum · World Computer · iPad friendly</title>
+
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"
+      }
+    }
+  </script>
+
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      background: #030914;
+      color: white;
+      font-family: system-ui, 'Segoe UI', Arial, sans-serif;
+      overflow: hidden;
+      height: 100vh;
+      width: 100vw;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .slide {
+      width: 100vw;
+      height: 100vh;
+      padding: 1.8vh 3.5vw;
+      position: relative;
+      overflow: hidden;
+      background: radial-gradient(ellipse at 70% 45%, #25345f 0%, #101a35 42%, #030914 85%);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .grid {
+      position: absolute;
+      inset: 0;
+      opacity: 0.13;
+      background-image:
+        linear-gradient(#789aff 1px, transparent 1px),
+        linear-gradient(90deg, #789aff 1px, transparent 1px);
+      background-size: 45px 45px;
+      transform: perspective(500px) rotateX(60deg) scale(2);
+      transform-origin: bottom;
+      pointer-events: none;
+    }
+
+    .content {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      gap: 0.8vh;
+    }
+
+    .tag {
+      color: #a9c4ff;
+      font-size: clamp(0.7rem, 1.1vw, 0.95rem);
+      letter-spacing: 0.35vw;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      font-size: clamp(2rem, 5vw, 4.2rem);
+      line-height: 1.1;
+      margin: 0.2vh 0 0.3vh;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+    }
+
+    h1 span { color: #9bb8ff; font-weight: 300; }
+
+    .subtitle {
+      color: #c4d2ee;
+      font-size: clamp(0.85rem, 1.3vw, 1.15rem);
+      line-height: 1.5;
+      max-width: 80%;
+      margin-bottom: 0.2vh;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.8vw;
+      margin-top: 0.6vh;
+      align-items: stretch;
+      flex: 1 1 auto;
+      min-height: 0;
+    }
+
+    .panel {
+      background: rgba(9, 20, 43, 0.9);
+      border: 1px solid #445d96;
+      border-radius: 16px;
+      padding: 1.8vh 1.6vw;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      backdrop-filter: blur(3px);
+    }
+
+    .panel h2 {
+      color: #a9c4ff;
+      font-size: clamp(0.95rem, 1.4vw, 1.25rem);
+      margin-bottom: 0.6vh;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .panel p {
+      font-size: clamp(0.65rem, 1vw, 0.9rem);
+      line-height: 1.65;
+      color: #c6d3ea;
+      margin-bottom: 0.6vh;
+    }
+
+    .panel p:last-of-type { margin-bottom: 0.8vh; }
+
+    .controls {
+      display: flex;
+      gap: 1vw;
+      margin-top: auto;
+      flex-wrap: wrap;
+      padding-top: 0.6vh;
+      flex-shrink: 0;
+    }
+
+    button {
+      padding: 1vh 1.4vw;
+      background: #a8c1ff;
+      color: #111a34;
+      border: none;
+      border-radius: 10px;
+      font-weight: 800;
+      font-size: clamp(0.7rem, 1vw, 0.9rem);
+      cursor: pointer;
+      transition: 0.15s;
+      box-shadow: 0 0 12px rgba(168, 193, 255, 0.35);
+    }
+
+    button.secondary {
+      background: #1c2c4b;
+      color: white;
+      border: 1px solid #536d9f;
+      box-shadow: none;
+    }
+
+    button:hover { filter: brightness(1.2); transform: scale(1.02); }
+
+    .scene-panel {
+      position: relative;
+      border: 1px solid #455e98;
+      border-radius: 16px;
+      overflow: hidden;
+      background: radial-gradient(circle, #334d8a55, transparent 75%);
+      min-height: 200px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    #scene {
+      flex: 1 1 auto;
+      width: 100%;
+      min-height: 0;
+    }
+
+    .scene-label {
+      position: absolute;
+      top: 1vh;
+      left: 1.2vw;
+      z-index: 3;
+      color: #b3caff;
+      font-size: clamp(0.5rem, 0.75vw, 0.7rem);
+      letter-spacing: 0.15vw;
+      font-weight: 600;
+      pointer-events: none;
+      text-shadow: 0 0 8px #030914;
+    }
+
+    .facts {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.1vw;
+      margin-top: 0.8vh;
+      flex: 0 0 auto;
+    }
+
+    .fact {
+      background: #111f38;
+      border: 1px solid #405781;
+      border-radius: 12px;
+      padding: 1vh 1vw;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .fact strong {
+      display: block;
+      color: #a9c4ff;
+      font-size: clamp(1.1rem, 1.9vw, 1.6rem);
+      margin-bottom: 0.3vh;
+      font-weight: 800;
+      line-height: 1.2;
+    }
+
+    .fact small {
+      font-size: clamp(0.5rem, 0.75vw, 0.65rem);
+      color: #b7c4d7;
+      line-height: 1.4;
+    }
+
+    .bottom {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.1vw;
+      margin-top: 0.8vh;
+      flex: 0 0 auto;
+    }
+
+    .feature {
+      background: #0c1930;
+      border: 1px solid #354d7a;
+      border-radius: 12px;
+      padding: 1vh 1vw;
+    }
+
+    .feature h3 {
+      color: #a9c4ff;
+      font-size: clamp(0.6rem, 0.95vw, 0.85rem);
+      margin-bottom: 0.4vh;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+    }
+
+    .feature p {
+      color: #b8c5d8;
+      font-size: clamp(0.5rem, 0.8vw, 0.7rem);
+      line-height: 1.5;
+    }
+
+    .footer {
+      color: #8295ba;
+      font-size: clamp(0.45rem, 0.7vw, 0.65rem);
+      letter-spacing: 0.2vw;
+      margin-top: 0.4vh;
+      text-align: right;
+      flex: 0 0 auto;
+    }
+
+    @media (max-width: 900px) {
+      .slide { padding: 1.2vh 2vw; }
+      .hero { gap: 1.2vw; }
+      .panel { padding: 1.2vh 1.2vw; }
+      .facts { gap: 0.8vw; }
+      .bottom { gap: 0.8vw; }
+    }
+
+    @media (max-height: 700px) {
+      .slide { padding: 1vh 2.5vw; }
+      h1 { font-size: clamp(1.5rem, 4vw, 2.6rem); }
+      .subtitle { font-size: 0.75rem; }
+      .panel h2 { font-size: 0.9rem; margin-bottom: 0.3vh; }
+      .panel p { font-size: 0.6rem; line-height: 1.5; margin-bottom: 0.4vh; }
+      .fact strong { font-size: 1rem; }
+      .feature p { font-size: 0.45rem; }
+    }
+
+    @media (orientation: landscape) and (max-height: 800px) {
+      .scene-panel { min-height: 150px; }
+    }
+
+    .content, .slide, .hero, .facts, .bottom { overflow: hidden; }
+  </style>
+</head>
+
+<body>
+  <div class="slide">
+    <div class="grid"></div>
+
+    <div class="content">
+      <div>
+        <div class="tag">BLOCKCHAIN MASTERCLASS · 12</div>
+        <h1>ETHEREUM <span>◆</span></h1>
+        <p class="subtitle">
+          The World Computer · A programmable Blockchain powering Smart Contracts, DeFi and Web3.
+        </p>
+      </div>
+
+      <div class="hero">
+        <div class="panel">
+          <h2>WHAT IS ETHEREUM?</h2>
+          <p>
+            Ethereum एक decentralized, open-source Blockchain platform है, जिस पर developers Smart Contracts और Decentralized Applications (dApps) बना सकते हैं।
+          </p>
+          <p>
+            इसका native cryptocurrency ETH है। ETH का उपयोग transaction fees यानी Gas Fees pay करने और Proof of Stake network में staking के लिए किया जाता है।
+          </p>
+          <p>
+            Ethereum केवल digital payments तक सीमित नहीं है। यह programmable applications और decentralized financial systems को support करता है।
+          </p>
+          <div class="controls">
+            <button id="rotate">⟳ ROTATE 3D</button>
+            <button class="secondary" id="pause">PAUSE</button>
+          </div>
+        </div>
+
+        <div class="scene-panel">
+          <div class="scene-label">3D ETHEREUM CRYSTAL · WORLD COMPUTER</div>
+          <div id="scene"></div>
+        </div>
+      </div>
+
+      <div class="facts">
+        <div class="fact"><strong>2015</strong><small>Ethereum Mainnet Launch</small></div>
+        <div class="fact"><strong>ETH</strong><small>Native Cryptocurrency</small></div>
+        <div class="fact"><strong>PoS</strong><small>Proof of Stake Consensus</small></div>
+        <div class="fact"><strong>GAS</strong><small>Transaction &amp; Computation Fees</small></div>
+      </div>
+
+      <div class="bottom">
+        <div class="feature">
+          <h3>01 · SMART CONTRACTS</h3>
+          <p>Blockchain पर automatically execute होने वाला code, जो predefined rules follow करता है।</p>
+        </div>
+        <div class="feature">
+          <h3>02 · DEFI</h3>
+          <p>Decentralized Finance applications जैसे lending, borrowing और DEX.</p>
+        </div>
+        <div class="feature">
+          <h3>03 · NFTs &amp; TOKENS</h3>
+          <p>Ethereum पर digital assets और token standards create किए जा सकते हैं।</p>
+        </div>
+        <div class="feature">
+          <h3>04 · VALIDATORS</h3>
+          <p>Validators ETH stake करके network consensus और security में participate करते हैं।</p>
+        </div>
+      </div>
+
+      <div class="footer">
+        LEARN CRYPTO ACADEMY · UNDERSTANDING ETHEREUM
+      </div>
+    </div>
+  </div>
+
+  <script type="module">
+    import * as THREE from 'three';
+
+    const container = document.getElementById('scene');
+    if (!container) throw new Error('scene container missing');
+
+    const scene = new THREE.Scene();
+    scene.background = null;
+
+    const camera = new THREE.PerspectiveCamera(
+      45,
+      container.clientWidth / container.clientHeight,
+      0.1,
+      100
+    );
+    camera.position.set(0, 0, 7.2);
+
+    const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+    renderer.setSize(container.clientWidth, container.clientHeight);
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.setClearColor(0x000000, 0);
+    container.appendChild(renderer.domElement);
+
+    // ---------- LIGHTS ----------
+    scene.add(new THREE.AmbientLight(0xffffff, 1.8));
+
+    const keyLight = new THREE.PointLight(0x9abaff, 80, 20, 2);
+    keyLight.position.set(3, 4, 6);
+    scene.add(keyLight);
+
+    const rimLight = new THREE.PointLight(0xd0e4ff, 50, 20, 2);
+    rimLight.position.set(-4, -2, 4);
+    scene.add(rimLight);
+
+    const fillLight = new THREE.PointLight(0x6f8fff, 35, 20, 2);
+    fillLight.position.set(0, -3, -3);
+    scene.add(fillLight);
+
+    // ---------- ETHEREUM CRYSTAL (clean diamond) ----------
+    const eth = new THREE.Group();
+    scene.add(eth);
+
+    // main solid octahedron body (the diamond shape)
+    const bodyMat = new THREE.MeshStandardMaterial({
+      color: 0x7fa3ff,
+      metalness: 0.85,
+      roughness: 0.22,
+      emissive: 0x1e35a8,
+      emissiveIntensity: 0.55,
+      transparent: true,
+      opacity: 0.92
+    });
+    const body = new THREE.Mesh(
+      new THREE.OctahedronGeometry(1.3, 0),
+      bodyMat
+    );
+    body.scale.set(0.85, 1.35, 0.85); // stretch vertically -> diamond
+    eth.add(body);
+
+    // wireframe overlay for crystal facets
+    const wireMat = new THREE.MeshBasicMaterial({
+      color: 0xbcd2ff,
+      wireframe: true,
+      transparent: true,
+      opacity: 0.55
+    });
+    const wire = new THREE.Mesh(
+      new THREE.OctahedronGeometry(1.3, 0),
+      wireMat
+    );
+    wire.scale.set(0.85, 1.35, 0.85);
+    eth.add(wire);
+
+    // subtle glowing inner core
+    const core = new THREE.Mesh(
+      new THREE.OctahedronGeometry(0.55, 0),
+      new THREE.MeshBasicMaterial({
+        color: 0xdfe9ff,
+        transparent: true,
+        opacity: 0.55
+      })
+    );
+    core.scale.set(0.85, 1.35, 0.85);
+    eth.add(core);
+
+    // halo ring around the diamond
+    const halo = new THREE.Mesh(
+      new THREE.TorusGeometry(1.75, 0.02, 10, 140),
+      new THREE.MeshBasicMaterial({
+        color: 0xaec6ff,
+        transparent: true,
+        opacity: 0.8
+      })
+    );
+    halo.rotation.x = Math.PI / 2;
+    eth.add(halo);
+
+    const halo2 = halo.clone();
+    halo2.rotation.x = Math.PI / 2;
+    halo2.rotation.z = Math.PI / 3;
+    halo2.scale.setScalar(1.12);
+    eth.add(halo2);
+
+    // ---------- FLOATING PARTICLES ----------
+    const positions = [];
+    for (let i = 0; i < 550; i++) {
+      positions.push(
+        (Math.random() - 0.5) * 12,
+        (Math.random() - 0.5) * 7,
+        (Math.random() - 0.5) * 6
+      );
+    }
+    const particleGeometry = new THREE.BufferGeometry();
+    particleGeometry.setAttribute(
+      'position',
+      new THREE.Float32BufferAttribute(positions, 3)
+    );
+    const particles = new THREE.Points(
+      particleGeometry,
+      new THREE.PointsMaterial({
+        color: 0x9abaff,
+        size: 0.025,
+        transparent: true,
+        opacity: 0.8
+      })
+    );
+    scene.add(particles);
+
+    // ---------- interaction ----------
+    let paused = false;
+    let manual = false;
+
+    document.getElementById('rotate')?.addEventListener('click', () => {
+      manual = !manual;
+    });
+
+    document.getElementById('pause')?.addEventListener('click', (event) => {
+      paused = !paused;
+      event.target.textContent = paused ? 'RESUME' : 'PAUSE';
+    });
+
+    // ---------- animation ----------
+    function animate() {
+      requestAnimationFrame(animate);
+
+      if (!paused) {
+        const t = performance.now() * 0.001;
+
+        // rotation speed
+        eth.rotation.y += manual ? 0.022 : 0.008;
+
+        // gentle floating
+        eth.position.y = Math.sin(t * 1.2) * 0.12;
+
+        // subtle tilt wobble
+        eth.rotation.x = Math.sin(t * 0.7) * 0.12;
+        eth.rotation.z = Math.cos(t * 0.5) * 0.05;
+
+        // halo spin
+        halo.rotation.z += 0.004;
+        halo2.rotation.z -= 0.006;
+
+        // particles slow drift
+        particles.rotation.y += 0.0004;
+      }
+
+      renderer.render(scene, camera);
+    }
+    animate();
+
+    // ---------- resize ----------
+    function resizeScene() {
+      const w = container.clientWidth;
+      const h = container.clientHeight;
+      if (w === 0 || h === 0) return;
+      camera.aspect = w / h;
+      camera.updateProjectionMatrix();
+      renderer.setSize(w, h);
+    }
+
+    window.addEventListener('resize', resizeScene);
+    window.addEventListener('load', resizeScene);
+    setTimeout(resizeScene, 150);
+
+    if (window.ResizeObserver) {
+      const ro = new ResizeObserver(() => resizeScene());
+      ro.observe(container);
+    }
+  </script>
+
+<script type="module" src="./12-ethereum.js"></script>
+</body>
+</html>

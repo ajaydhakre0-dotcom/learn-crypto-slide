@@ -1,0 +1,1331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#05050f">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>Traditional Database vs Blockchain · learncrypto.online</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@500;700&display=swap" rel="stylesheet">
+
+  <style>
+    /* ==========================================
+       Tokens  (--u = 1% of a 16:9 slide)
+    ========================================== */
+    :root {
+      --bg: #05050f;
+      --accent: #00e5ff;      /* blockchain */
+      --amber: #ffb020;       /* traditional database */
+      --danger: #ff4d4d;
+      --good: #22c55e;
+      --ink: #03121f;
+      --navy: #0a1c3a;
+      --navy-glass: rgba(6, 16, 36, 0.9);
+
+      --font: 'Calibri', 'Carlito', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+      --font-hi: 'Nirmala UI', 'Noto Sans Devanagari', 'Mangal', 'Kohinoor Devanagari', sans-serif;
+
+      --u: min(1vw, 1.7778vh);
+
+      --pad-x: calc(var(--u) * 3.6);
+      --pad-top: calc(var(--u) * 7.5);
+      --pad-bottom: calc(var(--u) * 8);
+
+      --fs-label:  max(13px, calc(var(--u) * 1.5));
+      --fs-eyebrow:max(14px, calc(var(--u) * 1.7));
+      --fs-h1l:    max(40px, calc(var(--u) * 6.2));
+      --fs-h1s:    max(26px, calc(var(--u) * 4.3));
+      --fs-h2:     max(22px, calc(var(--u) * 2.6));
+      --fs-title:  max(22px, calc(var(--u) * 2.8));
+      --fs-ptitle: max(18px, calc(var(--u) * 2.1));
+      --fs-body:   max(17px, calc(var(--u) * 2));
+      --fs-hindi:  max(17px, calc(var(--u) * 1.85));
+      --fs-list:   max(16px, calc(var(--u) * 1.75));
+      --fs-cmp:    max(15px, calc(var(--u) * 1.6));
+      --fs-chip:   max(14px, calc(var(--u) * 1.45));
+      --fs-brand:  max(15px, calc(var(--u) * 1.6));
+      --btn:       max(48px, calc(var(--u) * 2.8));
+    }
+
+    @media (max-aspect-ratio: 1/1) {
+      :root {
+        --pad-x: 5vw;
+        --pad-top: calc(env(safe-area-inset-top, 0px) + 68px);
+        --pad-bottom: calc(env(safe-area-inset-bottom, 0px) + 92px);
+
+        --fs-label:  max(13px, 4vw);
+        --fs-eyebrow:max(14px, 4.2vw);
+        --fs-h1l:    max(34px, 12.4vw);
+        --fs-h1s:    max(24px, 8.2vw);
+        --fs-h2:     max(20px, 6vw);
+        --fs-title:  max(22px, 6.6vw);
+        --fs-ptitle: max(19px, 5.6vw);
+        --fs-body:   max(18px, 5.2vw);
+        --fs-hindi:  max(17px, 4.8vw);
+        --fs-list:   max(17px, 4.8vw);
+        --fs-cmp:    max(16px, 4.5vw);
+        --fs-chip:   max(14px, 4vw);
+        --fs-brand:  max(15px, 4vw);
+        --btn:       52px;
+      }
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: var(--bg);
+      color: #fff;
+      font-family: var(--font);
+      -webkit-text-size-adjust: 100%;
+      text-size-adjust: 100%;
+    }
+
+    /* ==========================================
+       Deck + canvas
+    ========================================== */
+    #deck {
+      position: fixed;
+      inset: 0;
+      overflow: hidden;
+      touch-action: pan-y;
+      background:
+        radial-gradient(circle at 82% 40%, rgba(0, 119, 255, 0.32), transparent 42%),
+        radial-gradient(circle at 12% 85%, rgba(255, 176, 32, 0.12), transparent 45%),
+        repeating-linear-gradient(0deg,  rgba(0, 229, 255, 0.05) 0 1px, transparent 1px 60px),
+        repeating-linear-gradient(90deg, rgba(0, 229, 255, 0.05) 0 1px, transparent 1px 60px),
+        var(--bg);
+    }
+
+    #gl { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; }
+
+    /* ==========================================
+       Colored bands ("patti")
+    ========================================== */
+    .band {
+      display: inline;
+      padding: 0.1em 0.55em;
+      -webkit-box-decoration-break: clone;
+      box-decoration-break: clone;
+    }
+
+    .b-cyan  { background: var(--accent); color: var(--ink); }
+    .b-amber { background: var(--amber);  color: var(--ink); }
+    .b-white { background: #ffffff;       color: #06142a; }
+    .b-navy  { background: var(--navy);   color: #fff; }
+    .b-glass { background: var(--navy-glass); color: #fff; }
+    .b-blue  { background: linear-gradient(90deg, #0062e0, #00a6ff); color: #fff; }
+    .b-red   { background: var(--danger); color: #fff; }
+    .b-good  { background: var(--good);   color: #04210f; }
+
+    /* ==========================================
+       Slides
+    ========================================== */
+    .slide {
+      position: absolute;
+      inset: 0;
+      z-index: 5;
+      display: flex;
+      flex-direction: column;
+      padding: var(--pad-top) var(--pad-x) var(--pad-bottom);
+      overflow-x: hidden;
+      overflow-y: auto;
+      scrollbar-width: none;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateX(5%);
+      transition: opacity 0.5s, transform 0.5s, visibility 0s 0.5s;
+    }
+
+    .slide::-webkit-scrollbar { display: none; }
+    .slide.before { transform: translateX(-5%); }
+
+    .slide.active {
+      opacity: 1;
+      visibility: visible;
+      transform: none;
+      transition: opacity 0.5s, transform 0.5s, visibility 0s 0s;
+    }
+
+    .inner { width: 100%; margin: auto 0; }
+
+    @keyframes rise {
+      from { opacity: 0; transform: translateY(22px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .slide .reveal { opacity: 0; }
+    .slide.active .reveal { animation: rise 0.65s var(--d, 0s) ease-out forwards; }
+
+    /* ==========================================
+       Typography
+    ========================================== */
+    .top-label {
+      margin-bottom: 0.5em;
+      font-size: var(--fs-label);
+      font-weight: 700;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      line-height: 1.9;
+    }
+    .top-label .band { border-left: 0.4em solid var(--accent); }
+
+    .eyebrow {
+      margin-bottom: 0.6em;
+      font-size: var(--fs-eyebrow);
+      font-weight: 800;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      line-height: 1.9;
+    }
+
+    .title {
+      margin-bottom: 0.55em;
+      font-size: var(--fs-title);
+      font-weight: 900;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      line-height: 1.6;
+    }
+
+    .lead {
+      margin-bottom: 0.45em;
+      font-size: var(--fs-body);
+      font-weight: 600;
+      line-height: 1.7;
+    }
+
+    .hindi {
+      margin-bottom: 0.7em;
+      font-family: var(--font-hi);
+      font-size: var(--fs-hindi);
+      font-weight: 500;
+      line-height: 1.85;
+    }
+
+    .bl {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5em;
+      font-size: var(--fs-list);
+    }
+    .bl li { line-height: 1.85; font-weight: 600; }
+    .bl .band { padding: 0.12em 0.7em; }
+
+    .chip {
+      display: inline-block;
+      margin: 0.25em 0.35em 0.25em 0;
+      padding: 0.15em 0.85em;
+      border-radius: 50px;
+      font-size: var(--fs-chip);
+      font-weight: 800;
+      line-height: 1.7;
+    }
+    .chip.ok { background: var(--good);   color: #04210f; }
+    .chip.no { background: var(--danger); color: #fff; }
+
+    @media (max-aspect-ratio: 1/1) {
+      .top-label { letter-spacing: 0.1em; }
+      .eyebrow   { letter-spacing: 0.08em; }
+    }
+
+    /* ==========================================
+       Layout helpers
+    ========================================== */
+    .split {
+      display: grid;
+      grid-template-columns: 1.05fr 1fr;
+      gap: calc(var(--u) * 3);
+      align-items: center;
+    }
+
+    .pair {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: calc(var(--u) * 2.6);
+      align-items: start;
+    }
+
+    .panel { min-width: 0; }
+
+    .ptitle {
+      margin-bottom: 0.5em;
+      font-size: var(--fs-ptitle);
+      font-weight: 900;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      line-height: 1.7;
+    }
+
+    .gfx {
+      margin-bottom: 0.7em;
+      padding: 0.5em;
+      background: rgba(6, 16, 36, 0.62);
+      border: 2px solid rgba(0, 229, 255, 0.4);
+      border-radius: 18px;
+    }
+    .gfx.d { border-color: rgba(255, 176, 32, 0.65); }
+
+    .gfx svg {
+      display: block;
+      width: 100%;
+      height: auto;
+      max-height: calc(var(--u) * 27);
+    }
+
+    svg text { font-family: var(--font); }
+
+    @media (max-aspect-ratio: 1/1) {
+      .split, .pair { grid-template-columns: 1fr; gap: 1.2em; }
+      .gfx svg { max-height: 42vh; }
+    }
+
+    /* ---- title slide ---- */
+    h1 { line-height: 1.25; margin-bottom: 0.25em; }
+    .h-sm { font-size: var(--fs-h1s); font-weight: 900; letter-spacing: -0.01em; }
+    .h-lg { font-size: var(--fs-h1l); font-weight: 900; letter-spacing: -0.01em; }
+    .h-sm .band, .h-lg .band { padding: 0.02em 0.3em; }
+
+    .vs {
+      display: inline-block;
+      margin: 0.15em 0;
+      padding: 0 0.7em;
+      border-radius: 50px;
+      background: #fff;
+      color: #06142a;
+      font-size: var(--fs-h2);
+      font-weight: 900;
+      letter-spacing: 0.1em;
+      line-height: 1.5;
+    }
+
+    h2.sub {
+      margin-bottom: 0.45em;
+      font-size: var(--fs-h2);
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      line-height: 1.6;
+    }
+
+    /* ---- steps (write flow) ---- */
+    .steps { list-style: none; display: flex; flex-direction: column; font-size: var(--fs-list); }
+    .steps li { position: relative; line-height: 1.75; font-weight: 700; padding-bottom: 0.9em; }
+    .steps li:last-child { padding-bottom: 0; }
+    .steps li:not(:last-child)::after {
+      content: '▼';
+      position: absolute;
+      left: 0.55em;
+      bottom: 0.15em;
+      font-size: 0.7em;
+      color: var(--c, var(--accent));
+    }
+    .steps .n {
+      display: inline-block;
+      width: 1.7em;
+      height: 1.7em;
+      margin-right: 0.5em;
+      border-radius: 50%;
+      background: var(--c, var(--accent));
+      color: var(--ink);
+      font-weight: 900;
+      text-align: center;
+      line-height: 1.7em;
+    }
+    .steps .band { padding: 0.12em 0.7em; }
+
+    /* ---- comparison ---- */
+    .cmp { font-size: var(--fs-cmp); }
+
+    .cmp-head, .cmp-row {
+      display: grid;
+      grid-template-columns: 0.8fr 1.1fr 1.1fr;
+      gap: 0.7em;
+      margin-bottom: 0.7em;
+    }
+
+    .cmp-head > div {
+      padding: 0.25em 0.8em;
+      border-radius: 10px;
+      font-weight: 900;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .cell {
+      padding: 0.45em 0.8em;
+      border-radius: 10px;
+      font-weight: 600;
+      line-height: 1.5;
+    }
+    .cell.f { background: #fff; color: #06142a; font-weight: 900; }
+    .cell.d { background: var(--amber); color: var(--ink); }
+    .cell.b { background: var(--accent); color: var(--ink); }
+    .cell::before { display: none; }
+
+    @media (max-aspect-ratio: 1/1) {
+      .cmp-head { display: none; }
+      .cmp-row { grid-template-columns: 1fr; gap: 0.35em; margin-bottom: 1em; }
+      .cell[data-l]::before {
+        content: attr(data-l);
+        display: block;
+        font-size: 0.7em;
+        font-weight: 900;
+        letter-spacing: 0.14em;
+        opacity: 0.7;
+      }
+    }
+
+    /* ---- speed bars ---- */
+    .bar-row { margin-bottom: 0.9em; }
+    .bar-label { margin-bottom: 0.25em; font-size: var(--fs-list); font-weight: 800; line-height: 1.7; }
+    .bar-wrap { display: flex; align-items: center; gap: 0.7em; }
+
+    .bar {
+      height: calc(var(--fs-list) * 1.8);
+      width: 0;
+      border-radius: 10px;
+      background: var(--c, var(--accent));
+    }
+    .slide.active .bar { animation: grow 1.2s 0.4s ease-out forwards; }
+    @keyframes grow { to { width: var(--w); } }
+
+    .bar-val { font-size: var(--fs-chip); font-weight: 900; white-space: nowrap; }
+
+    /* ---- tags (use cases) ---- */
+    .tags { display: flex; flex-wrap: wrap; gap: 0.55em; font-size: var(--fs-list); }
+    .tags .band { padding: 0.25em 0.8em; border-radius: 12px; font-weight: 800; line-height: 1.6; }
+
+    /* ---- decision flow ---- */
+    .fhead, .frow {
+      display: grid;
+      grid-template-columns: 1.25fr 1fr 1fr;
+      gap: 0.8em;
+      align-items: center;
+      margin-bottom: 0.8em;
+      font-size: var(--fs-list);
+    }
+    .fhead > div { font-weight: 900; letter-spacing: 0.14em; text-align: center; font-size: var(--fs-chip); }
+    .fq { padding: 0.4em 0.8em; border-radius: 12px; background: #fff; color: #06142a; font-weight: 900; line-height: 1.5; }
+    .fa { padding: 0.4em 0.8em; border-radius: 12px; font-weight: 900; line-height: 1.5; text-align: center; }
+
+    @media (max-aspect-ratio: 1/1) {
+      .fhead { display: none; }
+      .frow { grid-template-columns: 1fr 1fr; gap: 0.5em; margin-bottom: 1.1em; }
+      .fq { grid-column: 1 / -1; }
+      .fa[data-l]::before {
+        content: attr(data-l);
+        display: block;
+        font-size: 0.7em;
+        letter-spacing: 0.14em;
+        opacity: 0.75;
+      }
+    }
+
+    /* ---- shield icon ---- */
+    .ico { width: 2.2em; height: auto; vertical-align: middle; margin-right: 0.3em; }
+
+    /* ==========================================
+       Top bar, nav, progress
+    ========================================== */
+    #progress {
+      position: fixed;
+      top: 0; left: 0;
+      height: 6px;
+      width: 0;
+      z-index: 60;
+      background: linear-gradient(90deg, var(--amber), var(--accent));
+      transition: width 0.4s;
+    }
+
+    .topbar {
+      position: fixed;
+      top: calc(env(safe-area-inset-top, 0px) + var(--u) * 1.8);
+      right: var(--pad-x);
+      z-index: 40;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    @media (max-aspect-ratio: 1/1) {
+      .topbar { top: calc(env(safe-area-inset-top, 0px) + 12px); }
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.6em;
+      padding: 0.45em 1.1em;
+      background: var(--accent);
+      border-radius: 50px;
+      color: var(--ink);
+      font-size: var(--fs-brand);
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .brand .dot { width: 0.7em; height: 0.7em; background: var(--ink); border-radius: 50%; animation: pulse 2s infinite; }
+    .brand em { font-style: normal; color: #fff; background: var(--ink); padding: 0 0.3em; border-radius: 5px; }
+    @keyframes pulse { 0%,100% { opacity: 1; transform: scale(1); } 50% { opacity: .5; transform: scale(.75); } }
+
+    .btn {
+      width: var(--btn);
+      height: var(--btn);
+      display: grid;
+      place-items: center;
+      border: 2px solid var(--accent);
+      border-radius: 50%;
+      background: var(--navy-glass);
+      color: var(--accent);
+      cursor: pointer;
+      transition: background .2s, color .2s, opacity .2s;
+    }
+    .btn svg { width: 46%; height: 46%; }
+    .btn:hover:not(:disabled) { background: var(--accent); color: var(--ink); }
+    .btn:disabled { opacity: .3; cursor: default; }
+    .btn[hidden] { display: none; }
+    .btn.small { width: calc(var(--btn) * .82); height: calc(var(--btn) * .82); }
+
+    .nav {
+      position: fixed;
+      left: 50%;
+      bottom: calc(env(safe-area-inset-bottom, 0px) + var(--u) * 2);
+      transform: translateX(-50%);
+      z-index: 40;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 8px 14px;
+      background: var(--navy-glass);
+      border: 1px solid rgba(0, 229, 255, .45);
+      border-radius: 60px;
+      backdrop-filter: blur(8px);
+    }
+    @media (max-aspect-ratio: 1/1) {
+      .nav { bottom: calc(env(safe-area-inset-bottom, 0px) + 16px); }
+    }
+
+    #count {
+      min-width: 4.6em;
+      text-align: center;
+      font-size: var(--fs-chip);
+      font-weight: 900;
+      letter-spacing: 0.1em;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .slide, .slide.active { transition-duration: .01s; }
+      .slide.active .reveal { animation-duration: .01s; animation-delay: 0s; }
+      .slide.active .bar { animation-duration: .01s; animation-delay: 0s; }
+      .brand .dot { animation: none; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- shared SVG defs -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+        <path d="M0 0L10 5L0 10z" fill="#fff"/>
+      </marker>
+      <marker id="arrR" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+        <path d="M0 0L10 5L0 10z" fill="#ff4d4d"/>
+      </marker>
+      <g id="person">
+        <circle r="30" fill="#0a1c3a" stroke="#fff" stroke-width="4"/>
+        <circle cy="-8" r="9" fill="#fff"/>
+        <path d="M-17 17a17 14 0 0 1 34 0z" fill="#fff"/>
+      </g>
+      <g id="cyl">
+        <path d="M0 22V122a70 22 0 0 0 140 0V22z" fill="currentColor"/>
+        <ellipse cx="70" cy="22" rx="70" ry="22" fill="currentColor"/>
+        <ellipse cx="70" cy="22" rx="70" ry="22" fill="#fff" opacity=".35"/>
+        <path d="M0 62a70 22 0 0 0 140 0M0 100a70 22 0 0 0 140 0" fill="none" stroke="#03121f" stroke-opacity=".45" stroke-width="4"/>
+      </g>
+      <g id="shield">
+        <path d="M50 4L92 20V60C92 90 72 110 50 118C28 110 8 90 8 60V20Z" fill="currentColor"/>
+        <path d="M30 60l14 14 28-30" fill="none" stroke="#03121f" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+      </g>
+    </defs>
+  </svg>
+
+  <div id="progress"></div>
+
+  <div id="deck">
+    <canvas id="gl" aria-hidden="true"></canvas>
+
+    <!-- ===================== 1 · TITLE ===================== -->
+    <section class="slide active" aria-label="Title">
+      <div class="inner">
+        <div class="split">
+          <div>
+            <div class="top-label reveal"><span class="band b-navy">DATA STORAGE · THE BIG COMPARISON</span></div>
+            <div class="eyebrow reveal"><span class="band b-cyan">FULL DETAIL · WITH GRAPHICS</span></div>
+
+            <h1 class="reveal"><span class="h-sm"><span class="band b-amber">TRADITIONAL DATABASE</span></span></h1>
+            <div class="reveal"><span class="vs">VS</span></div>
+            <h1 class="reveal"><span class="h-lg"><span class="band b-cyan">BLOCKCHAIN</span></span></h1>
+
+            <h2 class="sub reveal"><span class="band b-navy">Who controls the truth?</span></h2>
+            <p class="hindi reveal" lang="hi"><span class="band b-blue">पारंपरिक डेटाबेस बनाम ब्लॉकचेन — पूरी जानकारी, ग्राफिक्स के साथ।</span></p>
+          </div>
+
+          <div class="gfx reveal">
+            <svg viewBox="0 0 640 400" role="img" aria-label="Database versus blockchain">
+              <use href="#cyl" x="30" y="70" style="color:#ffb020"/>
+              <text x="100" y="300" text-anchor="middle" font-size="30" font-weight="900" fill="#ffb020">DATABASE</text>
+              <text x="100" y="336" text-anchor="middle" font-size="22" font-weight="700" fill="#fff">one owner</text>
+
+              <circle cx="300" cy="190" r="46" fill="#fff"/>
+              <text x="300" y="206" text-anchor="middle" font-size="46" font-weight="900" fill="#06142a">VS</text>
+
+              <g font-size="24" font-weight="800">
+                <rect x="410" y="40"  width="200" height="72" rx="12" fill="#0a1c3a" stroke="#00e5ff" stroke-width="5"/>
+                <text x="510" y="86" text-anchor="middle" fill="#fff">#1 · 9f3a</text>
+                <rect x="410" y="150" width="200" height="72" rx="12" fill="#0a1c3a" stroke="#00e5ff" stroke-width="5"/>
+                <text x="510" y="196" text-anchor="middle" fill="#fff">#2 · c71d</text>
+                <rect x="410" y="260" width="200" height="72" rx="12" fill="#0a1c3a" stroke="#00e5ff" stroke-width="5"/>
+                <text x="510" y="306" text-anchor="middle" fill="#fff">#3 · 4be8</text>
+              </g>
+              <g stroke="#fff" stroke-width="4" marker-end="url(#arr)">
+                <line x1="510" y1="114" x2="510" y2="146"/>
+                <line x1="510" y1="224" x2="510" y2="256"/>
+              </g>
+              <text x="510" y="372" text-anchor="middle" font-size="30" font-weight="900" fill="#00e5ff">BLOCKCHAIN</text>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 2 · TRADITIONAL DB ===================== -->
+    <section class="slide" aria-label="Traditional database">
+      <div class="inner">
+        <div class="title reveal"><span class="band b-amber">What is a Traditional Database?</span></div>
+        <div class="split">
+          <div>
+            <p class="lead reveal"><span class="band b-glass">An organized collection of data stored on a server and controlled by ONE owner (a company or admin).</span></p>
+            <p class="hindi reveal" lang="hi"><span class="band b-blue">एक केंद्रीय सर्वर पर रखा गया डेटा, जिस पर एक ही मालिक का पूरा नियंत्रण होता है।</span></p>
+            <ul class="bl">
+              <li class="reveal"><span class="band b-white">Examples:</span> <span class="band b-glass">MySQL, PostgreSQL, Oracle, SQL Server, MongoDB</span></li>
+              <li class="reveal"><span class="band b-white">Operations:</span> <span class="band b-glass">CRUD — Create, Read, Update, Delete</span></li>
+              <li class="reveal"><span class="band b-white">Control:</span> <span class="band b-glass">Admin can edit, delete, restore and grant access</span></li>
+              <li class="reveal"><span class="band b-white">Strength:</span> <span class="band b-glass">Fast, cheap and easy on one trusted system</span></li>
+            </ul>
+          </div>
+
+          <div class="gfx d reveal">
+            <svg viewBox="0 0 640 400" role="img" aria-label="Clients connect to one server and one database controlled by an admin">
+              <text x="60" y="34" text-anchor="middle" font-size="24" font-weight="800" fill="#fff">USERS</text>
+              <use href="#person" x="60" y="90"/>
+              <use href="#person" x="60" y="200"/>
+              <use href="#person" x="60" y="310"/>
+              <g stroke="#fff" stroke-width="4" marker-end="url(#arr)" stroke-opacity=".8">
+                <line x1="92" y1="98"  x2="224" y2="180"/>
+                <line x1="92" y1="200" x2="224" y2="200"/>
+                <line x1="92" y1="302" x2="224" y2="220"/>
+              </g>
+
+              <rect x="230" y="140" width="150" height="120" rx="16" fill="#0a1c3a" stroke="#ffb020" stroke-width="6"/>
+              <text x="305" y="190" text-anchor="middle" font-size="30" font-weight="900" fill="#fff">APP</text>
+              <text x="305" y="228" text-anchor="middle" font-size="30" font-weight="900" fill="#fff">SERVER</text>
+
+              <line x1="382" y1="200" x2="462" y2="200" stroke="#fff" stroke-width="5" marker-end="url(#arr)"/>
+              <use href="#cyl" x="470" y="110" style="color:#ffb020"/>
+              <text x="540" y="320" text-anchor="middle" font-size="28" font-weight="900" fill="#ffb020">DATABASE</text>
+
+              <rect x="250" y="14" width="110" height="46" rx="23" fill="#ffb020"/>
+              <text x="305" y="46" text-anchor="middle" font-size="26" font-weight="900" fill="#03121f">ADMIN</text>
+              <line x1="305" y1="62" x2="305" y2="134" stroke="#ffb020" stroke-width="5" stroke-dasharray="10 8" marker-end="url(#arr)"/>
+              <text x="320" y="106" font-size="22" font-weight="800" fill="#ffb020">full control</text>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 3 · BLOCKCHAIN ===================== -->
+    <section class="slide" aria-label="Blockchain">
+      <div class="inner">
+        <div class="title reveal"><span class="band b-cyan">What is a Blockchain?</span></div>
+        <div class="split">
+          <div>
+            <p class="lead reveal"><span class="band b-glass">A shared ledger copied across many computers (nodes). Data sits in blocks linked together by cryptographic hashes.</span></p>
+            <p class="hindi reveal" lang="hi"><span class="band b-blue">हज़ारों कंप्यूटरों में बँटी हुई साझा बही, जिसमें ब्लॉक हैश से जुड़े होते हैं।</span></p>
+            <ul class="bl">
+              <li class="reveal"><span class="band b-white">Examples:</span> <span class="band b-glass">Bitcoin, Ethereum, Solana, Hyperledger Fabric</span></li>
+              <li class="reveal"><span class="band b-white">Operations:</span> <span class="band b-glass">Write &amp; Read only — new data is appended, never edited</span></li>
+              <li class="reveal"><span class="band b-white">Agreement:</span> <span class="band b-glass">Nodes agree on the truth via consensus (PoW, PoS)</span></li>
+              <li class="reveal"><span class="band b-white">Control:</span> <span class="band b-glass">No single owner — code and network enforce the rules</span></li>
+            </ul>
+          </div>
+
+          <div class="gfx reveal">
+            <svg data-gen="mesh" data-mode="label" role="img" aria-label="Network of nodes sharing one ledger"></svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 4 · ARCHITECTURE ===================== -->
+    <section class="slide" aria-label="Architecture">
+      <div class="inner">
+        <div class="title reveal"><span class="band b-white">Architecture: Centralized vs Decentralized</span></div>
+        <div class="pair">
+          <div class="panel">
+            <div class="ptitle reveal"><span class="band b-amber">Traditional · Client–Server</span></div>
+            <div class="gfx d reveal"><svg data-gen="star" role="img" aria-label="Star topology with one central server"></svg></div>
+            <ul class="bl">
+              <li class="reveal"><span class="band b-glass">One server = one point of failure</span></li>
+              <li class="reveal"><span class="band b-glass">Owner decides every rule</span></li>
+              <li class="reveal"><span class="band b-glass">Quick decisions, simple upgrades</span></li>
+            </ul>
+          </div>
+          <div class="panel">
+            <div class="ptitle reveal"><span class="band b-cyan">Blockchain · Peer-to-Peer</span></div>
+            <div class="gfx reveal"><svg data-gen="mesh" role="img" aria-label="Mesh network where every node is connected"></svg></div>
+            <ul class="bl">
+              <li class="reveal"><span class="band b-glass">No single point of failure</span></li>
+              <li class="reveal"><span class="band b-glass">Every node keeps a full copy</span></li>
+              <li class="reveal"><span class="band b-glass">Rules set by consensus</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 5 · DATA STRUCTURE ===================== -->
+    <section class="slide" aria-label="Data structure">
+      <div class="inner">
+        <div class="title reveal"><span class="band b-white">Data Structure: Table vs Chain</span></div>
+        <div class="pair">
+          <div class="panel">
+            <div class="ptitle reveal"><span class="band b-amber">Tables · Rows · Columns</span></div>
+            <div class="gfx d reveal"><svg data-gen="table" data-mode="normal" role="img" aria-label="A database table"></svg></div>
+            <div class="reveal">
+              <span class="chip ok">✎ UPDATE ✓</span><span class="chip ok">🗑 DELETE ✓</span><span class="chip ok">＋ INSERT ✓</span>
+            </div>
+            <p class="lead reveal"><span class="band b-glass">Any row can be changed or removed.</span></p>
+          </div>
+          <div class="panel">
+            <div class="ptitle reveal"><span class="band b-cyan">Blocks · Hash-linked Chain</span></div>
+            <div class="gfx reveal"><svg data-gen="chain" data-mode="normal" role="img" aria-label="Three blocks linked by hashes"></svg></div>
+            <div class="reveal">
+              <span class="chip ok">＋ APPEND ✓</span><span class="chip no">✎ EDIT ✗</span><span class="chip no">🗑 DELETE ✗</span>
+            </div>
+            <p class="lead reveal"><span class="band b-glass">Each block stores the previous block's hash.</span></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 6 · TAMPER TEST ===================== -->
+    <section class="slide" aria-label="Tamper test">
+      <div class="inner">
+        <div class="title reveal"><span class="band b-red">Tamper Test: Change Old Data</span></div>
+        <div class="pair">
+          <div class="panel">
+            <div class="ptitle reveal"><span class="band b-amber">Database</span></div>
+            <div class="gfx d reveal"><svg data-gen="table" data-mode="tamper" role="img" aria-label="Table row edited to 9,999"></svg></div>
+            <ul class="bl">
+              <li class="reveal"><span class="band b-glass">Admin edits Bob: 250 → 9,999</span></li>
+              <li class="reveal"><span class="band b-glass">Change is accepted instantly</span></li>
+              <li class="reveal"><span class="band b-glass">Only logs (if any) show the trace</span></li>
+            </ul>
+          </div>
+          <div class="panel">
+            <div class="ptitle reveal"><span class="band b-cyan">Blockchain</span></div>
+            <div class="gfx reveal"><svg data-gen="chain" data-mode="tamper" role="img" aria-label="Edited block breaks the chain"></svg></div>
+            <ul class="bl">
+              <li class="reveal"><span class="band b-glass">Editing block #2 changes its hash</span></li>
+              <li class="reveal"><span class="band b-glass">Block #3 no longer matches → chain breaks</span></li>
+              <li class="reveal"><span class="band b-glass">Network rejects it; attacker needs 51%+ power</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 7 · WRITE FLOW ===================== -->
+    <section class="slide" aria-label="How data is written">
+      <div class="inner">
+        <div class="title reveal"><span class="band b-white">How Is New Data Written?</span></div>
+        <div class="pair">
+          <div class="panel" style="--c: var(--amber)">
+            <div class="ptitle reveal"><span class="band b-amber">Database · 4 steps</span></div>
+            <ol class="steps">
+              <li class="reveal"><span class="n">1</span><span class="band b-glass">Client sends a request (SQL)</span></li>
+              <li class="reveal"><span class="n">2</span><span class="band b-glass">Server checks login &amp; permissions</span></li>
+              <li class="reveal"><span class="n">3</span><span class="band b-glass">Record is updated in the database</span></li>
+              <li class="reveal"><span class="n">4</span><span class="band b-amber">Done in milliseconds ⚡</span></li>
+            </ol>
+          </div>
+          <div class="panel" style="--c: var(--accent)">
+            <div class="ptitle reveal"><span class="band b-cyan">Blockchain · 5 steps</span></div>
+            <ol class="steps">
+              <li class="reveal"><span class="n">1</span><span class="band b-glass">User signs a transaction (private key)</span></li>
+              <li class="reveal"><span class="n">2</span><span class="band b-glass">It is broadcast to all nodes</span></li>
+              <li class="reveal"><span class="n">3</span><span class="band b-glass">Nodes validate &amp; reach consensus</span></li>
+              <li class="reveal"><span class="n">4</span><span class="band b-glass">Transactions are packed into a new block</span></li>
+              <li class="reveal"><span class="n">5</span><span class="band b-cyan">Hash-linked &amp; copied to every node 🔒</span></li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 8 · COMPARISON 1/3 ===================== -->
+    <section class="slide" aria-label="Comparison 1 of 3">
+      <div class="inner cmp">
+        <div class="title reveal"><span class="band b-white">Detailed Comparison · 1 / 3</span></div>
+        <div class="cmp-head reveal">
+          <div class="b-white">Feature</div><div class="b-amber">Traditional DB</div><div class="b-cyan">Blockchain</div>
+        </div>
+        <div class="cmp-row reveal"><div class="cell f">Control</div><div class="cell d" data-l="DATABASE">One owner / admin (centralized)</div><div class="cell b" data-l="BLOCKCHAIN">Shared by many nodes (decentralized)</div></div>
+        <div class="cmp-row reveal"><div class="cell f">Architecture</div><div class="cell d" data-l="DATABASE">Client–server</div><div class="cell b" data-l="BLOCKCHAIN">Peer-to-peer network</div></div>
+        <div class="cmp-row reveal"><div class="cell f">Data structure</div><div class="cell d" data-l="DATABASE">Tables, rows, columns, indexes</div><div class="cell b" data-l="BLOCKCHAIN">Blocks linked by hashes</div></div>
+        <div class="cmp-row reveal"><div class="cell f">Operations</div><div class="cell d" data-l="DATABASE">CRUD: create, read, update, delete</div><div class="cell b" data-l="BLOCKCHAIN">Append &amp; read only</div></div>
+        <div class="cmp-row reveal"><div class="cell f">Trust</div><div class="cell d" data-l="DATABASE">You must trust the owner</div><div class="cell b" data-l="BLOCKCHAIN">Trust code &amp; consensus ("trustless")</div></div>
+      </div>
+    </section>
+
+    <!-- ===================== 9 · COMPARISON 2/3 ===================== -->
+    <section class="slide" aria-label="Comparison 2 of 3">
+      <div class="inner cmp">
+        <div class="title reveal"><span class="band b-white">Detailed Comparison · 2 / 3</span></div>
+        <div class="cmp-head reveal">
+          <div class="b-white">Feature</div><div class="b-amber">Traditional DB</div><div class="b-cyan">Blockchain</div>
+        </div>
+        <div class="cmp-row reveal"><div class="cell f">Immutability</div><div class="cell d" data-l="DATABASE">Records can be changed or deleted</div><div class="cell b" data-l="BLOCKCHAIN">Practically permanent once confirmed</div></div>
+        <div class="cmp-row reveal"><div class="cell f">Transparency</div><div class="cell d" data-l="DATABASE">Private; access is controlled</div><div class="cell b" data-l="BLOCKCHAIN">Public chains: anyone can verify</div></div>
+        <div class="cmp-row reveal"><div class="cell f">Speed</div><div class="cell d" data-l="DATABASE">Very high: 10,000+ TPS common</div><div class="cell b" data-l="BLOCKCHAIN">Lower: Bitcoin ≈ 7, Ethereum ≈ 15–30 TPS</div></div>
+        <div class="cmp-row reveal"><div class="cell f">Cost</div><div class="cell d" data-l="DATABASE">Low per transaction (servers only)</div><div class="cell b" data-l="BLOCKCHAIN">Higher: fees, nodes, energy (PoW)</div></div>
+        <div class="cmp-row reveal"><div class="cell f">Scalability</div><div class="cell d" data-l="DATABASE">Easy: scale up or out</div><div class="cell b" data-l="BLOCKCHAIN">Hard: needs Layer-2, sharding</div></div>
+      </div>
+    </section>
+
+    <!-- ===================== 10 · COMPARISON 3/3 ===================== -->
+    <section class="slide" aria-label="Comparison 3 of 3">
+      <div class="inner cmp">
+        <div class="title reveal"><span class="band b-white">Detailed Comparison · 3 / 3</span></div>
+        <div class="cmp-head reveal">
+          <div class="b-white">Feature</div><div class="b-amber">Traditional DB</div><div class="b-cyan">Blockchain</div>
+        </div>
+        <div class="cmp-row reveal"><div class="cell f">Fault tolerance</div><div class="cell d" data-l="DATABASE">Single point of failure unless replicated</div><div class="cell b" data-l="BLOCKCHAIN">No single point of failure</div></div>
+        <div class="cmp-row reveal"><div class="cell f">Security model</div><div class="cell d" data-l="DATABASE">Passwords, firewalls, backups</div><div class="cell b" data-l="BLOCKCHAIN">Hashes, signatures &amp; consensus</div></div>
+        <div class="cmp-row reveal"><div class="cell f">Privacy</div><div class="cell d" data-l="DATABASE">Easy to protect; "right to erase" possible</div><div class="cell b" data-l="BLOCKCHAIN">Public data is visible; erasing is hard</div></div>
+        <div class="cmp-row reveal"><div class="cell f">Upgrades</div><div class="cell d" data-l="DATABASE">Admin updates anytime</div><div class="cell b" data-l="BLOCKCHAIN">Needs community agreement (forks)</div></div>
+      </div>
+    </section>
+
+    <!-- ===================== 11 · SPEED ===================== -->
+    <section class="slide" aria-label="Speed comparison">
+      <div class="inner">
+        <div class="title reveal"><span class="band b-white">Speed: Transactions Per Second</span></div>
+
+        <div class="bar-row reveal" style="--c: var(--amber); --w: 96%">
+          <div class="bar-label"><span class="band b-glass">Visa network (capacity)</span></div>
+          <div class="bar-wrap"><div class="bar"></div><span class="bar-val band b-amber">≈ 65,000</span></div>
+        </div>
+        <div class="bar-row reveal" style="--c: var(--amber); --w: 80%">
+          <div class="bar-label"><span class="band b-glass">Tuned SQL database</span></div>
+          <div class="bar-wrap"><div class="bar"></div><span class="bar-val band b-amber">10,000+</span></div>
+        </div>
+        <div class="bar-row reveal" style="--c: var(--accent); --w: 62%">
+          <div class="bar-label"><span class="band b-glass">Solana (real-world)</span></div>
+          <div class="bar-wrap"><div class="bar"></div><span class="bar-val band b-cyan">≈ 1,000+</span></div>
+        </div>
+        <div class="bar-row reveal" style="--c: var(--accent); --w: 30%">
+          <div class="bar-label"><span class="band b-glass">Ethereum (base layer)</span></div>
+          <div class="bar-wrap"><div class="bar"></div><span class="bar-val band b-cyan">≈ 15–30</span></div>
+        </div>
+        <div class="bar-row reveal" style="--c: var(--accent); --w: 17%">
+          <div class="bar-label"><span class="band b-glass">Bitcoin</span></div>
+          <div class="bar-wrap"><div class="bar"></div><span class="bar-val band b-cyan">≈ 7</span></div>
+        </div>
+
+        <div class="reveal">
+          <span class="chip" style="background:var(--amber);color:var(--ink)">Database confirm: milliseconds</span>
+          <span class="chip" style="background:var(--accent);color:var(--ink)">Ethereum block: ~12 sec</span>
+          <span class="chip" style="background:var(--accent);color:var(--ink)">Bitcoin block: ~10 min</span>
+        </div>
+        <p class="lead reveal"><span class="band b-glass">Log scale · approximate · varies with hardware and network.</span></p>
+      </div>
+    </section>
+
+    <!-- ===================== 12 · SECURITY ===================== -->
+    <section class="slide" aria-label="Security and risks">
+      <div class="inner">
+        <div class="title reveal"><span class="band b-red">Security &amp; Risks</span></div>
+        <div class="pair">
+          <div class="panel">
+            <div class="ptitle reveal"><svg class="ico" viewBox="0 0 100 122" style="color:#ffb020"><use href="#shield"/></svg><span class="band b-amber">Database risks</span></div>
+            <ul class="bl">
+              <li class="reveal"><span class="band b-glass">Single point of failure</span></li>
+              <li class="reveal"><span class="band b-glass">Insider / admin misuse</span></li>
+              <li class="reveal"><span class="band b-glass">Hacks, SQL injection, ransomware</span></li>
+              <li class="reveal"><span class="band b-glass">Silent edits of records</span></li>
+            </ul>
+          </div>
+          <div class="panel">
+            <div class="ptitle reveal"><svg class="ico" viewBox="0 0 100 122" style="color:#00e5ff"><use href="#shield"/></svg><span class="band b-cyan">Blockchain risks</span></div>
+            <ul class="bl">
+              <li class="reveal"><span class="band b-glass">51% attack (small networks)</span></li>
+              <li class="reveal"><span class="band b-glass">Smart-contract bugs</span></li>
+              <li class="reveal"><span class="band b-glass">Lost private key = lost funds</span></li>
+              <li class="reveal"><span class="band b-glass">Wrong data stays forever</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 13 · PROS & CONS ===================== -->
+    <section class="slide" aria-label="Pros and cons">
+      <div class="inner">
+        <div class="title reveal"><span class="band b-white">Pros &amp; Cons</span></div>
+        <div class="pair">
+          <div class="panel">
+            <div class="ptitle reveal"><span class="band b-amber">Traditional Database</span></div>
+            <ul class="bl">
+              <li class="reveal"><span class="band b-good">✓</span> <span class="band b-glass">Very fast &amp; efficient</span></li>
+              <li class="reveal"><span class="band b-good">✓</span> <span class="band b-glass">Cheap and mature tools</span></li>
+              <li class="reveal"><span class="band b-good">✓</span> <span class="band b-glass">Easy privacy &amp; edits</span></li>
+              <li class="reveal"><span class="band b-red">✗</span> <span class="band b-glass">Must trust the owner</span></li>
+              <li class="reveal"><span class="band b-red">✗</span> <span class="band b-glass">Central point of attack</span></li>
+            </ul>
+          </div>
+          <div class="panel">
+            <div class="ptitle reveal"><span class="band b-cyan">Blockchain</span></div>
+            <ul class="bl">
+              <li class="reveal"><span class="band b-good">✓</span> <span class="band b-glass">Tamper-proof history</span></li>
+              <li class="reveal"><span class="band b-good">✓</span> <span class="band b-glass">Transparent &amp; trustless</span></li>
+              <li class="reveal"><span class="band b-good">✓</span> <span class="band b-glass">No single point of failure</span></li>
+              <li class="reveal"><span class="band b-red">✗</span> <span class="band b-glass">Slow &amp; costly per write</span></li>
+              <li class="reveal"><span class="band b-red">✗</span> <span class="band b-glass">Hard to edit or erase data</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 14 · USE CASES ===================== -->
+    <section class="slide" aria-label="Use cases">
+      <div class="inner">
+        <div class="title reveal"><span class="band b-white">Real-World Use Cases</span></div>
+        <div class="pair">
+          <div class="panel">
+            <div class="ptitle reveal"><span class="band b-amber">Best for Databases</span></div>
+            <div class="tags reveal">
+              <span class="band b-amber">🏦 Core banking</span>
+              <span class="band b-amber">🛒 E-commerce orders</span>
+              <span class="band b-amber">🏥 Hospital records</span>
+              <span class="band b-amber">📱 Social media</span>
+              <span class="band b-amber">📊 Analytics</span>
+              <span class="band b-amber">🏢 ERP / CRM</span>
+            </div>
+          </div>
+          <div class="panel">
+            <div class="ptitle reveal"><span class="band b-cyan">Best for Blockchain</span></div>
+            <div class="tags reveal">
+              <span class="band b-cyan">₿ Cryptocurrency</span>
+              <span class="band b-cyan">🏦 DeFi</span>
+              <span class="band b-cyan">🖼 NFTs &amp; ownership</span>
+              <span class="band b-cyan">🚚 Supply chain</span>
+              <span class="band b-cyan">🏠 Land records</span>
+              <span class="band b-cyan">🪪 Digital identity</span>
+              <span class="band b-cyan">🌍 Cross-border pay</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 15 · DECISION ===================== -->
+    <section class="slide" aria-label="Which one should you use">
+      <div class="inner">
+        <div class="title reveal"><span class="band b-cyan">Which One Should You Use?</span></div>
+
+        <div class="fhead reveal"><div></div><div>NO →</div><div>YES →</div></div>
+
+        <div class="frow reveal">
+          <div class="fq">1. Many parties share data, with no single trusted owner?</div>
+          <div class="fa b-amber" data-l="NO →">Traditional Database</div>
+          <div class="fa b-glass" data-l="YES →">Check next ▼</div>
+        </div>
+        <div class="frow reveal">
+          <div class="fq">2. Must records be permanent &amp; tamper-proof?</div>
+          <div class="fa b-amber" data-l="NO →">Shared DB + audit logs</div>
+          <div class="fa b-glass" data-l="YES →">Check next ▼</div>
+        </div>
+        <div class="frow reveal">
+          <div class="fq">3. Need very high speed, privacy or easy edits?</div>
+          <div class="fa b-cyan" data-l="NO →">Blockchain</div>
+          <div class="fa b-blue" data-l="YES →">Hybrid: DB + Blockchain</div>
+        </div>
+
+        <p class="lead reveal"><span class="band b-glass">Hybrid = store data in a database, anchor its hash on a blockchain.</span></p>
+      </div>
+    </section>
+
+    <!-- ===================== 16 · SUMMARY ===================== -->
+    <section class="slide" aria-label="Summary">
+      <div class="inner">
+        <div class="title reveal"><span class="band b-white">Key Takeaways</span></div>
+
+        <div class="pair">
+          <div class="panel">
+            <div class="ptitle reveal"><span class="band b-amber">📓 Database = private notebook</span></div>
+            <p class="lead reveal"><span class="band b-glass">One owner can write, erase and edit anything. Fast, private, easy.</span></p>
+          </div>
+          <div class="panel">
+            <div class="ptitle reveal"><span class="band b-cyan">📒 Blockchain = shared notebook</span></div>
+            <p class="lead reveal"><span class="band b-glass">Copied to everyone, pen only, no eraser. Slower, but nobody can cheat.</span></p>
+          </div>
+        </div>
+
+        <ul class="bl">
+          <li class="reveal"><span class="band b-amber">Database</span> <span class="band b-glass">= speed, control, privacy</span></li>
+          <li class="reveal"><span class="band b-cyan">Blockchain</span> <span class="band b-glass">= trust, transparency, immutability</span></li>
+          <li class="reveal"><span class="band b-white">Not rivals</span> <span class="band b-glass">— choose the tool by the problem; hybrids are common</span></li>
+        </ul>
+
+        <p class="hindi reveal" lang="hi" style="margin-top:.6em"><span class="band b-blue">डेटाबेस = स्पीड और कंट्रोल · ब्लॉकचेन = भरोसा और पारदर्शिता</span></p>
+        <p class="lead reveal"><span class="band b-cyan">Right tool for the right job.</span></p>
+      </div>
+    </section>
+
+    <!-- ===================== chrome ===================== -->
+    <div class="topbar">
+      <a class="brand" href="https://learncrypto.online" target="_blank" rel="noopener">
+        <span class="dot"></span><span>learn<em>crypto</em>.online</span>
+      </a>
+      <button class="btn small" id="fs" type="button" aria-label="Toggle full screen" hidden>
+        <svg id="fs-in" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>
+        <svg id="fs-out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" style="display:none"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg>
+      </button>
+    </div>
+
+    <nav class="nav" aria-label="Slides">
+      <button class="btn" id="prev" type="button" aria-label="Previous slide">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>
+      </button>
+      <div id="count">1 / 16</div>
+      <button class="btn" id="next" type="button" aria-label="Next slide">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>
+      </button>
+    </nav>
+  </div>
+
+  <!-- ==========================================
+       SVG generators (mesh, star, table, chain)
+  ========================================== -->
+  <script>
+    (() => {
+      const ring = (cx, cy, rx, ry, n) =>
+        Array.from({ length: n }, (_, i) => {
+          const a = -Math.PI / 2 + (i * 2 * Math.PI) / n;
+          return [cx + rx * Math.cos(a), cy + ry * Math.sin(a)];
+        });
+
+      const gens = {
+        star(svg) {
+          svg.setAttribute('viewBox', '0 0 400 360');
+          const pts = ring(200, 180, 150, 125, 6);
+          let s = '';
+          pts.forEach(([x, y]) => {
+            s += `<line x1="200" y1="180" x2="${x}" y2="${y}" stroke="#fff" stroke-opacity=".6" stroke-width="3"/>`;
+          });
+          pts.forEach(([x, y]) => { s += `<use href="#person" x="${x}" y="${y}"/>`; });
+          s += `<rect x="135" y="140" width="130" height="80" rx="14" fill="#ffb020"/>
+                <text x="200" y="192" text-anchor="middle" font-size="30" font-weight="900" fill="#03121f">SERVER</text>`;
+          svg.innerHTML = s;
+        },
+
+        mesh(svg, mode) {
+          svg.setAttribute('viewBox', '0 0 400 360');
+          const pts = ring(200, 180, 150, 125, 6);
+          let s = '';
+          for (let i = 0; i < pts.length; i++)
+            for (let j = i + 1; j < pts.length; j++)
+              s += `<line x1="${pts[i][0]}" y1="${pts[i][1]}" x2="${pts[j][0]}" y2="${pts[j][1]}" stroke="#00e5ff" stroke-opacity=".5" stroke-width="2.5"/>`;
+          pts.forEach(([x, y]) => {
+            s += `<g transform="translate(${x} ${y})">
+                    <circle r="34" fill="#0a1c3a" stroke="#00e5ff" stroke-width="5"/>
+                    <rect x="-16" y="-15" width="32" height="7" rx="3" fill="#00e5ff"/>
+                    <rect x="-16" y="-3"  width="32" height="7" rx="3" fill="#00e5ff"/>
+                    <rect x="-16" y="9"   width="32" height="7" rx="3" fill="#00e5ff"/>
+                  </g>`;
+          });
+          if (mode === 'label') {
+            s += `<rect x="110" y="148" width="180" height="64" rx="14" fill="#00e5ff"/>
+                  <text x="200" y="178" text-anchor="middle" font-size="26" font-weight="900" fill="#03121f">SHARED</text>
+                  <text x="200" y="204" text-anchor="middle" font-size="26" font-weight="900" fill="#03121f">LEDGER</text>`;
+          }
+          svg.innerHTML = s;
+        },
+
+        table(svg, mode) {
+          svg.setAttribute('viewBox', '0 0 400 270');
+          const tamper = mode === 'tamper';
+          const rows = [['1', 'Alice', '100'], ['2', 'Bob', tamper ? '9,999' : '250'], ['3', 'Eve', '75']];
+          let s = `<rect x="4" y="6" width="392" height="52" rx="10" fill="#ffb020"/>
+                   <g font-size="26" font-weight="900" fill="#03121f">
+                     <text x="24" y="42">ID</text><text x="104" y="42">NAME</text><text x="244" y="42">BALANCE</text>
+                   </g>`;
+          rows.forEach((r, i) => {
+            const y = 64 + i * 66;
+            const hit = tamper && i === 1;
+            s += `<rect x="4" y="${y}" width="392" height="58" rx="10" fill="${hit ? '#ff4d4d' : i % 2 ? '#10305c' : '#0a1c3a'}"/>
+                  <g font-size="28" font-weight="800" fill="#fff">
+                    <text x="24" y="${y + 40}">${r[0]}</text>
+                    <text x="104" y="${y + 40}">${r[1]}</text>
+                    <text x="244" y="${y + 40}">${r[2]}</text>
+                  </g>`;
+          });
+          if (tamper) {
+            s += `<text x="200" y="262" text-anchor="middle" font-size="22" font-weight="900" fill="#ffb020">✎ UPDATE accepted — no questions asked</text>`;
+          }
+          svg.innerHTML = s;
+        },
+
+        chain(svg, mode) {
+          svg.setAttribute('viewBox', '0 0 400 580');
+          const tamper = mode === 'tamper';
+          const blocks = [
+            { n: 1, d: 'Alice → Bob : 2', p: '0000', h: '9f3a' },
+            { n: 2, d: tamper ? 'Bob → Eve : 99' : 'Bob → Eve : 1', p: '9f3a', h: tamper ? 'e0b2' : 'c71d' },
+            { n: 3, d: 'Eve → Zed : 1', p: 'c71d', h: '4be8' }
+          ];
+          let s = '';
+          blocks.forEach((b, i) => {
+            const y = 10 + i * 205;
+            const bad2 = tamper && i === 1;
+            const bad3 = tamper && i === 2;
+            const stroke = bad2 || bad3 ? '#ff4d4d' : '#00e5ff';
+            s += `<rect x="6" y="${y}" width="388" height="150" rx="14" fill="#0a1c3a" stroke="${stroke}" stroke-width="5"/>
+                  <text x="22" y="${y + 38}" font-size="26" font-weight="900" fill="${stroke}">BLOCK #${b.n}</text>
+                  <g font-size="25" font-weight="700">
+                    <text x="22" y="${y + 78}"  fill="${bad2 ? '#ff4d4d' : '#fff'}">Data: ${b.d}</text>
+                    <text x="22" y="${y + 110}" fill="${bad3 ? '#ff4d4d' : '#fff'}">Prev: ${b.p}${bad3 ? '  ≠ e0b2' : ''}</text>
+                    <text x="22" y="${y + 140}" fill="${bad2 ? '#ff4d4d' : '#00e5ff'}">Hash: ${b.h}</text>
+                  </g>`;
+            if (bad2) s += `<rect x="288" y="${y + 12}" width="96" height="34" rx="17" fill="#ff4d4d"/><text x="336" y="${y + 36}" text-anchor="middle" font-size="20" font-weight="900" fill="#fff">EDITED</text>`;
+            if (bad3) s += `<rect x="262" y="${y + 12}" width="122" height="34" rx="17" fill="#ff4d4d"/><text x="323" y="${y + 36}" text-anchor="middle" font-size="20" font-weight="900" fill="#fff">✗ BROKEN</text>`;
+            if (i < 2) {
+              const broken = tamper && i === 1;
+              s += `<line x1="200" y1="${y + 152}" x2="200" y2="${y + 202}" stroke="${broken ? '#ff4d4d' : '#fff'}" stroke-width="5" ${broken ? 'stroke-dasharray="10 8" marker-end="url(#arrR)"' : 'marker-end="url(#arr)"'}/>`;
+            }
+          });
+          svg.innerHTML = s;
+        }
+      };
+
+      document.querySelectorAll('svg[data-gen]').forEach((svg) => gens[svg.dataset.gen](svg, svg.dataset.mode));
+    })();
+  </script>
+
+  <!-- ==========================================
+       Deck controls
+  ========================================== -->
+  <script>
+    (() => {
+      const deck = document.getElementById('deck');
+      const slides = [...document.querySelectorAll('.slide')];
+      const prev = document.getElementById('prev');
+      const next = document.getElementById('next');
+      const count = document.getElementById('count');
+      const bar = document.getElementById('progress');
+      let index = 0;
+
+      /* staggered reveal delays */
+      slides.forEach((s) =>
+        s.querySelectorAll('.reveal').forEach((el, k) => el.style.setProperty('--d', (k * 0.09) + 's'))
+      );
+
+      function go(n) {
+        index = Math.max(0, Math.min(slides.length - 1, n));
+        slides.forEach((s, k) => {
+          s.classList.toggle('active', k === index);
+          s.classList.toggle('before', k < index);
+          s.setAttribute('aria-hidden', String(k !== index));
+          if (k === index) s.scrollTop = 0;
+        });
+        prev.disabled = index === 0;
+        next.disabled = index === slides.length - 1;
+        count.textContent = (index + 1) + ' / ' + slides.length;
+        bar.style.width = ((index + 1) / slides.length * 100) + '%';
+        window.__slide = index;
+        window.dispatchEvent(new CustomEvent('slidechange', { detail: index }));
+        history.replaceState(null, '', '#' + (index + 1));
+      }
+
+      prev.addEventListener('click', () => go(index - 1));
+      next.addEventListener('click', () => go(index + 1));
+
+      addEventListener('keydown', (e) => {
+        if (['ArrowRight', 'ArrowDown', 'PageDown', ' ', 'Enter'].includes(e.key)) { e.preventDefault(); go(index + 1); }
+        else if (['ArrowLeft', 'ArrowUp', 'PageUp', 'Backspace'].includes(e.key)) { e.preventDefault(); go(index - 1); }
+        else if (e.key === 'Home') go(0);
+        else if (e.key === 'End') go(slides.length - 1);
+        else if (e.key.toLowerCase() === 'f') toggleFullscreen();
+      });
+
+      let sx = 0, sy = 0;
+      deck.addEventListener('touchstart', (e) => { sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, { passive: true });
+      deck.addEventListener('touchend', (e) => {
+        const dx = e.changedTouches[0].clientX - sx;
+        const dy = e.changedTouches[0].clientY - sy;
+        if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.2) go(index + (dx < 0 ? 1 : -1));
+      }, { passive: true });
+
+      let lock = false;
+      deck.addEventListener('wheel', (e) => {
+        const s = slides[index];
+        if (s.scrollHeight > s.clientHeight + 4 || lock || Math.abs(e.deltaY) < 20) return;
+        lock = true;
+        go(index + (e.deltaY > 0 ? 1 : -1));
+        setTimeout(() => (lock = false), 700);
+      }, { passive: true });
+
+      /* fullscreen */
+      const fsBtn = document.getElementById('fs');
+      const fsIn = document.getElementById('fs-in');
+      const fsOut = document.getElementById('fs-out');
+      const root = document.documentElement;
+      const fsEl = () => document.fullscreenElement || document.webkitFullscreenElement;
+
+      function toggleFullscreen() {
+        if (fsEl()) (document.exitFullscreen || document.webkitExitFullscreen).call(document);
+        else { const r = root.requestFullscreen || root.webkitRequestFullscreen; if (r) r.call(root); }
+      }
+
+      if (document.fullscreenEnabled || document.webkitFullscreenEnabled) fsBtn.hidden = false;
+      fsBtn.addEventListener('click', toggleFullscreen);
+      const syncFs = () => { fsIn.style.display = fsEl() ? 'none' : ''; fsOut.style.display = fsEl() ? '' : 'none'; };
+      document.addEventListener('fullscreenchange', syncFs);
+      document.addEventListener('webkitfullscreenchange', syncFs);
+
+      const h = parseInt(location.hash.slice(1), 10);
+      go(Number.isNaN(h) ? 0 : h - 1);
+    })();
+  </script>
+
+  <script type="importmap">
+    { "imports": { "three": "https://unpkg.com/three@0.160.0/build/three.module.js" } }
+  </script>
+
+  <!-- ==========================================
+       3D background: amber + cyan floating cubes
+  ========================================== -->
+  <script type="module">
+    import * as THREE from 'three';
+
+    const AMBER = 0xffb020, CYAN = 0x00e5ff;
+    const rand = (a, b) => a + Math.random() * (b - a);
+
+    const canvas = document.getElementById('gl');
+    const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+    renderer.setClearColor(0x000000, 0);
+
+    const scene = new THREE.Scene();
+    scene.fog = new THREE.FogExp2(0x05050f, 0.018);
+
+    const camera = new THREE.PerspectiveCamera(45, 16 / 9, 0.1, 200);
+    camera.position.set(0, 0, 14);
+
+    scene.add(new THREE.AmbientLight(0x6070a0, 1.4));
+    const sun = new THREE.DirectionalLight(0xffffff, 2);
+    sun.position.set(5, 8, 8);
+    scene.add(sun);
+    const l1 = new THREE.PointLight(CYAN, 80, 40);  l1.position.set(-6, 3, 5);
+    const l2 = new THREE.PointLight(AMBER, 80, 40); l2.position.set(6, -3, 5);
+    scene.add(l1, l2);
+
+    const floaters = [];
+    for (let i = 0; i < 50; i++) {
+      const col = i % 2 ? CYAN : AMBER;
+      const s = rand(0.3, 0.8);
+      const geo = new THREE.BoxGeometry(s, s, s);
+      const m = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({
+        color: col, emissive: col, emissiveIntensity: 0.15, metalness: 0.7, roughness: 0.4,
+        transparent: true, opacity: 0.28
+      }));
+      m.add(new THREE.LineSegments(
+        new THREE.EdgesGeometry(geo),
+        new THREE.LineBasicMaterial({ color: col, transparent: true, opacity: 0.5 })
+      ));
+      m.rotation.set(rand(0, 3), rand(0, 3), 0);
+      m.userData = { nx: rand(-0.5, 0.5), ny: rand(-0.5, 0.5), z: rand(-14, -2), bx: 0, by: 0, ph: rand(0, 6.28), sp: rand(0.2, 0.7) };
+      scene.add(m);
+      floaters.push(m);
+    }
+
+    const pc = 500, pp = new Float32Array(pc * 3);
+    for (let i = 0; i < pc; i++) { pp[i*3] = rand(-20, 20); pp[i*3+1] = rand(-12, 12); pp[i*3+2] = rand(-15, 6); }
+    const pg = new THREE.BufferGeometry();
+    pg.setAttribute('position', new THREE.BufferAttribute(pp, 3));
+    const particles = new THREE.Points(pg, new THREE.PointsMaterial({
+      color: CYAN, size: 0.06, transparent: true, opacity: 0.5,
+      blending: THREE.AdditiveBlending, sizeAttenuation: true
+    }));
+    scene.add(particles);
+
+    const grid = new THREE.GridHelper(60, 60, 0x0a4a7a, 0x082a4a);
+    grid.position.y = -6.5;
+    scene.add(grid);
+
+    function layout() {
+      const w = canvas.clientWidth || innerWidth, h = canvas.clientHeight || innerHeight;
+      renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
+      renderer.setSize(w, h, false);
+      camera.aspect = w / h;
+      camera.updateProjectionMatrix();
+      const visH = 2 * camera.position.z * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
+      const visW = visH * camera.aspect;
+      floaters.forEach((m) => {
+        const d = m.userData, k = (camera.position.z - d.z) / camera.position.z;
+        d.bx = d.nx * visW * k; d.by = d.ny * visH * k;
+        m.position.z = d.z;
+      });
+    }
+    layout();
+    new ResizeObserver(layout).observe(canvas);
+
+    const clock = new THREE.Clock();
+    const origin = new THREE.Vector3();
+
+    renderer.setAnimationLoop(() => {
+      const t = clock.getElapsedTime();
+      floaters.forEach((m) => {
+        const d = m.userData;
+        m.position.x = d.bx + Math.cos(t * d.sp * 0.8 + d.ph) * 1.2;
+        m.position.y = d.by + Math.sin(t * d.sp + d.ph) * 1.2;
+        m.rotation.x += 0.002;
+        m.rotation.y += 0.003;
+      });
+      particles.rotation.y = t * 0.01;
+      camera.position.x = Math.sin(t * 0.08) * 0.4;
+      camera.position.y = Math.cos(t * 0.1) * 0.25;
+      camera.lookAt(origin);
+      renderer.render(scene, camera);
+    });
+  </script>
+</body>
+</html>

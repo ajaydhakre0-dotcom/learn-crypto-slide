@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5, user-scalable=yes">
+  <title>Smart Contracts · iPad friendly · large font</title>
+
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"
+      }
+    }
+  </script>
+
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      background: #030914;
+      color: white;
+      font-family: system-ui, 'Segoe UI', Arial, sans-serif;
+      overflow: hidden;
+      height: 100vh;
+      width: 100vw;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .slide {
+      width: 100vw;
+      height: 100vh;
+      padding: 1.8vh 3vw;
+      position: relative;
+      overflow: hidden;
+      background: radial-gradient(ellipse at 70% 45%, #103c4e 0%, #091c30 45%, #030914 90%);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .grid {
+      position: absolute;
+      inset: 0;
+      opacity: 0.13;
+      background-image:
+        linear-gradient(#00dfff 1px, transparent 1px),
+        linear-gradient(90deg, #00dfff 1px, transparent 1px);
+      background-size: 45px 45px;
+      transform: perspective(500px) rotateX(60deg) scale(2);
+      transform-origin: bottom;
+      pointer-events: none;
+    }
+
+    .content {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      gap: 0.9vh;
+    }
+
+    /* ---------- LARGE TYPOGRAPHY ---------- */
+    .tag {
+      color: #00e5ff;
+      font-size: clamp(0.8rem, 1.2vw, 1.05rem);
+      letter-spacing: 0.4vw;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      font-size: clamp(2.4rem, 5.5vw, 4.8rem);
+      line-height: 1.05;
+      margin: 0.3vh 0 0.4vh;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    h1 span { color: #00e5ff; font-weight: 300; }
+
+    .subtitle {
+      color: #b8d0e2;
+      font-size: clamp(1rem, 1.6vw, 1.35rem);
+      line-height: 1.5;
+      max-width: 90%;
+      margin-bottom: 0.3vh;
+    }
+
+    /* ---------- MAIN GRID ---------- */
+    .main {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 1.8vw;
+      margin-top: 0.4vh;
+      flex: 1 1 auto;
+      min-height: 0;
+    }
+
+    .panel {
+      background: rgba(8, 25, 42, 0.92);
+      border: 1px solid #1d5970;
+      border-radius: 18px;
+      padding: 1.6vh 1.5vw;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      backdrop-filter: blur(3px);
+    }
+
+    .panel h2 {
+      color: #00e5ff;
+      font-size: clamp(1.1rem, 1.6vw, 1.45rem);
+      margin-bottom: 0.8vh;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .panel p {
+      color: #c2d6e6;
+      font-size: clamp(0.85rem, 1.15vw, 1.05rem);
+      line-height: 1.6;
+    }
+
+    /* ---------- DEMO ACTORS ---------- */
+    .demo {
+      display: flex;
+      flex-direction: column;
+      gap: 1vh;
+      flex: 1 1 auto;
+      min-height: 0;
+    }
+
+    .actor {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1vw;
+      background: #0b2236;
+      border: 1px solid #20516a;
+      border-radius: 14px;
+      padding: 1.2vh 1.2vw;
+    }
+
+    .actor strong {
+      font-size: clamp(0.95rem, 1.25vw, 1.15rem);
+      color: #e2f8ff;
+      display: block;
+    }
+
+    .actor small {
+      font-size: clamp(0.7rem, 0.95vw, 0.85rem);
+      color: #9fc0d6;
+      display: block;
+      margin-top: 0.2vh;
+    }
+
+    .arrow {
+      color: #00e5ff;
+      font-size: clamp(1.4rem, 1.8vw, 1.8rem);
+    }
+
+    .contract {
+      border: 2px solid #00d9c3;
+      background: #062d34;
+      border-radius: 16px;
+      padding: 1.4vh 1.2vw;
+      text-align: center;
+      box-shadow: 0 0 25px #00d9c333;
+      flex-shrink: 0;
+    }
+
+    .contract h3 {
+      color: #47ffda;
+      font-size: clamp(1rem, 1.3vw, 1.25rem);
+      margin-bottom: 0.5vh;
+      font-weight: 800;
+    }
+
+    .contract p {
+      font-size: clamp(0.8rem, 1vw, 0.95rem);
+      color: #c8e8ea;
+      line-height: 1.5;
+    }
+
+    .status {
+      padding: 1.2vh 1.1vw;
+      border-radius: 10px;
+      background: #061522;
+      border: 1px solid #1a465e;
+      color: #b0d5e8;
+      font-size: clamp(0.8rem, 1.05vw, 1rem);
+      line-height: 1.5;
+      flex-shrink: 0;
+      min-height: 3em;
+      display: flex;
+      align-items: center;
+    }
+
+    .controls {
+      display: flex;
+      gap: 1vw;
+      flex-wrap: wrap;
+      margin-top: auto;
+      padding-top: 0.8vh;
+      flex-shrink: 0;
+    }
+
+    button {
+      background: #00d9ef;
+      color: #00121c;
+      border: none;
+      padding: 1.2vh 1.6vw;
+      border-radius: 12px;
+      font-weight: 800;
+      font-size: clamp(0.85rem, 1.15vw, 1.05rem);
+      cursor: pointer;
+      transition: 0.15s;
+      box-shadow: 0 0 15px rgba(0, 217, 239, 0.35);
+    }
+
+    button.secondary {
+      background: #17374c;
+      color: white;
+      border: 1px solid #28617b;
+      box-shadow: none;
+    }
+
+    button:hover { filter: brightness(1.2); transform: scale(1.02); }
+
+    /* ---------- CODE BLOCK ---------- */
+    .code {
+      background: #04111e;
+      border: 1px solid #17465e;
+      border-radius: 12px;
+      padding: 1.4vh 1.2vw;
+      font-family: 'Courier New', monospace;
+      font-size: clamp(0.75rem, 1vw, 0.95rem);
+      color: #8effe0;
+      line-height: 1.8;
+      overflow-wrap: anywhere;
+      flex-shrink: 0;
+    }
+
+    .code .muted { color: #7fa6bb; }
+
+    /* ---------- 3D SCENE ---------- */
+    .scene-panel {
+      position: relative;
+      border: 1px solid #1b536d;
+      border-radius: 14px;
+      overflow: hidden;
+      background: radial-gradient(circle, #10516a44, transparent 70%);
+      flex: 1 1 auto;
+      min-height: 110px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    #scene {
+      flex: 1 1 auto;
+      width: 100%;
+      min-height: 0;
+    }
+
+    .scene-label {
+      position: absolute;
+      top: 0.8vh;
+      left: 1vw;
+      color: #00e5ff;
+      font-size: clamp(0.55rem, 0.8vw, 0.75rem);
+      letter-spacing: 0.15vw;
+      z-index: 3;
+      font-weight: 600;
+      pointer-events: none;
+      text-shadow: 0 0 8px #030914;
+    }
+
+    .panel-note {
+      margin-top: 0.8vh;
+      color: #b8d0e2;
+      font-size: clamp(0.75rem, 1vw, 0.95rem);
+      line-height: 1.5;
+      flex-shrink: 0;
+    }
+
+    /* ---------- BOTTOM FEATURES ---------- */
+    .bottom {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.1vw;
+      margin-top: 0.9vh;
+      flex: 0 0 auto;
+    }
+
+    .feature {
+      background: #091c2c;
+      border: 1px solid #19445a;
+      border-radius: 12px;
+      padding: 1.1vh 1vw;
+    }
+
+    .feature h3 {
+      color: #00e5ff;
+      font-size: clamp(0.75rem, 1.05vw, 0.95rem);
+      margin-bottom: 0.4vh;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+    }
+
+    .feature p {
+      color: #b0c8da;
+      font-size: clamp(0.65rem, 0.9vw, 0.85rem);
+      line-height: 1.45;
+    }
+
+    .footer {
+      color: #6b8ea6;
+      font-size: clamp(0.55rem, 0.8vw, 0.75rem);
+      letter-spacing: 0.2vw;
+      margin-top: 0.4vh;
+      text-align: right;
+      flex: 0 0 auto;
+    }
+
+    /* ---------- iPAD / RESPONSIVE ---------- */
+    @media (max-width: 900px) {
+      .slide { padding: 1.2vh 2vw; }
+      .main { gap: 1.2vw; }
+      .panel { padding: 1.2vh 1.2vw; }
+      .bottom { gap: 0.8vw; }
+    }
+
+    @media (max-height: 700px) {
+      .slide { padding: 1vh 2vw; }
+      h1 { font-size: clamp(1.8rem, 4.5vw, 3rem); }
+      .subtitle { font-size: 0.85rem; }
+      .panel h2 { font-size: 1rem; }
+      .panel p { font-size: 0.75rem; }
+      .actor strong { font-size: 0.85rem; }
+      .actor small { font-size: 0.65rem; }
+      .contract h3 { font-size: 0.9rem; }
+      .contract p { font-size: 0.7rem; }
+      .code { font-size: 0.7rem; }
+      .feature p { font-size: 0.55rem; }
+    }
+
+    @media (orientation: landscape) and (max-height: 800px) {
+      .scene-panel { min-height: 90px; }
+    }
+
+    .content, .slide, .main, .bottom { overflow: hidden; }
+  </style>
+</head>
+
+<body>
+  <div class="slide">
+    <div class="grid"></div>
+
+    <div class="content">
+      <div>
+        <div class="tag">BLOCKCHAIN MASTERCLASS · 13</div>
+        <h1>SMART <span>CONTRACTS</span></h1>
+        <p class="subtitle">
+          Self-executing code on Blockchain · Automated agreements without manual intermediaries.
+        </p>
+      </div>
+
+      <div class="main">
+        <!-- LEFT: HOW IT WORKS DEMO -->
+        <div class="panel">
+          <h2>01 / HOW SMART CONTRACT WORKS</h2>
+
+          <div class="demo">
+            <div class="actor">
+              <div>
+                <strong>👤 RAHUL</strong>
+                <small>Buyer · Sends payment</small>
+              </div>
+              <div class="arrow">➜</div>
+              <div>
+                <strong>🛒 ORDER</strong>
+                <small>Digital purchase</small>
+              </div>
+            </div>
+
+            <div class="contract">
+              <h3>◆ SMART CONTRACT</h3>
+              <p>IF payment received AND delivery confirmed</p>
+              <p>THEN release payment to seller</p>
+            </div>
+
+            <div class="actor">
+              <div>
+                <strong>📦 SELLER</strong>
+                <small>Receives payment</small>
+              </div>
+              <div class="arrow">←</div>
+              <div>
+                <strong>🔗 BLOCKCHAIN</strong>
+                <small>Contract execution record</small>
+              </div>
+            </div>
+
+            <div class="status" id="status">
+              Waiting for order... Click START CONTRACT to see the simulation.
+            </div>
+
+            <div class="controls">
+              <button id="start">▶ START CONTRACT</button>
+              <button class="secondary" id="reset">↻ RESET</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- RIGHT: LOGIC + 3D SCENE -->
+        <div class="panel">
+          <h2>02 / SMART CONTRACT LOGIC</h2>
+
+          <div class="code">
+            <span class="muted">// Educational pseudocode</span><br>
+            IF paymentReceived == true<br>
+            &nbsp;&nbsp;AND deliveryConfirmed == true<br>
+            {<br>
+            &nbsp;&nbsp;releasePayment(seller);<br>
+            &nbsp;&nbsp;updateOrderStatus();<br>
+            }<br>
+            ELSE<br>
+            {<br>
+            &nbsp;&nbsp;keepOrderPending();<br>
+            }
+          </div>
+
+          <h2 style="margin-top: 1.2vh;">03 / 3D CONTRACT ENGINE</h2>
+          <div class="scene-panel">
+            <div class="scene-label">AUTOMATED BLOCKCHAIN EXECUTION</div>
+            <div id="scene"></div>
+          </div>
+
+          <p class="panel-note">
+            Smart Contract एक program है जो Blockchain पर deploy होता है। जब उसकी predefined conditions पूरी होती हैं, तो उसका code execute होता है।
+          </p>
+        </div>
+      </div>
+
+      <div class="bottom">
+        <div class="feature">
+          <h3>01 · AUTOMATION</h3>
+          <p>Predefined rules के अनुसार actions execute होते हैं।</p>
+        </div>
+        <div class="feature">
+          <h3>02 · TRANSPARENCY</h3>
+          <p>On-chain contract logic और transactions inspect किए जा सकते हैं।</p>
+        </div>
+        <div class="feature">
+          <h3>03 · IMMUTABILITY</h3>
+          <p>Deployment के बाद code को बदलना सामान्यतः आसान नहीं होता।</p>
+        </div>
+        <div class="feature">
+          <h3>04 · REAL USE CASES</h3>
+          <p>DeFi, NFTs, DAOs, tokenization और automated payments.</p>
+        </div>
+      </div>
+
+      <div class="footer">
+        LEARN CRYPTO ACADEMY · SMART CONTRACT TECHNOLOGY
+      </div>
+    </div>
+  </div>
+
+  <script type="module">
+    import * as THREE from 'three';
+
+    const container = document.getElementById('scene');
+    if (!container) throw new Error('scene container missing');
+
+    const scene = new THREE.Scene();
+    scene.background = null;
+
+    const camera = new THREE.PerspectiveCamera(
+      45,
+      container.clientWidth / container.clientHeight,
+      0.1,
+      100
+    );
+    camera.position.set(0, 0, 7);
+
+    const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+    renderer.setSize(container.clientWidth, container.clientHeight);
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.setClearColor(0x000000, 0);
+    container.appendChild(renderer.domElement);
+
+    // lights
+    scene.add(new THREE.AmbientLight(0xffffff, 1.6));
+    const keyLight = new THREE.PointLight(0x00e5ff, 70, 20, 2);
+    keyLight.position.set(3, 4, 6);
+    scene.add(keyLight);
+
+    const rimLight = new THREE.PointLight(0x7affd9, 40, 20, 2);
+    rimLight.position.set(-4, -2, 4);
+    scene.add(rimLight);
+
+    // ---- contract engine core ----
+    const core = new THREE.Group();
+    scene.add(core);
+
+    // outer wireframe cube
+    const cube = new THREE.Mesh(
+      new THREE.BoxGeometry(1.5, 1.5, 1.5),
+      new THREE.MeshStandardMaterial({
+        color: 0x087c91,
+        emissive: 0x00cbd8,
+        emissiveIntensity: 0.7,
+        metalness: 0.75,
+        roughness: 0.2,
+        wireframe: true
+      })
+    );
+    core.add(cube);
+
+    // inner glowing octahedron
+    const inner = new THREE.Mesh(
+      new THREE.OctahedronGeometry(0.65, 2),
+      new THREE.MeshStandardMaterial({
+        color: 0x00ffcc,
+        emissive: 0x00b99d,
+        emissiveIntensity: 1.3,
+        metalness: 0.5,
+        roughness: 0.2
+      })
+    );
+    core.add(inner);
+
+    // orbit rings
+    for (let i = 0; i < 3; i++) {
+      const ring = new THREE.Mesh(
+        new THREE.TorusGeometry(1.5 + i * 0.22, 0.014, 8, 100),
+        new THREE.MeshBasicMaterial({ color: 0x00dfff })
+      );
+      ring.rotation.x = Math.PI / 2 + i * 0.5;
+      core.add(ring);
+    }
+
+    // particles
+    const particlesGeometry = new THREE.BufferGeometry();
+    const positions = [];
+    for (let i = 0; i < 350; i++) {
+      positions.push(
+        (Math.random() - 0.5) * 9,
+        (Math.random() - 0.5) * 6,
+        (Math.random() - 0.5) * 5
+      );
+    }
+    particlesGeometry.setAttribute(
+      'position',
+      new THREE.Float32BufferAttribute(positions, 3)
+    );
+    const particles = new THREE.Points(
+      particlesGeometry,
+      new THREE.PointsMaterial({
+        color: 0x00dfff,
+        size: 0.025,
+        transparent: true,
+        opacity: 0.8
+      })
+    );
+    scene.add(particles);
+
+    // ---- simulation logic ----
+    let running = false;
+    let phase = 0;
+    let elapsed = 0;
+
+    const messages = [
+      'Step 1: Rahul creates a purchase order.',
+      'Step 2: Payment is submitted to the contract.',
+      'Step 3: Delivery confirmation condition is checked.',
+      'Step 4: Contract logic executes the payment release in this demo.'
+    ];
+
+    const statusEl = document.getElementById('status');
+
+    function start() {
+      running = true;
+      phase = 0;
+      elapsed = 0;
+      if (statusEl) statusEl.textContent = messages[0];
+    }
+
+    function reset() {
+      running = false;
+      phase = 0;
+      elapsed = 0;
+      if (statusEl) statusEl.textContent =
+        'Waiting for order... Click START CONTRACT to see the simulation.';
+    }
+
+    document.getElementById('start')?.addEventListener('click', start);
+    document.getElementById('reset')?.addEventListener('click', reset);
+
+    // ---- animation ----
+    function animate() {
+      requestAnimationFrame(animate);
+      const time = performance.now() * 0.001;
+
+      // engine rotation
+      core.rotation.x += 0.003;
+      core.rotation.y += 0.006;
+      inner.rotation.y -= 0.008;
+      particles.rotation.y += 0.0004;
+
+      if (running) {
+        elapsed += 0.016;
+        const nextPhase = Math.min(3, Math.floor(elapsed / 2));
+
+        if (nextPhase !== phase) {
+          phase = nextPhase;
+          if (statusEl) statusEl.textContent = messages[phase];
+        }
+
+        if (elapsed >= 8) {
+          running = false;
+          if (statusEl) statusEl.textContent =
+            '✓ Demo completed: contract condition passed and payment released in this simulation.';
+        }
+      }
+
+      renderer.render(scene, camera);
+    }
+    animate();
+
+    // ---- resize ----
+    function resizeScene() {
+      const w = container.clientWidth;
+      const h = container.clientHeight;
+      if (w === 0 || h === 0) return;
+      camera.aspect = w / h;
+      camera.updateProjectionMatrix();
+      renderer.setSize(w, h);
+    }
+
+    window.addEventListener('resize', resizeScene);
+    window.addEventListener('load', resizeScene);
+    setTimeout(resizeScene, 150);
+
+    if (window.ResizeObserver) {
+      const ro = new ResizeObserver(() => resizeScene());
+      ro.observe(container);
+    }
+  </script>
+
+<script type="module" src="./13-smart-contracts.js"></script>
+</body>
+</html>

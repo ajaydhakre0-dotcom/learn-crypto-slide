@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5, user-scalable=yes">
+  <title>Layer 1 vs Layer 2 · iPad friendly · large font</title>
+
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"
+      }
+    }
+  </script>
+
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      background: #030914;
+      color: white;
+      font-family: system-ui, 'Segoe UI', Arial, sans-serif;
+      overflow: hidden;
+      height: 100vh;
+      width: 100vw;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .slide {
+      width: 100vw;
+      height: 100vh;
+      padding: 1.8vh 3vw;
+      position: relative;
+      overflow: hidden;
+      background: radial-gradient(ellipse at 50% 45%, #12344e, #071523 48%, #030914 90%);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .grid {
+      position: absolute;
+      inset: 0;
+      opacity: 0.13;
+      background-image:
+        linear-gradient(#00baff 1px, transparent 1px),
+        linear-gradient(90deg, #00baff 1px, transparent 1px);
+      background-size: 45px 45px;
+      transform: perspective(500px) rotateX(60deg) scale(2);
+      transform-origin: bottom;
+      pointer-events: none;
+    }
+
+    .content {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      gap: 0.9vh;
+    }
+
+    /* ---------- LARGE TYPOGRAPHY ---------- */
+    .tag {
+      color: #00e5ff;
+      font-size: clamp(0.8rem, 1.2vw, 1.05rem);
+      letter-spacing: 0.4vw;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      font-size: clamp(2.4rem, 5.5vw, 4.8rem);
+      line-height: 1.05;
+      margin: 0.3vh 0 0.4vh;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    h1 span { color: #00e5ff; font-weight: 300; }
+
+    .subtitle {
+      color: #b8d0e2;
+      font-size: clamp(1rem, 1.6vw, 1.35rem);
+      line-height: 1.5;
+      max-width: 90%;
+      margin-bottom: 0.3vh;
+    }
+
+    /* ---------- COMPARISON GRID ---------- */
+    .comparison {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.8vw;
+      margin-top: 0.4vh;
+      flex: 1 1 auto;
+      min-height: 0;
+    }
+
+    .world {
+      height: 100%;
+      position: relative;
+      overflow: hidden;
+      border: 1px solid #22516b;
+      border-radius: 18px;
+      background: linear-gradient(145deg, #101f35, #06101e);
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 0 25px rgba(0, 180, 255, 0.08);
+    }
+
+    .world.l1 {
+      border-color: #2e8b9c;
+      box-shadow: 0 0 30px rgba(0, 200, 255, 0.15);
+    }
+    .world.l2 {
+      border-color: #6d4fa6;
+      box-shadow: 0 0 30px rgba(160, 100, 255, 0.15);
+    }
+
+    .world-title {
+      position: relative;
+      z-index: 5;
+      font-size: clamp(1.3rem, 2.2vw, 2rem);
+      font-weight: 800;
+      padding: 1.2vh 1.8vw 0;
+      letter-spacing: 0.02em;
+    }
+
+    .l1 .world-title { color: #46e0ff; }
+    .l2 .world-title { color: #b48cff; }
+
+    .world-subtitle {
+      position: relative;
+      z-index: 5;
+      padding: 0.4vh 1.8vw 0.6vh;
+      color: #9eb5c8;
+      font-size: clamp(0.65rem, 1vw, 0.9rem);
+      letter-spacing: 0.08em;
+      font-weight: 500;
+      text-transform: uppercase;
+    }
+
+    .scene {
+      position: relative;
+      flex: 1 1 auto;
+      width: 100%;
+      min-height: 0;
+      z-index: 1;
+    }
+
+    .world-status {
+      position: relative;
+      z-index: 5;
+      margin: 0 1.2vw 1.2vh;
+      background: #04111de0;
+      padding: 1vh 1.2vw;
+      border-radius: 10px;
+      font-size: clamp(0.8rem, 1.15vw, 1.05rem);
+      color: #b2d0e6;
+      border: 1px solid #1e4e68;
+      backdrop-filter: blur(3px);
+      line-height: 1.35;
+      min-height: 3.4em;
+      display: flex;
+      align-items: center;
+    }
+
+    /* ---------- DETAILS ---------- */
+    .details {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.8vw;
+      margin: 0.8vh 0 0.4vh;
+      flex: 0 0 auto;
+    }
+
+    .detail {
+      background: #081b2c;
+      border: 1px solid #1b435a;
+      padding: 1.2vh 1.6vw;
+      border-radius: 16px;
+    }
+
+    .detail h2 {
+      font-size: clamp(1rem, 1.45vw, 1.3rem);
+      margin-bottom: 0.5vh;
+      font-weight: 800;
+    }
+
+    .l1-text { color: #46e0ff; }
+    .l2-text { color: #b48cff; }
+
+    .detail ul {
+      padding-left: 1.4vw;
+      color: #b6cddd;
+      font-size: clamp(0.75rem, 1.05vw, 0.95rem);
+      line-height: 1.7;
+      list-style-type: '›  ';
+    }
+
+    .detail li::marker { color: #00e5ff; }
+
+    /* ---------- BOTTOM FEATURE CARDS ---------- */
+    .bottom {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.2vw;
+      margin-top: 0.6vh;
+      flex: 0 0 auto;
+    }
+
+    .feature {
+      background: #081a2a;
+      border: 1px solid #173e54;
+      border-radius: 12px;
+      padding: 1vh 1vw;
+    }
+
+    .feature h3 {
+      color: #00e5ff;
+      font-size: clamp(0.7rem, 1vw, 0.9rem);
+      margin-bottom: 0.3vh;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+    }
+
+    .feature p {
+      color: #b0c8da;
+      font-size: clamp(0.6rem, 0.85vw, 0.8rem);
+      line-height: 1.45;
+    }
+
+    /* ---------- CONTROLS ---------- */
+    .controls {
+      display: flex;
+      gap: 1vw;
+      margin: 0.6vh 0 0.2vh;
+      flex-wrap: wrap;
+      align-items: center;
+      flex: 0 0 auto;
+    }
+
+    button {
+      background: #00d9f5;
+      color: #00121c;
+      padding: 1.2vh 2vw;
+      border: none;
+      border-radius: 12px;
+      font-weight: 800;
+      font-size: clamp(0.85rem, 1.15vw, 1.05rem);
+      cursor: pointer;
+      transition: 0.15s;
+      box-shadow: 0 0 15px #00d9f540;
+    }
+
+    button.secondary {
+      background: #17374c;
+      color: #d2eaf4;
+      border: 1px solid #28617b;
+      box-shadow: none;
+    }
+
+    button:hover { filter: brightness(1.25); transform: scale(1.02); }
+
+    /* ---------- FOOTER ---------- */
+    .footer {
+      color: #5d7c91;
+      font-size: clamp(0.55rem, 0.8vw, 0.75rem);
+      letter-spacing: 0.2vw;
+      margin-top: 0.4vh;
+      text-align: right;
+      flex: 0 0 auto;
+    }
+
+    /* ---------- iPAD / TABLET ADJUSTMENTS ---------- */
+    @media (max-width: 900px) {
+      .slide { padding: 1.2vh 2vw; }
+      .comparison { gap: 1.2vw; }
+      .world-status { font-size: 0.8rem; min-height: 3.2em; }
+      .detail ul { padding-left: 2vw; }
+      .bottom { gap: 0.8vw; }
+    }
+
+    @media (max-height: 700px) {
+      .slide { padding: 1vh 2.5vw; }
+      h1 { font-size: clamp(1.8rem, 4.5vw, 2.8rem); }
+      .subtitle { font-size: 0.85rem; }
+      .world-title { font-size: 1.2rem; padding-top: 0.8vh; }
+      .world-subtitle { font-size: 0.65rem; }
+      .world-status { font-size: 0.7rem; padding: 0.6vh 0.8vw; min-height: 3em; }
+      .detail h2 { font-size: 0.95rem; }
+      .detail ul { font-size: 0.7rem; line-height: 1.5; }
+      .feature p { font-size: 0.55rem; }
+      .controls button { padding: 0.8vh 1.2vw; font-size: 0.8rem; }
+    }
+
+    @media (orientation: landscape) and (max-height: 800px) {
+      .world { min-height: 160px; }
+    }
+
+    .content, .slide, .comparison, .details, .bottom { overflow: hidden; }
+  </style>
+</head>
+
+<body>
+  <div class="slide">
+    <div class="grid"></div>
+
+    <div class="content">
+      <!-- header -->
+      <div>
+        <div class="tag">BLOCKCHAIN MASTERCLASS · 14</div>
+        <h1>LAYER 1 <span>vs</span> LAYER 2</h1>
+        <p class="subtitle">
+          Scaling solutions compared — base chain security versus off-chain speed.
+        </p>
+      </div>
+
+      <!-- two 3D worlds -->
+      <div class="comparison">
+        <div class="world l1">
+          <div class="world-title">01 · LAYER 1</div>
+          <div class="world-subtitle">BASE CHAIN · SECURITY · DECENTRALIZATION</div>
+          <div id="l1Scene" class="scene"></div>
+          <div id="l1Status" class="world-status">
+            Layer 1 is the foundation — secure, decentralized, but can be slow.
+          </div>
+        </div>
+
+        <div class="world l2">
+          <div class="world-title">02 · LAYER 2</div>
+          <div class="world-subtitle">OFF-CHAIN · SPEED · LOW FEES</div>
+          <div id="l2Scene" class="scene"></div>
+          <div id="l2Status" class="world-status">
+            Layer 2 scales the base chain by processing transactions off-chain.
+          </div>
+        </div>
+      </div>
+
+      <!-- controls -->
+      <div class="controls">
+        <button id="run">▶ RUN BOTH SIMULATIONS</button>
+        <button id="reset" class="secondary">↻ RESET</button>
+      </div>
+
+      <!-- key differences -->
+      <div class="details">
+        <div class="detail">
+          <h2 class="l1-text">⛓️ LAYER 1 (Base Chain)</h2>
+          <ul>
+            <li>The main blockchain (e.g., Bitcoin, Ethereum).</li>
+            <li>Provides security and final settlement.</li>
+            <li>Limited by block size and speed.</li>
+            <li>Can be expensive during high demand.</li>
+          </ul>
+        </div>
+        <div class="detail">
+          <h2 class="l2-text">⚡ LAYER 2 (Scaling)</h2>
+          <ul>
+            <li>Built on top of Layer 1 (e.g., rollups, sidechains).</li>
+            <li>Processes transactions off-chain for speed.</li>
+            <li>Lower fees and higher throughput.</li>
+            <li>Settles back to Layer 1 for security.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- four feature cards -->
+      <div class="bottom">
+        <div class="feature">
+          <h3>SPEED</h3>
+          <p>L1 is slower. L2 is faster and handles more transactions.</p>
+        </div>
+        <div class="feature">
+          <h3>FEES</h3>
+          <p>L1 fees can spike. L2 fees are usually much lower.</p>
+        </div>
+        <div class="feature">
+          <h3>SECURITY</h3>
+          <p>L1 provides base security. L2 inherits security from L1.</p>
+        </div>
+        <div class="feature">
+          <h3>USE CASE</h3>
+          <p>L1 for settlement. L2 for everyday transactions and apps.</p>
+        </div>
+      </div>
+
+      <!-- footer -->
+      <div class="footer">
+        LEARN CRYPTO ACADEMY · BLOCKCHAIN SCALING SOLUTIONS
+      </div>
+    </div>
+  </div>
+
+  <script type="module">
+    import * as THREE from 'three';
+
+    // --- create 3D world inside a container ---
+    function createWorld(id, type) {
+      const container = document.getElementById(id);
+      if (!container) return null;
+
+      const scene = new THREE.Scene();
+      scene.background = null;
+
+      const camera = new THREE.PerspectiveCamera(
+        45,
+        container.clientWidth / container.clientHeight,
+        0.1,
+        100
+      );
+      camera.position.set(0, 0, 8);
+
+      const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+      renderer.setSize(container.clientWidth, container.clientHeight);
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+      renderer.setClearColor(0x000000, 0);
+      container.appendChild(renderer.domElement);
+
+      // lights
+      scene.add(new THREE.AmbientLight(0xffffff, 1.8));
+      const light = new THREE.PointLight(type === 'l1' ? 0x46e0ff : 0xb48cff, 40, 20, 2);
+      light.position.set(2, 3, 6);
+      scene.add(light);
+
+      const objects = [];
+      const color = type === 'l1' ? 0x46e0ff : 0xb48cff;
+
+      // --- L1: solid block towers (base chain) ---
+      if (type === 'l1') {
+        for (let i = 0; i < 3; i++) {
+          const group = new THREE.Group();
+
+          const block = new THREE.Mesh(
+            new THREE.BoxGeometry(1.2, 1.4, 0.8),
+            new THREE.MeshStandardMaterial({
+              color: 0x0c4b66,
+              emissive: 0x0099cc,
+              emissiveIntensity: 0.5,
+              metalness: 0.6,
+              roughness: 0.3,
+              wireframe: false
+            })
+          );
+          group.add(block);
+
+          // wireframe overlay
+          const wire = new THREE.Mesh(
+            new THREE.BoxGeometry(1.2, 1.4, 0.8),
+            new THREE.MeshBasicMaterial({
+              color: color,
+              wireframe: true,
+              transparent: true,
+              opacity: 0.5
+            })
+          );
+          group.add(wire);
+
+          group.position.set((i - 1) * 2.2, -0.1, 0);
+          scene.add(group);
+          objects.push(group);
+        }
+      } else {
+        // --- L2: stacked layers with particles flowing ---
+        for (let i = 0; i < 3; i++) {
+          const group = new THREE.Group();
+
+          // flat layer plate
+          const layer = new THREE.Mesh(
+            new THREE.CylinderGeometry(0.9, 0.9, 0.12, 6),
+            new THREE.MeshStandardMaterial({
+              color: 0x3a2a66,
+              emissive: 0x7a4fd9,
+              emissiveIntensity: 0.7,
+              metalness: 0.7,
+              roughness: 0.25
+            })
+          );
+          group.add(layer);
+
+          // ring around layer
+          const ring = new THREE.Mesh(
+            new THREE.TorusGeometry(1.05, 0.04, 8, 6),
+            new THREE.MeshBasicMaterial({ color: color })
+          );
+          ring.rotation.x = Math.PI / 2;
+          group.add(ring);
+
+          group.position.set((i - 1) * 1.8, -0.6 + i * 0.55, 0);
+          scene.add(group);
+          objects.push(group);
+        }
+      }
+
+      // particles
+      const particlePositions = [];
+      for (let i = 0; i < 250; i++) {
+        particlePositions.push(
+          (Math.random() - 0.5) * 9,
+          (Math.random() - 0.5) * 5,
+          (Math.random() - 0.5) * 3
+        );
+      }
+
+      const geometry = new THREE.BufferGeometry();
+      geometry.setAttribute(
+        'position',
+        new THREE.Float32BufferAttribute(particlePositions, 3)
+      );
+
+      const particles = new THREE.Points(
+        geometry,
+        new THREE.PointsMaterial({
+          color: color,
+          size: 0.035,
+          transparent: true,
+          opacity: 0.8
+        })
+      );
+      scene.add(particles);
+
+      return { scene, camera, renderer, objects, particles, container, type };
+    }
+
+    // --- initialise both worlds ---
+    const l1World = createWorld('l1Scene', 'l1');
+    const l2World = createWorld('l2Scene', 'l2');
+
+    // --- status messages ---
+    let running = false;
+    let elapsed = 0;
+    let lastPhase = -1;
+
+    const l1Status = document.getElementById('l1Status');
+    const l2Status = document.getElementById('l2Status');
+
+    const messages = [
+      [
+        'Layer 1 is the foundation — secure, decentralized, but can be slow.',
+        'L1 processes transactions directly on the base chain...',
+        'Block space is limited, so fees can rise during high demand.',
+        'L1 provides final settlement and security guarantees.'
+      ],
+      [
+        'Layer 2 scales the base chain by processing transactions off-chain.',
+        'L2 batches many transactions into one proof...',
+        'Submitting the proof back to L1 for security...',
+        'L2 achieves high speed and low fees while inheriting L1 security.'
+      ]
+    ];
+
+    function reset() {
+      running = false;
+      elapsed = 0;
+      lastPhase = -1;
+      if (l1Status) l1Status.textContent = 'Layer 1 is the foundation — secure, decentralized, but can be slow.';
+      if (l2Status) l2Status.textContent = 'Layer 2 scales the base chain by processing transactions off-chain.';
+    }
+
+    // button listeners
+    document.getElementById('run')?.addEventListener('click', () => {
+      if (running) return;
+      reset();
+      running = true;
+    });
+
+    document.getElementById('reset')?.addEventListener('click', reset);
+
+    // --- animation loop ---
+    function renderWorld(world, time) {
+      if (!world) return;
+      world.objects.forEach((object, i) => {
+        object.rotation.y += world.type === 'l1' ? 0.008 : 0.014;
+        object.rotation.x += 0.002;
+        if (world.type === 'l1') {
+          object.position.y += Math.sin(time * 2 + i) * 0.0006;
+        } else {
+          object.position.y = -0.6 + i * 0.55 + Math.sin(time * 2 + i) * 0.06;
+        }
+      });
+      world.particles.rotation.y += 0.0005;
+      world.renderer.render(world.scene, world.camera);
+    }
+
+    function animate() {
+      requestAnimationFrame(animate);
+      const time = performance.now() * 0.001;
+
+      if (running) {
+        elapsed += 0.016;
+        const phase = Math.min(3, Math.floor(elapsed / 2));
+
+        if (phase !== lastPhase) {
+          if (l1Status) l1Status.textContent = messages[0][phase];
+          if (l2Status) l2Status.textContent = messages[1][phase];
+          lastPhase = phase;
+        }
+
+        if (elapsed >= 8) {
+          running = false;
+          if (l1Status) l1Status.textContent = '✓ L1 remains the secure base layer for final settlement.';
+          if (l2Status) l2Status.textContent = '✓ L2 scaled the network with fast, low-fee transactions.';
+        }
+      }
+
+      renderWorld(l1World, time);
+      renderWorld(l2World, time);
+    }
+    animate();
+
+    // --- resize handler ---
+    function resizeWorlds() {
+      [l1World, l2World].forEach(world => {
+        if (!world) return;
+        const width = world.container.clientWidth;
+        const height = world.container.clientHeight;
+        if (width === 0 || height === 0) return;
+
+        world.camera.aspect = width / height;
+        world.camera.updateProjectionMatrix();
+        world.renderer.setSize(width, height);
+      });
+    }
+
+    window.addEventListener('resize', resizeWorlds);
+    window.addEventListener('load', resizeWorlds);
+    setTimeout(resizeWorlds, 200);
+
+    if (window.ResizeObserver) {
+      const observer = new ResizeObserver(() => resizeWorlds());
+      const l1Container = document.getElementById('l1Scene');
+      const l2Container = document.getElementById('l2Scene');
+      if (l1Container) observer.observe(l1Container);
+      if (l2Container) observer.observe(l2Container);
+    }
+  </script>
+
+<script type="module" src="./14-layer-1-vs-layer-2.js"></script>
+</body>
+</html>

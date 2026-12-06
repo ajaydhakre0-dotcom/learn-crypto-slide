@@ -1,0 +1,771 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5, user-scalable=yes">
+  <title>Meme Coins vs Utility Tokens · iPad friendly · LARGE FONT</title>
+
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"
+      }
+    }
+  </script>
+
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      background: #030914;
+      color: white;
+      font-family: system-ui, 'Segoe UI', Arial, sans-serif;
+      overflow: hidden;
+      height: 100vh;
+      width: 100vw;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .slide {
+      width: 100vw;
+      height: 100vh;
+      padding: 1.5vh 2.8vw;
+      position: relative;
+      overflow: hidden;
+      background: radial-gradient(ellipse at 50% 45%, #1e1435 0%, #0d1028 48%, #030914 90%);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .grid-bg {
+      position: absolute;
+      inset: 0;
+      opacity: 0.12;
+      background-image:
+        linear-gradient(#b48cff 1px, transparent 1px),
+        linear-gradient(90deg, #b48cff 1px, transparent 1px);
+      background-size: 45px 45px;
+      transform: perspective(500px) rotateX(60deg) scale(2);
+      transform-origin: bottom;
+      pointer-events: none;
+    }
+
+    .content {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      gap: 0.8vh;
+    }
+
+    /* ---------- LARGE TYPOGRAPHY ---------- */
+    .tag {
+      color: #c9a5ff;
+      font-size: clamp(0.9rem, 1.35vw, 1.2rem);
+      letter-spacing: 0.4vw;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      font-size: clamp(2.4rem, 5.4vw, 4.7rem);
+      line-height: 1.05;
+      margin: 0.2vh 0 0.3vh;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    h1 .meme { color: #ff7eb6; }
+    h1 .vs { color: #c9a5ff; font-weight: 300; }
+    h1 .util { color: #46ffe0; }
+
+    .subtitle {
+      color: #c0b8d8;
+      font-size: clamp(1.1rem, 1.65vw, 1.4rem);
+      line-height: 1.5;
+      max-width: 90%;
+      margin-bottom: 0.2vh;
+    }
+
+    /* ---------- COMPARISON GRID ---------- */
+    .comparison {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.6vw;
+      margin-top: 0.5vh;
+      flex: 1 1 auto;
+      min-height: 0;
+    }
+
+    .world {
+      height: 100%;
+      position: relative;
+      overflow: hidden;
+      border: 1px solid #22516b;
+      border-radius: 18px;
+      background: linear-gradient(145deg, #101f35, #06101e);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .world.meme {
+      border-color: #a63b73;
+      box-shadow: 0 0 30px rgba(255, 100, 180, 0.15);
+    }
+    .world.util {
+      border-color: #1a8f87;
+      box-shadow: 0 0 30px rgba(0, 230, 200, 0.15);
+    }
+
+    .world-title {
+      position: relative;
+      z-index: 5;
+      font-size: clamp(1.5rem, 2.5vw, 2.2rem);
+      font-weight: 800;
+      padding: 1.2vh 1.6vw 0;
+      letter-spacing: 0.02em;
+    }
+
+    .meme .world-title { color: #ff7eb6; }
+    .util .world-title { color: #46ffe0; }
+
+    .world-subtitle {
+      position: relative;
+      z-index: 5;
+      padding: 0.3vh 1.6vw 0.5vh;
+      color: #a8bcd0;
+      font-size: clamp(0.75rem, 1.05vw, 0.95rem);
+      letter-spacing: 0.08em;
+      font-weight: 500;
+      text-transform: uppercase;
+    }
+
+    .scene {
+      position: relative;
+      flex: 1 1 auto;
+      width: 100%;
+      min-height: 0;
+      z-index: 1;
+    }
+
+    .world-points {
+      position: relative;
+      z-index: 5;
+      margin: 0 1vw 1vh;
+      background: #04111de0;
+      padding: 0.9vh 1vw;
+      border-radius: 10px;
+      border: 1px solid #1e4e68;
+      backdrop-filter: blur(3px);
+      display: flex;
+      flex-direction: column;
+      gap: 0.25vh;
+    }
+
+    .world-points div {
+      font-size: clamp(0.78rem, 1.05vw, 0.95rem);
+      color: #c2d6e6;
+      line-height: 1.4;
+    }
+
+    .world-points div::before {
+      content: "◆";
+      margin-right: 0.5vw;
+      font-size: 0.8em;
+    }
+
+    .meme .world-points div::before { color: #ff7eb6; }
+    .util .world-points div::before { color: #46ffe0; }
+
+    /* ---------- BOTTOM FEATURE CARDS ---------- */
+    .bottom {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.1vw;
+      margin-top: 0.7vh;
+      flex: 0 0 auto;
+    }
+
+    .feature {
+      background: #081a2a;
+      border: 1px solid #173e54;
+      border-radius: 12px;
+      padding: 1vh 1vw;
+    }
+
+    .feature h3 {
+      color: #c9a5ff;
+      font-size: clamp(0.85rem, 1.15vw, 1.05rem);
+      margin-bottom: 0.3vh;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+    }
+
+    .feature p {
+      color: #b0c8da;
+      font-size: clamp(0.72rem, 0.95vw, 0.88rem);
+      line-height: 1.45;
+    }
+
+    /* ---------- FOOTER ---------- */
+    .footer {
+      color: #6d5d85;
+      font-size: clamp(0.62rem, 0.85vw, 0.8rem);
+      letter-spacing: 0.2vw;
+      margin-top: 0.3vh;
+      text-align: right;
+      flex: 0 0 auto;
+    }
+
+    /* ---------- RESPONSIVE ---------- */
+    @media (max-width: 900px) {
+      .slide { padding: 1vh 2vw; }
+      .comparison { gap: 1.2vw; }
+      .bottom { gap: 0.8vw; }
+    }
+
+    @media (max-height: 760px) {
+      .slide { padding: 0.9vh 2.2vw; }
+      h1 { font-size: clamp(1.9rem, 4.5vw, 3rem); }
+      .subtitle { font-size: 0.95rem; }
+      .world-title { font-size: 1.3rem; }
+      .world-points div { font-size: 0.7rem; }
+      .feature p { font-size: 0.65rem; }
+    }
+
+    .content, .slide, .comparison, .bottom { overflow: hidden; }
+  </style>
+</head>
+
+<body>
+  <div class="slide">
+    <div class="grid-bg"></div>
+
+    <div class="content">
+      <!-- HEADER -->
+      <div>
+        <div class="tag">BLOCKCHAIN MASTERCLASS · 16</div>
+        <h1><span class="meme">MEME COINS</span> <span class="vs">vs</span> <span class="util">UTILITY TOKENS</span></h1>
+        <p class="subtitle">
+          Hype-driven community coins versus tokens with real product functions — understanding the difference.
+        </p>
+      </div>
+
+      <!-- COMPARISON -->
+      <div class="comparison">
+        <!-- MEME COINS -->
+        <div class="world meme">
+          <div class="world-title">01 · MEME COINS</div>
+          <div class="world-subtitle">PEPE · SHIBA · FLOKI</div>
+          <div id="memeScene" class="scene"></div>
+          <div class="world-points">
+            <div>Value mostly driven by community and social hype.</div>
+            <div>Often created as jokes or internet trends.</div>
+            <div>High volatility and speculative nature.</div>
+            <div>Examples: Dogecoin, Shiba Inu, PEPE.</div>
+          </div>
+        </div>
+
+        <!-- UTILITY TOKENS -->
+        <div class="world util">
+          <div class="world-title">02 · UTILITY TOKENS</div>
+          <div class="world-subtitle">PRODUCT · ACCESS · ECOSYSTEM</div>
+          <div id="utilScene" class="scene"></div>
+          <div class="world-points">
+            <div>Value tied to a working product or protocol.</div>
+            <div>Provides access, fees, or functions in an app.</div>
+            <div>Backed by real usage and adoption.</div>
+            <div>Examples: Chainlink (LINK), Render (RNDR).</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- BOTTOM FEATURES -->
+      <div class="bottom">
+        <div class="feature">
+          <h3>PURPOSE</h3>
+          <p>Meme coins = fun and community. Utility tokens = real product function.</p>
+        </div>
+        <div class="feature">
+          <h3>VALUE DRIVER</h3>
+          <p>Meme coins rely on hype. Utility tokens rely on usage and demand.</p>
+        </div>
+        <div class="feature">
+          <h3>RISK</h3>
+          <p>Meme coins are highly speculative. Utility tokens have product risk.</p>
+        </div>
+        <div class="feature">
+          <h3>LONGEVITY</h3>
+          <p>Meme trends can fade. Utility tokens can grow with their ecosystem.</p>
+        </div>
+      </div>
+
+      <!-- FOOTER -->
+      <div class="footer">
+        LEARN CRYPTO ACADEMY · CRYPTO TOKEN CATEGORIES
+      </div>
+    </div>
+  </div>
+
+  <script type="module">
+    import * as THREE from 'three';
+
+    // ============================================================
+    // MEME COIN WORLD — Pepe face, Shiba face, Floki viking helmet
+    // ============================================================
+    function createMemeWorld(id) {
+      const container = document.getElementById(id);
+      if (!container) return null;
+
+      const scene = new THREE.Scene();
+      scene.background = null;
+
+      const camera = new THREE.PerspectiveCamera(
+        45,
+        container.clientWidth / container.clientHeight,
+        0.1,
+        100
+      );
+      camera.position.set(0, 0, 9);
+
+      const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+      renderer.setSize(container.clientWidth, container.clientHeight);
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+      renderer.setClearColor(0x000000, 0);
+      container.appendChild(renderer.domElement);
+
+      scene.add(new THREE.AmbientLight(0xffffff, 1.9));
+      const light = new THREE.PointLight(0xff7eb6, 50, 20, 2);
+      light.position.set(2, 3, 6);
+      scene.add(light);
+
+      const objects = [];
+
+      // ---------- 1. PEPE FROG FACE (green) ----------
+      const pepe = new THREE.Group();
+      pepe.position.set(-2.6, 0, 0);
+
+      const pepeSkin = new THREE.MeshStandardMaterial({
+        color: 0x4caf50,
+        emissive: 0x1b5e20,
+        emissiveIntensity: 0.4,
+        metalness: 0.2,
+        roughness: 0.5
+      });
+
+      // head (rounded box)
+      const pepeHead = new THREE.Mesh(new THREE.SphereGeometry(0.85, 32, 32), pepeSkin);
+      pepeHead.scale.set(1.1, 0.9, 0.9);
+      pepe.add(pepeHead);
+
+      // big eyes
+      const eyeWhiteMat = new THREE.MeshStandardMaterial({
+        color: 0xffffff,
+        emissive: 0xffffff,
+        emissiveIntensity: 0.1,
+        roughness: 0.3
+      });
+      const pupilMat = new THREE.MeshBasicMaterial({ color: 0x111111 });
+
+      [-0.45, 0.45].forEach((x) => {
+        const eye = new THREE.Mesh(new THREE.SphereGeometry(0.3, 24, 24), eyeWhiteMat);
+        eye.position.set(x, 0.35, 0.65);
+        pepe.add(eye);
+
+        const pupil = new THREE.Mesh(new THREE.SphereGeometry(0.13, 16, 16), pupilMat);
+        pupil.position.set(x * 0.92, 0.32, 0.92);
+        pepe.add(pupil);
+      });
+
+      // wide mouth (torus arc)
+      const mouth = new THREE.Mesh(
+        new THREE.TorusGeometry(0.42, 0.06, 12, 40, Math.PI),
+        new THREE.MeshStandardMaterial({
+          color: 0x1b3a1b,
+          emissive: 0x0d1f0d,
+          emissiveIntensity: 0.3,
+          roughness: 0.6
+        })
+      );
+      mouth.rotation.x = Math.PI;
+      mouth.rotation.z = Math.PI;
+      mouth.position.set(0, -0.25, 0.75);
+      pepe.add(mouth);
+
+      scene.add(pepe);
+      objects.push(pepe);
+
+      // ---------- 2. SHIBA INU FACE (tan, pointed ears) ----------
+      const shiba = new THREE.Group();
+      shiba.position.set(0, 0.1, 0);
+
+      const shibaMat = new THREE.MeshStandardMaterial({
+        color: 0xe0a85a,
+        emissive: 0x8a5a1a,
+        emissiveIntensity: 0.3,
+        metalness: 0.2,
+        roughness: 0.55
+      });
+
+      // head
+      const shibaHead = new THREE.Mesh(new THREE.SphereGeometry(0.8, 32, 32), shibaMat);
+      shibaHead.scale.set(0.95, 0.9, 0.85);
+      shiba.add(shibaHead);
+
+      // pointed ears (cones)
+      [-0.5, 0.5].forEach((x) => {
+        const ear = new THREE.Mesh(
+          new THREE.ConeGeometry(0.28, 0.6, 4),
+          shibaMat
+        );
+        ear.position.set(x, 0.75, 0.1);
+        ear.rotation.z = x > 0 ? -0.35 : 0.35;
+        shiba.add(ear);
+      });
+
+      // snout (white)
+      const snout = new THREE.Mesh(
+        new THREE.SphereGeometry(0.38, 24, 24),
+        new THREE.MeshStandardMaterial({
+          color: 0xfff3e0,
+          emissive: 0xfff3e0,
+          emissiveIntensity: 0.05,
+          roughness: 0.6
+        })
+      );
+      snout.scale.set(1, 0.75, 0.9);
+      snout.position.set(0, -0.22, 0.6);
+      shiba.add(snout);
+
+      // nose
+      const nose = new THREE.Mesh(
+        new THREE.SphereGeometry(0.12, 16, 16),
+        new THREE.MeshBasicMaterial({ color: 0x1a1a1a })
+      );
+      nose.position.set(0, -0.1, 0.95);
+      shiba.add(nose);
+
+      // eyes
+      [-0.3, 0.3].forEach((x) => {
+        const eye = new THREE.Mesh(
+          new THREE.SphereGeometry(0.1, 16, 16),
+          new THREE.MeshBasicMaterial({ color: 0x111111 })
+        );
+        eye.position.set(x, 0.15, 0.72);
+        shiba.add(eye);
+      });
+
+      scene.add(shiba);
+      objects.push(shiba);
+
+      // ---------- 3. FLOKI VIKING HELMET (blue/silver) ----------
+      const floki = new THREE.Group();
+      floki.position.set(2.6, 0, 0);
+
+      const metalMat = new THREE.MeshStandardMaterial({
+        color: 0x7a9cc6,
+        emissive: 0x2a4a7a,
+        emissiveIntensity: 0.4,
+        metalness: 0.85,
+        roughness: 0.25
+      });
+
+      // helmet dome
+      const dome = new THREE.Mesh(
+        new THREE.SphereGeometry(0.7, 32, 32, 0, Math.PI * 2, 0, Math.PI / 2),
+        metalMat
+      );
+      dome.position.y = 0.15;
+      floki.add(dome);
+
+      // helmet rim band
+      const band = new THREE.Mesh(
+        new THREE.TorusGeometry(0.7, 0.08, 12, 40),
+        new THREE.MeshStandardMaterial({
+          color: 0xc9a84c,
+          emissive: 0x6b4f10,
+          emissiveIntensity: 0.4,
+          metalness: 0.9,
+          roughness: 0.2
+        })
+      );
+      band.rotation.x = Math.PI / 2;
+      band.position.y = 0.15;
+      floki.add(band);
+
+      // horns (curved cones)
+      [-1, 1].forEach((dir) => {
+        const horn = new THREE.Mesh(
+          new THREE.ConeGeometry(0.18, 0.85, 12),
+          new THREE.MeshStandardMaterial({
+            color: 0xf2e6c9,
+            emissive: 0x6b5a30,
+            emissiveIntensity: 0.25,
+            metalness: 0.3,
+            roughness: 0.5
+          })
+        );
+        horn.position.set(dir * 0.7, 0.55, 0);
+        horn.rotation.z = dir * 0.7;
+        horn.rotation.x = -0.2;
+        floki.add(horn);
+      });
+
+      // nose guard (vertical strip)
+      const guard = new THREE.Mesh(
+        new THREE.BoxGeometry(0.12, 0.65, 0.08),
+        metalMat
+      );
+      guard.position.set(0, 0.05, 0.68);
+      floki.add(guard);
+
+      scene.add(floki);
+      objects.push(floki);
+
+      // ---------- particles ----------
+      const positions = [];
+      for (let i = 0; i < 200; i++) {
+        positions.push(
+          (Math.random() - 0.5) * 10,
+          (Math.random() - 0.5) * 5,
+          (Math.random() - 0.5) * 4
+        );
+      }
+      const geo = new THREE.BufferGeometry();
+      geo.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
+      const particles = new THREE.Points(
+        geo,
+        new THREE.PointsMaterial({
+          color: 0xff7eb6,
+          size: 0.035,
+          transparent: true,
+          opacity: 0.7
+        })
+      );
+      scene.add(particles);
+
+      return { scene, camera, renderer, objects, particles, container };
+    }
+
+    // ============================================================
+    // UTILITY TOKEN WORLD — Chainlink hexagon, Render cube, generic node
+    // ============================================================
+    function createUtilWorld(id) {
+      const container = document.getElementById(id);
+      if (!container) return null;
+
+      const scene = new THREE.Scene();
+      scene.background = null;
+
+      const camera = new THREE.PerspectiveCamera(
+        45,
+        container.clientWidth / container.clientHeight,
+        0.1,
+        100
+      );
+      camera.position.set(0, 0, 9);
+
+      const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+      renderer.setSize(container.clientWidth, container.clientHeight);
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+      renderer.setClearColor(0x000000, 0);
+      container.appendChild(renderer.domElement);
+
+      scene.add(new THREE.AmbientLight(0xffffff, 1.9));
+      const light = new THREE.PointLight(0x46ffe0, 50, 20, 2);
+      light.position.set(2, 3, 6);
+      scene.add(light);
+
+      const objects = [];
+
+      // ---------- 1. CHAINLINK HEXAGON (blue) ----------
+      const link = new THREE.Group();
+      link.position.set(-2.6, 0, 0);
+
+      const linkMat = new THREE.MeshStandardMaterial({
+        color: 0x2a5ada,
+        emissive: 0x1a3a8a,
+        emissiveIntensity: 0.6,
+        metalness: 0.8,
+        roughness: 0.2
+      });
+
+      const hexOuter = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.85, 0.85, 0.25, 6),
+        linkMat
+      );
+      hexOuter.rotation.x = Math.PI / 2;
+      link.add(hexOuter);
+
+      const hexInner = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.55, 0.55, 0.3, 6),
+        new THREE.MeshBasicMaterial({ color: 0x8fb0ff })
+      );
+      hexInner.rotation.x = Math.PI / 2;
+      hexInner.position.z = 0.02;
+      link.add(hexInner);
+
+      // hex wire
+      const hexWire = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.88, 0.88, 0.25, 6),
+        new THREE.MeshBasicMaterial({ color: 0x8fb0ff, wireframe: true })
+      );
+      hexWire.rotation.x = Math.PI / 2;
+      link.add(hexWire);
+
+      scene.add(link);
+      objects.push(link);
+
+      // ---------- 2. RENDER CUBE (purple) ----------
+      const render = new THREE.Group();
+      render.position.set(0, 0.1, 0);
+
+      const renderMat = new THREE.MeshStandardMaterial({
+        color: 0x8a2be2,
+        emissive: 0x4a0a9a,
+        emissiveIntensity: 0.55,
+        metalness: 0.75,
+        roughness: 0.25
+      });
+
+      const renderCube = new THREE.Mesh(
+        new THREE.BoxGeometry(1.1, 1.1, 1.1),
+        renderMat
+      );
+      render.add(renderCube);
+
+      const renderWire = new THREE.Mesh(
+        new THREE.BoxGeometry(1.15, 1.15, 1.15),
+        new THREE.MeshBasicMaterial({
+          color: 0xc9a5ff,
+          wireframe: true,
+          transparent: true,
+          opacity: 0.6
+        })
+      );
+      render.add(renderWire);
+
+      scene.add(render);
+      objects.push(render);
+
+      // ---------- 3. GENERIC UTILITY NODE (teal gear-like) ----------
+      const node = new THREE.Group();
+      node.position.set(2.6, 0, 0);
+
+      const nodeMat = new THREE.MeshStandardMaterial({
+        color: 0x0c7a70,
+        emissive: 0x00aa90,
+        emissiveIntensity: 0.6,
+        metalness: 0.8,
+        roughness: 0.22
+      });
+
+      const nodeCore = new THREE.Mesh(
+        new THREE.IcosahedronGeometry(0.7, 1),
+        nodeMat
+      );
+      node.add(nodeCore);
+
+      // ring around node
+      const nodeRing = new THREE.Mesh(
+        new THREE.TorusGeometry(0.95, 0.05, 10, 50),
+        new THREE.MeshBasicMaterial({ color: 0x46ffe0 })
+      );
+      nodeRing.rotation.x = Math.PI / 2;
+      node.add(nodeRing);
+
+      scene.add(node);
+      objects.push(node);
+
+      // ---------- particles ----------
+      const positions = [];
+      for (let i = 0; i < 200; i++) {
+        positions.push(
+          (Math.random() - 0.5) * 10,
+          (Math.random() - 0.5) * 5,
+          (Math.random() - 0.5) * 4
+        );
+      }
+      const geo = new THREE.BufferGeometry();
+      geo.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
+      const particles = new THREE.Points(
+        geo,
+        new THREE.PointsMaterial({
+          color: 0x46ffe0,
+          size: 0.035,
+          transparent: true,
+          opacity: 0.7
+        })
+      );
+      scene.add(particles);
+
+      return { scene, camera, renderer, objects, particles, container };
+    }
+
+    // ---- build both ----
+    const memeWorld = createMemeWorld('memeScene');
+    const utilWorld = createUtilWorld('utilScene');
+
+    // ---- animation ----
+    function renderWorld(world, time) {
+      if (!world) return;
+
+      world.objects.forEach((obj, i) => {
+        // gentle floating and rotation
+        obj.rotation.y += 0.006 + i * 0.001;
+        obj.position.y = (i === 1 ? 0.1 : 0) + Math.sin(time * 1.4 + i) * 0.12;
+      });
+
+      // Pepe's eyes look around slightly (index 0 group — skip, keep simple)
+      // Shiba bobs more (index 1)
+      // Floki sways (index 2)
+      if (world.objects[2]) {
+        world.objects[2].rotation.z = Math.sin(time * 1.1) * 0.08;
+      }
+
+      world.particles.rotation.y += 0.0005;
+      world.renderer.render(world.scene, world.camera);
+    }
+
+    function animate() {
+      requestAnimationFrame(animate);
+      const time = performance.now() * 0.001;
+
+      renderWorld(memeWorld, time);
+      renderWorld(utilWorld, time);
+    }
+    animate();
+
+    // ---- resize ----
+    function resizeWorlds() {
+      [memeWorld, utilWorld].forEach(world => {
+        if (!world) return;
+        const width = world.container.clientWidth;
+        const height = world.container.clientHeight;
+        if (width === 0 || height === 0) return;
+        world.camera.aspect = width / height;
+        world.camera.updateProjectionMatrix();
+        world.renderer.setSize(width, height);
+      });
+    }
+
+    window.addEventListener('resize', resizeWorlds);
+    window.addEventListener('load', resizeWorlds);
+    setTimeout(resizeWorlds, 150);
+
+    if (window.ResizeObserver) {
+      const ro = new ResizeObserver(() => resizeWorlds());
+      const m = document.getElementById('memeScene');
+      const u = document.getElementById('utilScene');
+      if (m) ro.observe(m);
+      if (u) ro.observe(u);
+    }
+  </script>
+
+<script type="module" src="./16-meme-coins-vs-utility-tokens.js"></script>
+</body>
+</html>

@@ -1,0 +1,696 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Blockchain Masterclass - Slide 03</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+
+:root{
+ --bg:#050914;
+ --blue:#36a6ff;
+ --cyan:#76e5ff;
+ --text:#eaf5ff;
+ --muted:#829bb8;
+}
+
+body{
+ background:var(--bg);
+ color:var(--text);
+ font-family:Arial,sans-serif;
+ min-height:100vh;
+ overflow:hidden;
+}
+
+.slide{
+ width:100vw;
+ height:100vh;
+ min-height:680px;
+ position:relative;
+ padding:32px 5%;
+ overflow:hidden;
+ background:
+ radial-gradient(ellipse at 20% 50%,#07519a40,transparent 38%),
+ radial-gradient(ellipse at 80% 50%,#0878a833,transparent 38%),
+ linear-gradient(135deg,#070c19,#030711 70%);
+}
+
+#particles{
+ position:absolute;
+ inset:0;
+ width:100%;
+ height:100%;
+ pointer-events:none;
+ opacity:.6;
+}
+
+.grid-bg{
+ position:absolute;
+ inset:0;
+ opacity:.12;
+ background-image:
+ linear-gradient(#3285c8 1px,transparent 1px),
+ linear-gradient(90deg,#3285c8 1px,transparent 1px);
+ background-size:50px 50px;
+ transform:perspective(500px) rotateX(58deg) scale(1.7);
+ transform-origin:bottom;
+ mask-image:linear-gradient(transparent,black);
+}
+
+.header{
+ text-align:center;
+ position:relative;
+ z-index:3;
+}
+
+.eyebrow{
+ color:#65baff;
+ font-size:11px;
+ letter-spacing:6px;
+ margin-bottom:12px;
+}
+
+h1{
+ font-size:clamp(29px,3.5vw,49px);
+ letter-spacing:1px;
+ color:#eaf5ff;
+ text-shadow:0 0 30px #328ee855;
+}
+
+h1 span{color:#4cbaff}
+
+.subtitle{
+ color:#8ea6c0;
+ margin-top:10px;
+ font-size:14px;
+ letter-spacing:1.5px;
+}
+
+.comparison{
+ position:relative;
+ z-index:2;
+ max-width:1350px;
+ margin:38px auto 0;
+ display:grid;
+ grid-template-columns:1fr 90px 1fr;
+ gap:20px;
+ align-items:center;
+}
+
+.panel{
+ height:510px;
+ position:relative;
+ overflow:hidden;
+ border-radius:22px;
+ border:1px solid #28669a;
+ background:linear-gradient(145deg,#101e34ed,#080f1ded);
+ box-shadow:0 25px 65px #000a,inset 0 0 35px #267ac31a;
+ padding:22px;
+}
+
+.panel::before{
+ content:"";
+ position:absolute;
+ width:250px;height:250px;
+ border-radius:50%;
+ background:#1786e62a;
+ filter:blur(80px);
+ top:20%;left:25%;
+}
+
+.panel h2{
+ text-align:center;
+ font-size:20px;
+ letter-spacing:2px;
+ position:relative;
+ z-index:2;
+}
+
+.panel-label{
+ text-align:center;
+ font-size:10px;
+ letter-spacing:4px;
+ color:#6995bb;
+ margin-top:8px;
+}
+
+/* SERVER VISUAL */
+
+.server-scene{
+ height:285px;
+ position:relative;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ perspective:900px;
+}
+
+.server-halo{
+ position:absolute;
+ width:230px;height:230px;
+ border:1px solid #2c9af755;
+ border-radius:50%;
+ box-shadow:0 0 45px #168cf633,inset 0 0 45px #168cf622;
+ animation:halo 8s linear infinite;
+}
+
+.server-halo::before,
+.server-halo::after{
+ content:"";
+ position:absolute;
+ inset:18px;
+ border:1px dashed #4bb8ff66;
+ border-radius:50%;
+}
+
+.server-halo::after{
+ inset:40px;
+ border-style:solid;
+ opacity:.4;
+}
+
+@keyframes halo{
+ to{transform:rotate(360deg)}
+}
+
+.server-machine{
+ width:145px;
+ height:205px;
+ position:relative;
+ z-index:4;
+ transform:rotateY(-12deg) rotateX(4deg);
+ transform-style:preserve-3d;
+ animation:serverFloat 4s ease-in-out infinite;
+}
+
+@keyframes serverFloat{
+ 0%,100%{transform:translateY(0) rotateY(-12deg)}
+ 50%{transform:translateY(-10px) rotateY(12deg)}
+}
+
+.server-front{
+ position:absolute;
+ inset:0;
+ border:2px solid #45b6ff;
+ border-radius:13px;
+ background:linear-gradient(135deg,#204c73,#0b1b31 65%);
+ box-shadow:0 0 35px #188cdb88,inset 0 0 30px #60bfff22;
+ padding:13px;
+}
+
+.server-side{
+ position:absolute;
+ top:8px;right:-17px;
+ width:18px;height:190px;
+ background:linear-gradient(90deg,#17466d,#071326);
+ border:1px solid #3b8ec6;
+ transform:skewY(-30deg);
+ transform-origin:left;
+}
+
+.server-top{
+ position:absolute;
+ top:-17px;left:8px;
+ width:130px;height:18px;
+ background:#3478a8;
+ transform:skewX(-55deg);
+ border:1px solid #62c5ff;
+}
+
+.server-slot{
+ height:43px;
+ margin-bottom:8px;
+ border:1px solid #3e8cbe;
+ border-radius:7px;
+ background:linear-gradient(90deg,#091a2c,#183d5c);
+ display:flex;
+ align-items:center;
+ padding:0 10px;
+ gap:9px;
+ box-shadow:inset 0 0 15px #000;
+}
+
+.server-light{
+ width:8px;height:8px;
+ border-radius:50%;
+ background:#60dfff;
+ box-shadow:0 0 12px #60dfff;
+ animation:blink 1s infinite alternate;
+}
+
+.server-bars{
+ flex:1;
+ height:4px;
+ background:linear-gradient(90deg,#65bfff,#16456b);
+ border-radius:5px;
+}
+
+@keyframes blink{to{opacity:.2}}
+
+/* CONNECTIONS */
+
+.wire{
+ position:absolute;
+ width:130px;
+ height:2px;
+ background:linear-gradient(90deg,transparent,#39aaff,transparent);
+ transform-origin:center;
+ opacity:.7;
+ animation:wire 2s infinite alternate;
+}
+
+.wire.w1{left:4%;top:35%;transform:rotate(25deg)}
+.wire.w2{right:4%;top:35%;transform:rotate(-25deg)}
+.wire.w3{left:4%;bottom:35%;transform:rotate(-25deg)}
+.wire.w4{right:4%;bottom:35%;transform:rotate(25deg)}
+
+@keyframes wire{to{opacity:.2;filter:brightness(2)}}
+
+.client-row{
+ display:flex;
+ justify-content:center;
+ gap:25px;
+ position:relative;
+ z-index:3;
+ margin-top:-8px;
+}
+
+.client{
+ width:58px;height:48px;
+ border:2px solid #328dd0;
+ border-radius:7px;
+ background:linear-gradient(145deg,#1b4567,#071527);
+ position:relative;
+ box-shadow:0 0 20px #258cdb44;
+}
+
+.client::before{
+ content:"";
+ position:absolute;
+ inset:8px;
+ border:1px solid #6dc7ff;
+ border-radius:3px;
+}
+
+.client::after{
+ content:"";
+ position:absolute;
+ width:24px;height:5px;
+ background:#328dd0;
+ left:15px;bottom:-8px;
+}
+
+/* BLOCKCHAIN NETWORK */
+
+.chain-scene{
+ height:285px;
+ position:relative;
+ perspective:900px;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+}
+
+.chain-ring{
+ position:absolute;
+ width:235px;height:235px;
+ border:1px solid #31c8e966;
+ border-radius:50%;
+ box-shadow:0 0 40px #19d9ff22,inset 0 0 40px #19d9ff22;
+ animation:halo 12s linear infinite reverse;
+}
+
+.chain-ring::before,
+.chain-ring::after{
+ content:"";
+ position:absolute;
+ inset:18px;
+ border:1px dashed #4ad8ff66;
+ border-radius:50%;
+}
+
+.chain-ring::after{inset:40px}
+
+.chain-svg{
+ position:absolute;
+ width:100%;height:100%;
+ inset:0;
+ overflow:visible;
+}
+
+.chain-svg line{
+ stroke:#38cfff;
+ stroke-width:2;
+ stroke-dasharray:7 7;
+ opacity:.7;
+ animation:dash 4s linear infinite;
+}
+
+@keyframes dash{to{stroke-dashoffset:-70}}
+
+.chain-node{
+ position:absolute;
+ width:54px;height:54px;
+ border:1px solid #48d7ff;
+ border-radius:13px;
+ display:grid;
+ place-items:center;
+ color:#b3f5ff;
+ font-size:20px;
+ background:linear-gradient(145deg,#174f69,#091a2c);
+ box-shadow:0 0 25px #22bde988;
+ z-index:3;
+ animation:nodeFloat 3s ease-in-out infinite alternate;
+}
+
+.chain-node.n1{top:10px;left:12%}
+.chain-node.n2{top:10px;right:12%}
+.chain-node.n3{bottom:10px;left:12%}
+.chain-node.n4{bottom:10px;right:12%}
+.chain-node.n5{
+ left:50%;top:50%;
+ transform:translate(-50%,-50%);
+ width:70px;height:70px;
+ border-radius:18px;
+ font-size:29px;
+ border:2px solid #83eaff;
+ background:linear-gradient(145deg,#166c91,#0a2439);
+}
+
+@keyframes nodeFloat{
+ to{filter:brightness(1.5);box-shadow:0 0 35px #22d5ff}
+}
+
+/* 3D BLOCKS */
+
+.blocks{
+ position:relative;
+ z-index:4;
+ display:flex;
+ justify-content:center;
+ align-items:center;
+ gap:13px;
+ margin-top:-1px;
+}
+
+.cube{
+ width:77px;height:48px;
+ position:relative;
+ border:1px solid #54dfff;
+ border-radius:7px;
+ background:linear-gradient(145deg,#17617e,#0a263d);
+ color:#d4faff;
+ display:grid;
+ place-items:center;
+ font-size:10px;
+ font-weight:bold;
+ letter-spacing:1px;
+ box-shadow:0 8px 0 #062037,0 0 18px #29cfff66;
+ animation:cubeGlow 2s infinite alternate;
+}
+
+.cube:not(:last-child)::after{
+ content:"➜";
+ position:absolute;
+ right:-17px;
+ color:#61e8ff;
+ font-size:16px;
+}
+
+.cube:nth-child(2){animation-delay:.4s}
+.cube:nth-child(3){animation-delay:.8s}
+
+@keyframes cubeGlow{
+ to{filter:brightness(1.5);box-shadow:0 8px 0 #062037,0 0 30px #29cfffaa}
+}
+
+/* VS */
+
+.vs-wrap{
+ display:grid;
+ place-items:center;
+ position:relative;
+}
+
+.vs-orbit{
+ width:86px;height:86px;
+ border:1px solid #55caff;
+ border-radius:50%;
+ display:grid;
+ place-items:center;
+ box-shadow:0 0 40px #219eea66,inset 0 0 25px #219eea44;
+ background:radial-gradient(circle,#194b70,#07111f);
+ animation:vsGlow 2s infinite alternate;
+}
+
+.vs-orbit::before{
+ content:"";
+ position:absolute;
+ width:105px;height:105px;
+ border:1px dashed #48b9ff88;
+ border-radius:50%;
+ animation:halo 8s linear infinite;
+}
+
+.vs-orbit span{
+ font-size:27px;
+ font-weight:900;
+ color:#c8edff;
+ text-shadow:0 0 20px #53c5ff;
+}
+
+@keyframes vsGlow{
+ to{box-shadow:0 0 65px #219eeaaa,inset 0 0 35px #219eea88}
+}
+
+/* INFO */
+
+.info{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:9px;
+ position:relative;
+ z-index:5;
+}
+
+.info-item{
+ border:1px solid #27577c;
+ background:#0b1b2d;
+ border-radius:8px;
+ padding:9px;
+ font-size:12px;
+ color:#b6cde1;
+}
+
+.info-item b{
+ color:#65c9ff;
+ margin-right:6px;
+}
+
+.footer{
+ position:absolute;
+ bottom:22px;
+ left:0;
+ width:100%;
+ text-align:center;
+ letter-spacing:5px;
+ font-size:11px;
+ color:#5f9cc4;
+ z-index:4;
+}
+
+@media(max-width:950px){
+ body{overflow:auto}
+ .slide{height:auto;min-height:100vh;padding:30px 20px 70px}
+ .comparison{grid-template-columns:1fr;gap:20px}
+ .panel{height:500px}
+ .vs-wrap{height:90px}
+ .footer{position:relative;margin-top:30px}
+}
+
+@media(max-width:500px){
+ h1{font-size:26px}
+ .panel{padding:17px}
+ .info-item{font-size:11px}
+}
+</style>
+</head>
+
+<body>
+
+<div class="slide">
+
+<canvas id="particles"></canvas>
+<div class="grid-bg"></div>
+
+<header class="header">
+ <div class="eyebrow">LEARN CRYPTO ACADEMY · 03</div>
+ <h1>TRADITIONAL DATABASE <span>VS</span> BLOCKCHAIN</h1>
+ <p class="subtitle">CENTRALIZED CONTROL vs DISTRIBUTED NETWORK</p>
+</header>
+
+<main class="comparison">
+
+<!-- LEFT: DATABASE -->
+
+<section class="panel">
+
+ <h2>TRADITIONAL DATABASE</h2>
+ <p class="panel-label">CENTRALIZED SYSTEM</p>
+
+ <div class="server-scene">
+
+  <div class="server-halo"></div>
+
+  <div class="wire w1"></div>
+  <div class="wire w2"></div>
+  <div class="wire w3"></div>
+  <div class="wire w4"></div>
+
+  <div class="server-machine">
+   <div class="server-top"></div>
+   <div class="server-side"></div>
+   <div class="server-front">
+    <div class="server-slot">
+     <i class="server-light"></i><i class="server-bars"></i>
+    </div>
+    <div class="server-slot">
+     <i class="server-light"></i><i class="server-bars"></i>
+    </div>
+    <div class="server-slot">
+     <i class="server-light"></i><i class="server-bars"></i>
+    </div>
+   </div>
+  </div>
+
+ </div>
+
+ <div class="client-row">
+  <div class="client"></div>
+  <div class="client"></div>
+  <div class="client"></div>
+  <div class="client"></div>
+ </div>
+
+ <div class="info">
+  <div class="info-item"><b>01</b> Central Server</div>
+  <div class="info-item"><b>02</b> Admin Control</div>
+  <div class="info-item"><b>03</b> Easy Updates</div>
+  <div class="info-item"><b>04</b> Institution Trust</div>
+ </div>
+
+</section>
+
+<!-- VS -->
+
+<div class="vs-wrap">
+ <div class="vs-orbit"><span>VS</span></div>
+</div>
+
+<!-- RIGHT: BLOCKCHAIN -->
+
+<section class="panel">
+
+ <h2>BLOCKCHAIN</h2>
+ <p class="panel-label">DISTRIBUTED NETWORK</p>
+
+ <div class="chain-scene">
+
+  <div class="chain-ring"></div>
+
+  <svg class="chain-svg" viewBox="0 0 400 285"
+       preserveAspectRatio="none">
+   <line x1="65" y1="35" x2="200" y2="142"/>
+   <line x1="335" y1="35" x2="200" y2="142"/>
+   <line x1="65" y1="250" x2="200" y2="142"/>
+   <line x1="335" y1="250" x2="200" y2="142"/>
+   <line x1="65" y1="35" x2="335" y2="250"/>
+   <line x1="335" y1="35" x2="65" y2="250"/>
+  </svg>
+
+  <div class="chain-node n1">⌘</div>
+  <div class="chain-node n2">⌘</div>
+  <div class="chain-node n3">⌘</div>
+  <div class="chain-node n4">⌘</div>
+  <div class="chain-node n5">⬡</div>
+
+ </div>
+
+ <div class="blocks">
+  <div class="cube">BLOCK 01</div>
+  <div class="cube">BLOCK 02</div>
+  <div class="cube">BLOCK 03</div>
+ </div>
+
+ <div class="info">
+  <div class="info-item"><b>01</b> Distributed Data</div>
+  <div class="info-item"><b>02</b> Consensus Rules</div>
+  <div class="info-item"><b>03</b> Linked Blocks</div>
+  <div class="info-item"><b>04</b> Cryptography</div>
+ </div>
+
+</section>
+
+</main>
+
+<footer class="footer">
+ LEARNCRYPTO.ONLINE
+</footer>
+
+</div>
+
+<script>
+// Background moving particles
+const canvas=document.getElementById("particles");
+const ctx=canvas.getContext("2d");
+let particles=[];
+
+function resize(){
+ canvas.width=window.innerWidth;
+ canvas.height=window.innerHeight;
+}
+
+window.addEventListener("resize",resize);
+resize();
+
+for(let i=0;i<65;i++){
+ particles.push({
+  x:Math.random()*canvas.width,
+  y:Math.random()*canvas.height,
+  r:Math.random()*2+0.5,
+  speed:Math.random()*0.45+0.1
+ });
+}
+
+function animateParticles(){
+ ctx.clearRect(0,0,canvas.width,canvas.height);
+
+ particles.forEach(p=>{
+  p.y-=p.speed;
+
+  if(p.y<0){
+   p.y=canvas.height;
+   p.x=Math.random()*canvas.width;
+  }
+
+  ctx.beginPath();
+  ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+  ctx.fillStyle="#62caff";
+  ctx.shadowBlur=12;
+  ctx.shadowColor="#38aaff";
+  ctx.fill();
+ });
+
+ requestAnimationFrame(animateParticles);
+}
+
+animateParticles();
+</script>
+
+
+<script type="module" src="./slide-03.js"></script>
+</body>
+</html>

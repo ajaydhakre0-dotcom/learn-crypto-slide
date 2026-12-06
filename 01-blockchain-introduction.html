@@ -1,0 +1,741 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5, user-scalable=yes">
+  <title>Blockchain 3D Presentation · learncrypto.online</title>
+
+  <style>
+    /* ========== RESET & GLOBAL ========== */
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Segoe UI', 'Poppins', system-ui, -apple-system, sans-serif;
+      background: #05050f;
+      color: #ffffff;
+      overflow: hidden;
+      height: 100vh;
+      width: 100vw;
+    }
+
+    #canvas-container {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      z-index: 0;
+    }
+
+    /* ========== BRAND BADGE ========== */
+    .brand-badge {
+      position: fixed;
+      top: 2.5vh;
+      right: 3vw;
+      z-index: 30;
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      padding: 0.8rem 1.5rem;
+      background: rgba(0, 229, 255, 0.06);
+      border: 1px solid rgba(0, 229, 255, 0.25);
+      border-radius: 50px;
+      backdrop-filter: blur(8px);
+      text-decoration: none;
+      transition: all 0.3s ease;
+      pointer-events: auto;
+      animation: fadeInBrand 1.2s 1s ease-out forwards;
+      opacity: 0;
+    }
+
+    .brand-badge:hover {
+      background: rgba(0, 229, 255, 0.12);
+      border-color: #00e5ff;
+      box-shadow: 0 0 20px rgba(0, 229, 255, 0.25);
+    }
+
+    .brand-dot {
+      width: 12px;
+      height: 12px;
+      background: #00e5ff;
+      border-radius: 50%;
+      box-shadow: 0 0 10px #00e5ff;
+      animation: pulseDot 2s infinite;
+    }
+
+    @keyframes pulseDot {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.5; transform: scale(0.8); }
+    }
+
+    .brand-text {
+      font-size: clamp(1.15rem, 1.5vw, 1.45rem);
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: lowercase;
+      color: #ffffff;
+    }
+
+    .brand-text span { color: #00e5ff; }
+
+    @keyframes fadeInBrand {
+      from { opacity: 0; transform: translateY(-15px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ========== PRESENTATION OVERLAY ========== */
+    .presentation {
+      position: relative;
+      z-index: 10;
+      width: 100%;
+      height: 100vh;
+      display: flex;
+      align-items: flex-start;
+      justify-content: flex-start;
+      padding-left: 3vw;
+      padding-top: 2.5vh;
+      pointer-events: none;
+    }
+
+    .text-overlay {
+      position: relative;
+      background: linear-gradient(90deg, rgba(5,5,15,0.95) 0%, rgba(5,5,15,0.82) 78%, rgba(5,5,15,0) 100%);
+      padding: 1.4rem 2.5rem 1.4rem 0;
+      border-radius: 0 20px 20px 0;
+      pointer-events: auto;
+      max-width: 62vw;
+    }
+
+    .slide {
+      max-width: 100%;
+      pointer-events: none;
+      position: relative;
+    }
+
+    .slide.active { pointer-events: auto; }
+
+    /* ========== TOP LABEL — LARGE ========== */
+    .top-label {
+      font-size: clamp(1.05rem, 1.45vw, 1.3rem);
+      letter-spacing: 0.32em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.5);
+      font-weight: 600;
+      margin-bottom: 1rem;
+      border-left: 4px solid #00e5ff;
+      padding-left: 1.1rem;
+      animation: slideInTop 1s ease-out forwards;
+      opacity: 0;
+    }
+
+    @keyframes slideInTop {
+      from { opacity: 0; transform: translateY(-20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ========== EYEBROW — LARGE ========== */
+    .eyebrow {
+      font-size: clamp(1.05rem, 1.45vw, 1.3rem);
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: #00e5ff;
+      font-weight: 700;
+      margin-bottom: 0.9rem;
+      animation: slideInTop 1s 0.15s ease-out forwards;
+      opacity: 0;
+    }
+
+    /* ========== HEADLINE H1 — EXTRA LARGE ========== */
+    h1 {
+      font-size: clamp(5rem, 11vw, 9.5rem);
+      font-weight: 900;
+      line-height: 0.9;
+      letter-spacing: -0.04em;
+      margin-bottom: 0.7rem;
+      animation: slideInTop 1s 0.25s ease-out forwards;
+      opacity: 0;
+      text-shadow: 0 0 100px rgba(0, 229, 255, 0.3);
+    }
+
+    h1 span {
+      background: linear-gradient(135deg, #00e5ff, #0077ff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    /* ========== SUBHEAD H2 — EXTRA LARGE ========== */
+    h2 {
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      font-weight: 300;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.78);
+      margin-bottom: 1.2rem;
+      animation: slideInTop 1s 0.35s ease-out forwards;
+      opacity: 0;
+    }
+
+    /* ========== DESCRIPTION — LARGE ========== */
+    .description {
+      font-size: clamp(1.5rem, 2.3vw, 2rem);
+      line-height: 1.55;
+      color: rgba(255, 255, 255, 0.88);
+      max-width: 95%;
+      margin-bottom: 0.9rem;
+      animation: slideInTop 1s 0.45s ease-out forwards;
+      opacity: 0;
+      font-weight: 400;
+    }
+
+    /* ========== HINDI TEXT — LARGE ========== */
+    .hindi {
+      font-size: clamp(1.4rem, 2.1vw, 1.8rem);
+      line-height: 1.7;
+      color: rgba(255, 255, 255, 0.72);
+      max-width: 95%;
+      font-weight: 300;
+      margin-bottom: 1.3rem;
+      animation: slideInTop 1s 0.55s ease-out forwards;
+      opacity: 0;
+    }
+
+    /* ========== SUMMARY CARD ========== */
+    .summary-card {
+      background: rgba(0, 229, 255, 0.06);
+      border: 1px solid rgba(0, 229, 255, 0.22);
+      border-radius: 16px;
+      padding: 1.5rem 1.8rem;
+      max-width: 95%;
+      backdrop-filter: blur(8px);
+      animation: slideInTop 1s 0.7s ease-out forwards;
+      opacity: 0;
+    }
+
+    .summary-title {
+      font-size: clamp(1.15rem, 1.55vw, 1.4rem);
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: #00e5ff;
+      margin-bottom: 1rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .summary-title::before {
+      content: '';
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      background: #00e5ff;
+      border-radius: 50%;
+      box-shadow: 0 0 8px #00e5ff;
+    }
+
+    .summary-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.8rem;
+    }
+
+    .summary-list li {
+      font-size: clamp(1.3rem, 1.8vw, 1.55rem);
+      color: rgba(255, 255, 255, 0.82);
+      line-height: 1.5;
+      position: relative;
+      padding-left: 1.7rem;
+    }
+
+    .summary-list li::before {
+      content: '→';
+      position: absolute;
+      left: 0;
+      color: #00e5ff;
+      font-size: 1.2rem;
+      top: 2px;
+    }
+
+    .summary-list strong {
+      color: #ffffff;
+      font-weight: 700;
+    }
+
+    /* ========== TIMELINE — LARGER ========== */
+    .timeline-container {
+      position: fixed;
+      right: 3vw;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 20;
+      width: 380px;
+      pointer-events: auto;
+    }
+
+    .timeline-title {
+      font-size: clamp(1.05rem, 1.4vw, 1.3rem);
+      letter-spacing: 0.26em;
+      text-transform: uppercase;
+      color: #00e5ff;
+      margin-bottom: 1.6rem;
+      text-align: right;
+      border-right: 4px solid #00e5ff;
+      padding-right: 1.1rem;
+      font-weight: 700;
+    }
+
+    .timeline {
+      position: relative;
+      border-right: 2px solid rgba(0, 229, 255, 0.3);
+      padding-right: 1.8rem;
+      display: flex;
+      flex-direction: column;
+      gap: 2.2rem;
+    }
+
+    .timeline-item {
+      position: relative;
+      text-align: right;
+      opacity: 0;
+      transform: translateX(20px);
+      animation: slideInRight 0.8s forwards;
+    }
+
+    .timeline-item:nth-child(1) { animation-delay: 0.5s; }
+    .timeline-item:nth-child(2) { animation-delay: 1.0s; }
+    .timeline-item:nth-child(3) { animation-delay: 1.5s; }
+    .timeline-item:nth-child(4) { animation-delay: 2.0s; }
+    .timeline-item:nth-child(5) { animation-delay: 2.5s; }
+
+    @keyframes slideInRight {
+      from { opacity: 0; transform: translateX(20px); }
+      to   { opacity: 1; transform: translateX(0); }
+    }
+
+    .timeline-item::after {
+      content: '';
+      position: absolute;
+      right: -2.35rem;
+      top: 7px;
+      width: 16px;
+      height: 16px;
+      background: #05050f;
+      border: 2px solid #00e5ff;
+      border-radius: 50%;
+      transition: all 0.3s ease;
+    }
+
+    .timeline-item:hover::after {
+      background: #00e5ff;
+      box-shadow: 0 0 14px #00e5ff;
+    }
+
+    .timeline-item.crash::after { border-color: #ff4d4d; }
+    .timeline-item.crash:hover::after {
+      background: #ff4d4d;
+      box-shadow: 0 0 14px #ff4d4d;
+    }
+
+    .timeline-year {
+      font-size: clamp(1.3rem, 1.75vw, 1.6rem);
+      font-weight: 800;
+      color: #00e5ff;
+      margin-bottom: 0.3rem;
+      letter-spacing: 0.06em;
+    }
+
+    .timeline-item.crash .timeline-year { color: #ff4d4d; }
+
+    .timeline-text {
+      font-size: clamp(1.25rem, 1.65vw, 1.45rem);
+      color: rgba(255, 255, 255, 0.88);
+      line-height: 1.35;
+      font-weight: 500;
+    }
+
+    .timeline-item.crash .timeline-text {
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .timeline-text span {
+      display: block;
+      font-size: clamp(1rem, 1.3vw, 1.15rem) !important;
+      color: rgba(255, 255, 255, 0.62);
+      margin-top: 0.2rem;
+      font-weight: 400;
+      line-height: 1.3;
+    }
+
+    /* ========== FOOTER CREDIT ========== */
+    .footer-credit {
+      position: fixed;
+      bottom: 2.5vh;
+      right: 3vw;
+      z-index: 30;
+      font-size: clamp(1rem, 1.3vw, 1.2rem);
+      letter-spacing: 0.14em;
+      color: rgba(255, 255, 255, 0.42);
+      pointer-events: auto;
+      animation: fadeInBrand 1.5s 1.5s ease-out forwards;
+      opacity: 0;
+    }
+
+    .footer-credit a {
+      color: #00e5ff;
+      text-decoration: none;
+      font-weight: 700;
+      transition: color 0.2s ease;
+    }
+
+    .footer-credit a:hover {
+      color: #ffffff;
+      text-shadow: 0 0 12px #00e5ff;
+    }
+
+    /* ========== RESPONSIVE ========== */
+    @media (max-width: 1300px) {
+      .timeline-container { width: 340px; }
+    }
+
+    @media (max-width: 1150px) {
+      .text-overlay { max-width: 66vw; }
+      .timeline-container { width: 300px; right: 2vw; }
+    }
+
+    @media (max-width: 1000px) {
+      .text-overlay { max-width: 70vw; }
+      .timeline-container { width: 270px; }
+      .summary-card { max-width: 100%; }
+    }
+
+    @media (max-width: 900px) {
+      .presentation { padding-left: 2.2vw; }
+      .text-overlay {
+        max-width: 100%;
+        background: linear-gradient(90deg, rgba(5,5,15,0.96) 0%, rgba(5,5,15,0.92) 100%);
+        padding-right: 1.4rem;
+      }
+      h1 { font-size: clamp(3.5rem, 11vw, 6rem); }
+      h2 { font-size: clamp(1.5rem, 4.5vw, 2.3rem); }
+      .description { font-size: clamp(1.15rem, 3.6vw, 1.55rem); }
+      .hindi { font-size: clamp(1.05rem, 3.3vw, 1.4rem); }
+      .summary-list li { font-size: clamp(1rem, 3.2vw, 1.25rem); }
+
+      .timeline-container {
+        position: absolute;
+        right: 3vw; bottom: 3vh;
+        top: auto; transform: none;
+        width: 100%; max-width: 420px;
+        opacity: 0.9;
+      }
+      .timeline {
+        flex-direction: row; flex-wrap: wrap;
+        gap: 0.7rem;
+        border-right: none;
+        border-bottom: 2px solid rgba(0, 229, 255, 0.3);
+        padding-right: 0; padding-bottom: 1rem;
+        justify-content: flex-end;
+      }
+      .timeline-item { text-align: right; transform: translateX(0); }
+      .timeline-item::after { display: none; }
+      .timeline-title {
+        text-align: left;
+        border-right: none;
+        border-left: 4px solid #00e5ff;
+        padding-right: 0; padding-left: 1rem;
+        margin-bottom: 0.9rem;
+      }
+      .timeline-year { font-size: 1.15rem; }
+      .timeline-text { font-size: 1rem; }
+      .timeline-text span { font-size: 0.85rem !important; }
+
+      .brand-badge { top: 2vh; right: 2.5vw; padding: 0.6rem 1.1rem; }
+      .brand-text { font-size: 1rem; }
+      .footer-credit { display: none; }
+    }
+
+    @media (max-width: 600px) {
+      h1 { font-size: clamp(3rem, 14vw, 4.5rem); }
+      h2 { font-size: clamp(1.2rem, 5vw, 1.7rem); }
+      .description { font-size: clamp(1.05rem, 4vw, 1.3rem); }
+      .hindi { font-size: clamp(1rem, 3.8vw, 1.2rem); }
+      .text-overlay { padding: 1rem 1.2rem 1rem 0; }
+      .timeline-container { display: none; }
+      .summary-card { padding: 1rem 1.2rem; }
+      .summary-list li { font-size: 0.95rem; padding-left: 1.3rem; }
+      .brand-badge { top: 1.5vh; right: 2vw; padding: 0.4rem 0.9rem; }
+      .brand-text { font-size: 0.85rem; }
+    }
+
+    @media (max-height: 780px) {
+      .presentation { padding-top: 2vh; }
+      h1 { font-size: clamp(3.5rem, 9vw, 6.5rem); }
+      h2 { font-size: clamp(1.3rem, 2.8vw, 2rem); }
+      .description { font-size: clamp(1.05rem, 1.7vw, 1.4rem); }
+      .hindi { font-size: clamp(1rem, 1.6vw, 1.3rem); }
+      .summary-list li { font-size: clamp(0.95rem, 1.4vw, 1.15rem); }
+      .timeline-container { width: 300px; }
+      .timeline-year { font-size: 1.1rem; }
+      .timeline-text { font-size: 1rem; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div id="canvas-container"></div>
+
+  <a href="https://learncrypto.online" target="_blank" rel="noopener" class="brand-badge">
+    <span class="brand-dot"></span>
+    <span class="brand-text">learn<span>crypto</span>.online</span>
+  </a>
+
+  <main class="presentation">
+    <div class="text-overlay">
+      <section class="slide active" id="slide1">
+        <div class="top-label">THE NEXT GENERATION OF TECHNOLOGY</div>
+
+        <div class="content">
+          <p class="eyebrow">DECENTRALIZED • TRANSPARENT • SECURE</p>
+
+          <h1>BLOCK<span>CHAIN</span></h1>
+
+          <h2>THE FUTURE OF TRUST</h2>
+
+          <p class="description">
+            Discover the technology transforming money,
+            business and the digital world.
+          </p>
+
+          <p class="hindi">
+            ब्लॉकचेन तकनीक को जानें — जो पैसे, व्यापार
+            और डिजिटल दुनिया को बदल रही है।
+          </p>
+
+          <div class="summary-card">
+            <div class="summary-title">Blockchain Summary</div>
+            <ul class="summary-list">
+              <li><strong>What is it?</strong> A decentralized, distributed ledger that records transactions securely and transparently.</li>
+              <li><strong>How it works:</strong> Data is stored in blocks, linked by cryptography, and validated by a network of nodes.</li>
+              <li><strong>Key Benefit:</strong> Eliminates intermediaries, ensures immutability, and builds trust without a central authority.</li>
+              <li><strong>Why it matters:</strong> Powers cryptocurrencies, smart contracts, DeFi, and the future of Web3.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <div class="timeline-container">
+    <div class="timeline-title">The Journey · 2008 → Present</div>
+    <div class="timeline">
+      <div class="timeline-item crash">
+        <div class="timeline-year">2008</div>
+        <div class="timeline-text">Lehman Brothers Crash<span>Global Financial Crisis</span></div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-year">2009</div>
+        <div class="timeline-text">Bitcoin Genesis Block<span>Birth of Blockchain</span></div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-year">2015</div>
+        <div class="timeline-text">Ethereum Launch<span>Smart Contracts Introduced</span></div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-year">2020</div>
+        <div class="timeline-text">DeFi Boom<span>Decentralized Finance</span></div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-year">2024+</div>
+        <div class="timeline-text">Web3 & Real-World Adoption<span>The Future of Trust</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer-credit">
+    Powered by <a href="https://learncrypto.online" target="_blank" rel="noopener">learncrypto.online</a>
+  </div>
+
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://unpkg.com/three@0.160.0/build/three.module.js"
+      }
+    }
+  </script>
+
+  <script type="module">
+    import * as THREE from 'three';
+
+    const container = document.getElementById('canvas-container');
+
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color(0x05050f);
+
+    const camera = new THREE.PerspectiveCamera(
+      45,
+      window.innerWidth / window.innerHeight,
+      0.1,
+      1000
+    );
+    camera.position.set(0, 2, 12);
+    camera.lookAt(0, 0, 0);
+
+    const renderer = new THREE.WebGLRenderer({
+      antialias: true,
+      alpha: true,
+      powerPreference: 'high-performance'
+    });
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    container.appendChild(renderer.domElement);
+
+    const ambientLight = new THREE.AmbientLight(0x404060, 1.5);
+    scene.add(ambientLight);
+
+    const dirLight = new THREE.DirectionalLight(0xffffff, 2);
+    dirLight.position.set(5, 10, 7);
+    dirLight.castShadow = true;
+    dirLight.shadow.mapSize.width = 1024;
+    dirLight.shadow.mapSize.height = 1024;
+    scene.add(dirLight);
+
+    const cyanLight = new THREE.PointLight(0x00e5ff, 6, 40);
+    cyanLight.position.set(-6, 4, 2);
+    scene.add(cyanLight);
+
+    const blueLight = new THREE.PointLight(0x0077ff, 6, 40);
+    blueLight.position.set(6, -2, 3);
+    scene.add(blueLight);
+
+    const cubeGroup = new THREE.Group();
+    const cubeCount = 60;
+    const cubes = [];
+
+    for (let i = 0; i < cubeCount; i++) {
+      const isAccent = i % 4 === 0;
+      const size = Math.random() * 0.4 + 0.2;
+
+      const boxGeometry = new THREE.BoxGeometry(size, size, size);
+
+      const material = new THREE.MeshStandardMaterial({
+        color: isAccent ? 0x00e5ff : 0x4488ff,
+        emissive: isAccent ? 0x004466 : 0x001133,
+        metalness: 0.8,
+        roughness: 0.4,
+        transparent: true,
+        opacity: 0.25
+      });
+
+      const cube = new THREE.Mesh(boxGeometry, material);
+
+      const x = (Math.random() - 0.5) * 30;
+      const y = (Math.random() - 0.5) * 20;
+      const z = (Math.random() - 0.5) * 15 - 5;
+
+      cube.position.set(x, y, z);
+      cube.rotation.x = Math.random() * Math.PI;
+      cube.rotation.y = Math.random() * Math.PI;
+
+      cube.userData = {
+        baseX: x,
+        baseY: y,
+        baseZ: z,
+        phase: Math.random() * Math.PI * 2,
+        speed: Math.random() * 0.5 + 0.2
+      };
+
+      const edges = new THREE.EdgesGeometry(boxGeometry);
+      const lineMaterial = new THREE.LineBasicMaterial({
+        color: isAccent ? 0x00e5ff : 0x4488ff,
+        transparent: true,
+        opacity: 0.3
+      });
+      const wireframe = new THREE.LineSegments(edges, lineMaterial);
+      cube.add(wireframe);
+
+      cubeGroup.add(cube);
+      cubes.push(cube);
+    }
+
+    scene.add(cubeGroup);
+
+    const particleCount = 400;
+    const particleGeometry = new THREE.BufferGeometry();
+    const particlePositions = new Float32Array(particleCount * 3);
+
+    for (let i = 0; i < particleCount; i++) {
+      particlePositions[i * 3] = (Math.random() - 0.5) * 40;
+      particlePositions[i * 3 + 1] = (Math.random() - 0.5) * 30;
+      particlePositions[i * 3 + 2] = (Math.random() - 0.5) * 20;
+    }
+
+    particleGeometry.setAttribute('position', new THREE.BufferAttribute(particlePositions, 3));
+
+    const particleMaterial = new THREE.PointsMaterial({
+      color: 0x00e5ff,
+      size: 0.05,
+      transparent: true,
+      opacity: 0.4,
+      blending: THREE.AdditiveBlending,
+      sizeAttenuation: true
+    });
+
+    const particles = new THREE.Points(particleGeometry, particleMaterial);
+    scene.add(particles);
+
+    const gridHelper = new THREE.GridHelper(50, 50, 0x002244, 0x001133);
+    gridHelper.position.y = -6;
+    scene.add(gridHelper);
+
+    const clock = new THREE.Clock();
+
+    function animate() {
+      const elapsed = clock.getElapsedTime();
+
+      cubeGroup.rotation.y = elapsed * 0.02;
+
+      cubes.forEach((cube, i) => {
+        const data = cube.userData;
+        cube.position.y = data.baseY + Math.sin(elapsed * data.speed + data.phase) * 1.5;
+        cube.position.x = data.baseX + Math.cos(elapsed * data.speed * 0.8 + data.phase) * 1.5;
+
+        cube.rotation.x += 0.002;
+        cube.rotation.y += 0.003;
+
+        if (i % 4 === 0) {
+          const pulse = 0.2 + Math.sin(elapsed * 1.5 + i) * 0.1;
+          cube.material.opacity = pulse;
+        }
+      });
+
+      particles.rotation.y = elapsed * 0.01;
+
+      camera.position.x = Math.sin(elapsed * 0.05) * 2;
+      camera.position.y = 2 + Math.cos(elapsed * 0.08) * 1;
+      camera.lookAt(0, 0, 0);
+
+      cyanLight.position.x = -6 + Math.sin(elapsed * 0.4) * 3;
+      blueLight.position.x = 6 + Math.cos(elapsed * 0.5) * 3;
+
+      renderer.render(scene, camera);
+      requestAnimationFrame(animate);
+    }
+
+    animate();
+
+    window.addEventListener('resize', () => {
+      camera.aspect = window.innerWidth / window.innerHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(window.innerWidth, window.innerHeight);
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    });
+  </script>
+
+
+<script type="module" src="./01-blockchain-introduction.js"></script>
+</body>
+</html>

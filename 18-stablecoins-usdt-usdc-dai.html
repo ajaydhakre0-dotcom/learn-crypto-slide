@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5, user-scalable=yes">
+  <title>Stablecoins · USDT · USDC · DAI · iPad friendly</title>
+
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"
+      }
+    }
+  </script>
+
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      background: #030914;
+      color: white;
+      font-family: system-ui, 'Segoe UI', Arial, sans-serif;
+      overflow: hidden;
+      height: 100vh;
+      width: 100vw;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .slide {
+      width: 100vw;
+      height: 100vh;
+      padding: 1.5vh 2.6vw;
+      position: relative;
+      overflow: hidden;
+      background: radial-gradient(ellipse at 50% 45%, #173c4b, #091827 50%, #030914 90%);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .grid {
+      position: absolute;
+      inset: 0;
+      opacity: 0.13;
+      background-image:
+        linear-gradient(#00dfff 1px, transparent 1px),
+        linear-gradient(90deg, #00dfff 1px, transparent 1px);
+      background-size: 45px 45px;
+      transform: perspective(500px) rotateX(60deg) scale(2);
+      transform-origin: bottom;
+      pointer-events: none;
+    }
+
+    .content {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      gap: 0.7vh;
+    }
+
+    /* ---------- LARGE TYPOGRAPHY ---------- */
+    .tag {
+      color: #00e5ff;
+      font-size: clamp(0.85rem, 1.25vw, 1.1rem);
+      letter-spacing: 0.35vw;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      font-size: clamp(2.5rem, 5.4vw, 4.6rem);
+      line-height: 1.05;
+      margin: 0.2vh 0 0.3vh;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    h1 span { color: #00e5ff; font-weight: 300; }
+
+    .subtitle {
+      font-size: clamp(1rem, 1.5vw, 1.28rem);
+      color: #b6c9d8;
+      line-height: 1.45;
+      max-width: 92%;
+    }
+
+    .definition {
+      margin-top: 0.5vh;
+      padding: 1vh 1.3vw;
+      border: 1px solid #23617a;
+      background: #09243a;
+      border-radius: 12px;
+      font-size: clamp(0.9rem, 1.25vw, 1.1rem);
+      line-height: 1.5;
+      color: #d4e8f2;
+      flex: 0 0 auto;
+    }
+
+    .definition strong { color: #00e5ff; }
+
+    /* ---------- COIN CARDS ---------- */
+    .coins {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.3vw;
+      margin-top: 0.5vh;
+      flex: 1 1 auto;
+      min-height: 0;
+    }
+
+    .coin-card {
+      background: rgba(8, 24, 40, 0.94);
+      border: 1px solid #24536a;
+      border-radius: 16px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+      transition: 0.25s;
+    }
+
+    .coin-card:hover {
+      border-color: #00e5ff;
+      box-shadow: 0 0 26px rgba(0, 229, 255, 0.18);
+      transform: translateY(-3px);
+    }
+
+    .coin-scene {
+      position: relative;
+      flex: 0 0 auto;
+      height: clamp(110px, 17vh, 170px);
+      background: radial-gradient(circle, #123d50, #071523);
+      border-bottom: 1px solid #1b4258;
+    }
+
+    .coin-canvas { width: 100%; height: 100%; }
+
+    .coin-label {
+      position: absolute;
+      top: 0.8vh;
+      left: 1.1vw;
+      font-size: clamp(0.55rem, 0.8vw, 0.72rem);
+      letter-spacing: 0.15vw;
+      color: #b5d2e1;
+      z-index: 3;
+      font-weight: 600;
+      pointer-events: none;
+    }
+
+    .coin-info {
+      padding: 1vh 1.1vw;
+      display: flex;
+      flex-direction: column;
+      flex: 1 1 auto;
+      min-height: 0;
+    }
+
+    .coin-info h2 {
+      font-size: clamp(1.35rem, 2vw, 1.75rem);
+      margin-bottom: 0.2vh;
+      font-weight: 800;
+      line-height: 1.1;
+    }
+
+    .usdt h2 { color: #55e5b0; }
+    .usdc h2 { color: #80b7ff; }
+    .dai h2 { color: #ffca65; }
+
+    .coin-info h3 {
+      font-size: clamp(0.65rem, 0.9vw, 0.82rem);
+      color: #a7c0d0;
+      margin-bottom: 0.6vh;
+      letter-spacing: 0.05em;
+      font-weight: 600;
+    }
+
+    .coin-info p {
+      font-size: clamp(0.78rem, 1.02vw, 0.94rem);
+      line-height: 1.55;
+      color: #c2d1dd;
+      flex: 1 1 auto;
+    }
+
+    .model {
+      margin-top: 0.6vh;
+      padding: 0.7vh 0.8vw;
+      background: #061725;
+      border: 1px solid #17445c;
+      border-radius: 8px;
+      color: #00e5ff;
+      font-size: clamp(0.65rem, 0.88vw, 0.8rem);
+      line-height: 1.4;
+      flex-shrink: 0;
+    }
+
+    /* ---------- COMPARISON TABLE ---------- */
+    .compare {
+      margin-top: 0.6vh;
+      background: #081b2c;
+      border: 1px solid #24516a;
+      border-radius: 14px;
+      padding: 1vh 1.2vw;
+      flex: 0 0 auto;
+    }
+
+    .compare h2 {
+      font-size: clamp(0.95rem, 1.3vw, 1.15rem);
+      color: #00e5ff;
+      margin-bottom: 0.6vh;
+      font-weight: 800;
+    }
+
+    table { width: 100%; border-collapse: collapse; }
+
+    th, td {
+      padding: 0.65vh 0.8vw;
+      text-align: left;
+      border-bottom: 1px solid #203d50;
+      color: #c6d5df;
+      font-size: clamp(0.7rem, 0.92vw, 0.85rem);
+      line-height: 1.35;
+    }
+
+    th {
+      color: #00e5ff;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+    }
+
+    td:first-child {
+      color: white;
+      font-weight: 700;
+    }
+
+    tr:last-child td { border-bottom: none; }
+
+    /* ---------- BOTTOM FEATURES ---------- */
+    .bottom {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1vw;
+      margin-top: 0.6vh;
+      flex: 0 0 auto;
+    }
+
+    .feature {
+      padding: 0.9vh 0.9vw;
+      background: #0a1c2c;
+      border: 1px solid #1e465c;
+      border-radius: 12px;
+    }
+
+    .feature h3 {
+      color: #00e5ff;
+      font-size: clamp(0.78rem, 1.05vw, 0.95rem);
+      margin-bottom: 0.3vh;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+    }
+
+    .feature p {
+      font-size: clamp(0.68rem, 0.9vw, 0.82rem);
+      color: #b6c9d5;
+      line-height: 1.45;
+    }
+
+    /* ---------- FOOTER ---------- */
+    .footer {
+      color: #69869a;
+      font-size: clamp(0.55rem, 0.78vw, 0.72rem);
+      letter-spacing: 0.2vw;
+      margin-top: 0.3vh;
+      text-align: right;
+      flex: 0 0 auto;
+    }
+
+    /* ---------- RESPONSIVE ---------- */
+    @media (max-height: 760px) {
+      .slide { padding: 0.9vh 2vw; }
+      h1 { font-size: clamp(1.9rem, 4.4vw, 3rem); }
+      .subtitle { font-size: 0.9rem; }
+      .definition { font-size: 0.8rem; padding: 0.7vh 1vw; }
+      .coin-info p { font-size: 0.72rem; }
+      .model { font-size: 0.62rem; }
+      th, td { font-size: 0.65rem; padding: 0.4vh 0.6vw; }
+      .feature p { font-size: 0.62rem; }
+    }
+
+    @media (max-width: 800px) {
+      .coins { grid-template-columns: 1fr; }
+      .coin-scene { height: 150px; }
+      .bottom { grid-template-columns: 1fr; }
+      .compare { overflow-x: auto; }
+      table { min-width: 480px; }
+    }
+
+    .content, .slide, .coins, .compare, .bottom { overflow: hidden; }
+  </style>
+</head>
+
+<body>
+  <div class="slide">
+    <div class="grid"></div>
+
+    <div class="content">
+      <div>
+        <div class="tag">BLOCKCHAIN MASTERCLASS · 18</div>
+        <h1>STABLE<span>COINS</span></h1>
+        <p class="subtitle">
+          Digital currencies designed to maintain a stable value linked to the US Dollar.
+        </p>
+        <div class="definition">
+          A Stablecoin is a cryptocurrency designed to maintain a target value.<br>
+          <strong>1 USDT ≈ $1 · 1 USDC ≈ $1 · 1 DAI ≈ $1</strong>
+        </div>
+      </div>
+
+      <!-- COIN CARDS -->
+      <div class="coins">
+        <!-- USDT -->
+        <div class="coin-card usdt">
+          <div class="coin-scene">
+            <div class="coin-label">01 · TETHER</div>
+            <div id="usdtScene" class="coin-canvas"></div>
+          </div>
+          <div class="coin-info">
+            <h2>USDT</h2>
+            <h3>TETHER · ISSUER-BACKED</h3>
+            <p>
+              USDT को Tether issue करता है। Value support करने के लिए company reserves रखती है — cash equivalents और अन्य assets।
+            </p>
+            <div class="model">Reserve-based model · Centralized issuer</div>
+          </div>
+        </div>
+
+        <!-- USDC -->
+        <div class="coin-card usdc">
+          <div class="coin-scene">
+            <div class="coin-label">02 · USD COIN</div>
+            <div id="usdcScene" class="coin-canvas"></div>
+          </div>
+          <div class="coin-info">
+            <h2>USDC</h2>
+            <h3>CIRCLE · ISSUER-BACKED</h3>
+            <p>
+              USDC को Circle issue करता है। Reserves मुख्य रूप से cash, short-term US Treasuries और cash-equivalent assets पर आधारित हैं।
+            </p>
+            <div class="model">Cash & Treasury reserves · Centralized issuer</div>
+          </div>
+        </div>
+
+        <!-- DAI -->
+        <div class="coin-card dai">
+          <div class="coin-scene">
+            <div class="coin-label">03 · DAI STABLECOIN</div>
+            <div id="daiScene" class="coin-canvas"></div>
+          </div>
+          <div class="coin-info">
+            <h2>DAI</h2>
+            <h3>MAKER / SKY ECOSYSTEM</h3>
+            <p>
+              DAI एक decentralized stablecoin है। Peg protocol collateral, smart contracts, liquidation mechanisms और governance parameters से maintain होता है।
+            </p>
+            <div class="model">Protocol-backed collateral · Decentralized governance</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- COMPARISON -->
+      <div class="compare">
+        <h2>USDT vs USDC vs DAI</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>FEATURE</th>
+              <th>USDT</th>
+              <th>USDC</th>
+              <th>DAI</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Manager</td>
+              <td>Tether</td>
+              <td>Circle</td>
+              <td>Maker / Sky</td>
+            </tr>
+            <tr>
+              <td>Model</td>
+              <td>Issuer-backed</td>
+              <td>Issuer-backed</td>
+              <td>Protocol-backed</td>
+            </tr>
+            <tr>
+              <td>Backing</td>
+              <td>Reserve portfolio</td>
+              <td>Cash & Treasuries</td>
+              <td>Collateral system</td>
+            </tr>
+            <tr>
+              <td>Mechanism</td>
+              <td>Issuance & redemption</td>
+              <td>Issuance & redemption</td>
+              <td>Smart contracts & governance</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- BOTTOM FEATURES -->
+      <div class="bottom">
+        <div class="feature">
+          <h3>01 · PAYMENTS</h3>
+          <p>Digital payments और cross-border transfers में उपयोग।</p>
+        </div>
+        <div class="feature">
+          <h3>02 · TRADING & DEFI</h3>
+          <p>Crypto exchanges, lending और liquidity pools में उपयोग।</p>
+        </div>
+        <div class="feature">
+          <h3>03 · PRICE STABILITY</h3>
+          <p>Dollar peg का लक्ष्य, लेकिन depeg और counterparty risks बने रहते हैं।</p>
+        </div>
+      </div>
+
+      <div class="footer">
+        LEARN CRYPTO ACADEMY · DIGITAL DOLLAR ECONOMY
+      </div>
+    </div>
+  </div>
+
+  <script type="module">
+    import * as THREE from 'three';
+
+    // ---------- polished coin factory ----------
+    function createCoin(containerId, color, highlight, symbolType) {
+      const container = document.getElementById(containerId);
+      if (!container) return null;
+
+      const scene = new THREE.Scene();
+      scene.background = null;
+
+      const camera = new THREE.PerspectiveCamera(
+        40,
+        container.clientWidth / container.clientHeight,
+        0.1,
+        100
+      );
+      camera.position.set(0, 0.15, 5.2);
+      camera.lookAt(0, 0, 0);
+
+      const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+      renderer.setSize(container.clientWidth, container.clientHeight);
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+      renderer.setClearColor(0x000000, 0);
+      renderer.toneMapping = THREE.ACESFilmicToneMapping;
+      renderer.toneMappingExposure = 1.15;
+      container.appendChild(renderer.domElement);
+
+      // lights
+      scene.add(new THREE.AmbientLight(0xffffff, 1.3));
+
+      const keyLight = new THREE.DirectionalLight(0xffffff, 2.4);
+      keyLight.position.set(3, 4, 5);
+      scene.add(keyLight);
+
+      const accentLight = new THREE.PointLight(color, 45, 20, 2);
+      accentLight.position.set(-2.5, 2, 4);
+      scene.add(accentLight);
+
+      const bottomLight = new THREE.PointLight(highlight, 25, 20, 2);
+      bottomLight.position.set(0, -3, 3);
+      scene.add(bottomLight);
+
+      const group = new THREE.Group();
+      scene.add(group);
+
+      // --- thick main coin body ---
+      const bodyMat = new THREE.MeshStandardMaterial({
+        color: color,
+        emissive: color,
+        emissiveIntensity: 0.15,
+        metalness: 1.0,
+        roughness: 0.2
+      });
+      const body = new THREE.Mesh(
+        new THREE.CylinderGeometry(1.05, 1.05, 0.22, 96),
+        bodyMat
+      );
+      body.rotation.x = Math.PI / 2;
+      group.add(body);
+
+      // --- polished bevel rim ---
+      const rim = new THREE.Mesh(
+        new THREE.TorusGeometry(1.05, 0.055, 18, 96),
+        new THREE.MeshStandardMaterial({
+          color: highlight,
+          emissive: color,
+          emissiveIntensity: 0.35,
+          metalness: 1.0,
+          roughness: 0.12
+        })
+      );
+      group.add(rim);
+
+      // --- dark inset face ---
+      const face = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.84, 0.84, 0.24, 96),
+        new THREE.MeshStandardMaterial({
+          color: 0x061319,
+          metalness: 0.75,
+          roughness: 0.35,
+          emissive: color,
+          emissiveIntensity: 0.07
+        })
+      );
+      face.rotation.x = Math.PI / 2;
+      group.add(face);
+
+      // --- inner accent ring ---
+      const innerRing = new THREE.Mesh(
+        new THREE.TorusGeometry(0.86, 0.02, 12, 96),
+        new THREE.MeshStandardMaterial({
+          color: highlight,
+          emissive: color,
+          emissiveIntensity: 0.45,
+          metalness: 0.95,
+          roughness: 0.15
+        })
+      );
+      innerRing.position.z = 0.13;
+      group.add(innerRing);
+
+      // --- symbol on face ---
+      const symMat = new THREE.MeshStandardMaterial({
+        color: 0xffffff,
+        emissive: highlight,
+        emissiveIntensity: 0.5,
+        metalness: 0.9,
+        roughness: 0.2
+      });
+
+      const symbol = new THREE.Group();
+
+      if (symbolType === 'T') {
+        // USDT — "T"
+        const topBar = new THREE.Mesh(new THREE.BoxGeometry(0.6, 0.13, 0.08), symMat);
+        topBar.position.y = 0.26;
+        symbol.add(topBar);
+
+        const stem = new THREE.Mesh(new THREE.BoxGeometry(0.13, 0.68, 0.08), symMat);
+        symbol.add(stem);
+      } else if (symbolType === 'S') {
+        // USDC — "$"
+        const stem = new THREE.Mesh(new THREE.BoxGeometry(0.09, 0.76, 0.08), symMat);
+        symbol.add(stem);
+
+        const topArc = new THREE.Mesh(
+          new THREE.TorusGeometry(0.2, 0.065, 12, 40, Math.PI),
+          symMat
+        );
+        topArc.rotation.z = Math.PI;
+        topArc.position.y = 0.19;
+        symbol.add(topArc);
+
+        const botArc = new THREE.Mesh(
+          new THREE.TorusGeometry(0.2, 0.065, 12, 40, Math.PI),
+          symMat
+        );
+        botArc.position.y = -0.19;
+        symbol.add(botArc);
+      } else {
+        // DAI — diamond
+        const diamond = new THREE.Mesh(
+          new THREE.OctahedronGeometry(0.32, 0),
+          symMat
+        );
+        diamond.scale.set(0.9, 1.35, 0.5);
+        symbol.add(diamond);
+      }
+
+      symbol.position.z = 0.15;
+      group.add(symbol);
+
+      // --- halo ring ---
+      const halo = new THREE.Mesh(
+        new THREE.TorusGeometry(1.4, 0.012, 10, 120),
+        new THREE.MeshBasicMaterial({
+          color: highlight,
+          transparent: true,
+          opacity: 0.75
+        })
+      );
+      halo.rotation.x = Math.PI / 2.4;
+      group.add(halo);
+
+      return { scene, camera, renderer, group, halo, container };
+    }
+
+    const coins = [
+      createCoin('usdtScene', 0x22b889, 0x8fffd8, 'T'),
+      createCoin('usdcScene', 0x2775ca, 0xc2d8ff, 'S'),
+      createCoin('daiScene', 0xf5ac37, 0xffe9a8, 'D')
+    ].filter(Boolean);
+
+    // ---------- animation ----------
+    function animate() {
+      requestAnimationFrame(animate);
+      const t = performance.now() * 0.001;
+
+      coins.forEach((coin, index) => {
+        // slow face rotation with gentle tilt
+        coin.group.rotation.y = Math.sin(t * 0.55 + index * 1.2) * 0.45;
+        coin.group.rotation.x = Math.sin(t * 0.45 + index) * 0.08;
+        coin.group.position.y = Math.sin(t * 1.3 + index * 1.1) * 0.07;
+
+        // halo spin
+        coin.halo.rotation.z += 0.008;
+
+        coin.renderer.render(coin.scene, coin.camera);
+      });
+    }
+    animate();
+
+    // ---------- resize ----------
+    function resizeAll() {
+      coins.forEach(coin => {
+        const w = coin.container.clientWidth;
+        const h = coin.container.clientHeight;
+        if (w === 0 || h === 0) return;
+        coin.camera.aspect = w / h;
+        coin.camera.updateProjectionMatrix();
+        coin.renderer.setSize(w, h);
+      });
+    }
+
+    window.addEventListener('resize', resizeAll);
+    window.addEventListener('load', resizeAll);
+    setTimeout(resizeAll, 150);
+
+    if (window.ResizeObserver) {
+      const ro = new ResizeObserver(() => resizeAll());
+      ['usdtScene', 'usdcScene', 'daiScene'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) ro.observe(el);
+      });
+    }
+  </script>
+
+<script type="module" src="./18-stablecoins-usdt-usdc-dai.js"></script>
+</body>
+</html>

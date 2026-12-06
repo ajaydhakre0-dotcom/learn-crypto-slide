@@ -1,0 +1,1126 @@
+
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>36 - Security and Transparency | Learn Crypto Academy</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Noto+Sans+Devanagari:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+
+html,body{
+  width:100%;
+  height:100%;
+  overflow:hidden;
+  background:#03050a;
+  color:#fff;
+  font-family:'Noto Sans Devanagari',sans-serif;
+}
+
+#stage{position:fixed;inset:0;z-index:0}
+canvas{display:block}
+
+.shade{
+  position:fixed;
+  inset:0;
+  z-index:1;
+  pointer-events:none;
+  background:
+    linear-gradient(90deg,
+      rgba(0,0,0,.98) 0%,
+      rgba(0,0,0,.91) 35%,
+      rgba(0,0,0,.38) 68%,
+      rgba(0,0,0,.12) 100%),
+    radial-gradient(ellipse,transparent 25%,rgba(0,0,0,.55) 100%);
+}
+
+.top{
+  position:fixed;
+  top:22px;
+  left:4%;
+  z-index:5;
+  color:#dfb967;
+  font:700 12px Arial;
+  letter-spacing:4px;
+}
+
+.copy{
+  position:fixed;
+  left:4%;
+  top:14%;
+  width:43%;
+  z-index:5;
+}
+
+.eyebrow{
+  color:#e8bd67;
+  font-size:13px;
+  font-weight:800;
+  letter-spacing:3px;
+  margin-bottom:16px;
+}
+
+h1{
+  font-size:clamp(40px,4.3vw,68px);
+  line-height:1.12;
+  font-weight:900;
+  text-shadow:0 5px 30px #000;
+}
+
+h1 span{color:#e9bd62}
+
+.desc{
+  margin-top:18px;
+  max-width:570px;
+  font-size:clamp(13px,1.1vw,16px);
+  line-height:1.85;
+  color:#ddd;
+}
+
+.features{
+  margin-top:20px;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:12px;
+  max-width:560px;
+}
+
+.feature{
+  border-left:2px solid #b98c45;
+  padding:5px 0 5px 12px;
+}
+
+.feature strong{
+  display:block;
+  color:#f0cc7c;
+  font-size:12px;
+  margin-bottom:5px;
+}
+
+.feature small{
+  display:block;
+  color:#aaa;
+  font-size:11px;
+  line-height:1.7;
+}
+
+.statement{
+  margin-top:19px;
+  color:#f0cb7c;
+  font-size:12px;
+  font-weight:800;
+  letter-spacing:1px;
+  line-height:1.8;
+}
+
+.scene-label{
+  position:fixed;
+  right:4%;
+  top:8%;
+  z-index:5;
+  font:16px Anton,Arial;
+  letter-spacing:4px;
+  color:#d9b66d;
+}
+
+.footer{
+  position:fixed;
+  bottom:22px;
+  left:4%;
+  right:4%;
+  z-index:5;
+  display:flex;
+  justify-content:space-between;
+  color:#999;
+  font:10px Arial;
+  letter-spacing:2px;
+}
+
+.controls{
+  position:fixed;
+  right:25px;
+  bottom:18px;
+  z-index:20;
+  display:flex;
+  gap:8px;
+}
+
+button{
+  background:#121722;
+  color:#f5d48b;
+  border:1px solid #9e8149;
+  padding:10px 15px;
+  cursor:pointer;
+  font-size:12px;
+  border-radius:25px;
+}
+
+button:hover{background:#51401f}
+
+@media(max-width:700px){
+  .copy{top:12%;width:68%}
+  h1{font-size:32px}
+  .desc{font-size:11px;line-height:1.65}
+  .features{gap:8px}
+  .feature strong{font-size:9px}
+  .feature small{font-size:8px}
+  .statement{font-size:8px}
+  .scene-label{font-size:9px}
+  .footer{font-size:8px}
+}
+</style>
+
+<script type="importmap">
+{
+  "imports":{
+    "three":"https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js",
+    "three/addons/":"https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/"
+  }
+}
+</script>
+</head>
+
+<body>
+
+<div id="stage"></div>
+<div class="shade"></div>
+
+<div class="top">
+  LEARN CRYPTO ACADEMY / ANUBIS DOCUMENTARY
+</div>
+
+<div class="scene-label">
+  SECURITY • VERIFICATION • TRANSPARENCY
+</div>
+
+<section class="copy">
+
+  <div class="eyebrow">
+    36 — TRUST THROUGH TECHNOLOGY
+  </div>
+
+  <h1>
+    SECURITY<br>
+    <span>& TRANSPARENCY</span><br>
+    सुरक्षा और पारदर्शिता
+  </h1>
+
+  <p class="desc">
+    Blockchain में Cryptography, Digital Signatures और
+    Network Verification महत्वपूर्ण भूमिका निभाते हैं।
+    कई Public Blockchains पर Transactions का रिकॉर्ड
+    सार्वजनिक रूप से देखा और स्वतंत्र रूप से Verify किया जा सकता है।
+  </p>
+
+  <div class="features">
+
+    <div class="feature">
+      <strong>01. CRYPTOGRAPHY</strong>
+      <small>
+        Hashing डेटा की अखंडता जांचने में मदद करती है।
+      </small>
+    </div>
+
+    <div class="feature">
+      <strong>02. DIGITAL SIGNATURE</strong>
+      <small>
+        Private Key से Transaction को अधिकृत किया जाता है।
+      </small>
+    </div>
+
+    <div class="feature">
+      <strong>03. NETWORK VALIDATION</strong>
+      <small>
+        Nodes Consensus Rules के अनुसार रिकॉर्ड सत्यापित करते हैं।
+      </small>
+    </div>
+
+    <div class="feature">
+      <strong>04. PUBLIC LEDGER</strong>
+      <small>
+        Public Network पर Transaction History देखी जा सकती है।
+      </small>
+    </div>
+
+  </div>
+
+  <div class="statement">
+    CRYPTOGRAPHY → VERIFICATION → CONSENSUS → TRANSPARENCY
+  </div>
+
+</section>
+
+<div class="footer">
+  <span>LEARN CRYPTO ACADEMY / BLOCKCHAIN SECURITY</span>
+  <span>36 / 40</span>
+</div>
+
+<div class="controls">
+  <button id="replay">↻ REPLAY</button>
+  <button id="pause">Ⅱ PAUSE</button>
+</div>
+
+
+<!-- HINDI DOCUMENTARY VOICEOVER -->
+
+<script type="text/plain" id="voiceover">
+Blockchain में Security और Transparency कैसे काम करती है?
+
+सबसे पहले आती है Cryptography।
+Hashing डेटा का एक डिजिटल Fingerprint तैयार करती है।
+यदि डेटा में बदलाव होता है, तो उसका Hash भी बदल जाता है।
+
+दूसरा महत्वपूर्ण हिस्सा है Digital Signature।
+यूज़र अपनी Private Key की मदद से Transaction को अधिकृत करता है।
+Network संबंधित Signature और Transaction Rules की जांच करता है।
+
+तीसरा हिस्सा है Network Validation और Consensus।
+अलग-अलग Nodes निर्धारित नियमों के अनुसार
+नए Transactions और Blocks को Verify करते हैं।
+
+और चौथा हिस्सा है Public Ledger।
+कई Public Blockchains में Transaction History
+को कोई भी व्यक्ति Blockchain Explorer के माध्यम से देख सकता है।
+
+लेकिन याद रखिए:
+Transparency का अर्थ हमेशा पूरी Privacy नहीं होता।
+Public Blockchain पर Wallet Addresses और Transaction History
+दिखाई दे सकती है।
+
+Blockchain Security मजबूत तकनीकी व्यवस्था देती है,
+लेकिन यह Smart Contract Bugs, Phishing,
+Private Key चोरी या हर प्रकार के Fraud से पूर्ण सुरक्षा की गारंटी नहीं है।
+</script>
+
+
+<script type="module">
+
+import * as THREE from 'three';
+
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+
+import {EffectComposer} from 'three/addons/postprocessing/EffectComposer.js';
+
+import {RenderPass} from 'three/addons/postprocessing/RenderPass.js';
+
+import {UnrealBloomPass} from 'three/addons/postprocessing/UnrealBloomPass.js';
+
+import gsap from 'https://cdn.jsdelivr.net/npm/gsap@3.14.2/index.js';
+
+
+// =====================================
+// SCENE
+// =====================================
+
+const scene=new THREE.Scene();
+
+scene.background=new THREE.Color(0x03050a);
+
+scene.fog=new THREE.FogExp2(0x03050a,.025);
+
+
+// =====================================
+// CAMERA
+// =====================================
+
+const camera=new THREE.PerspectiveCamera(
+  38,innerWidth/innerHeight,.1,100
+);
+
+camera.position.set(0,6,20);
+
+camera.lookAt(3,0,0);
+
+
+// =====================================
+// RENDERER
+// =====================================
+
+const renderer=new THREE.WebGLRenderer({
+  antialias:true,
+  powerPreference:'high-performance'
+});
+
+renderer.setSize(innerWidth,innerHeight);
+
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+
+renderer.toneMapping=THREE.ACESFilmicToneMapping;
+
+renderer.toneMappingExposure=1.4;
+
+renderer.outputColorSpace=THREE.SRGBColorSpace;
+
+document.getElementById('stage').appendChild(renderer.domElement);
+
+
+// =====================================
+// ENVIRONMENT
+// =====================================
+
+const pmrem=new THREE.PMREMGenerator(renderer);
+
+scene.environment=pmrem.fromScene(
+  new RoomEnvironment(),.04
+).texture;
+
+
+// =====================================
+// LIGHTS
+// =====================================
+
+scene.add(new THREE.AmbientLight(0xffffff,.65));
+
+const goldLight=new THREE.SpotLight(0xffd47c,280);
+
+goldLight.position.set(2,9,8);
+
+goldLight.angle=.65;
+
+goldLight.penumbra=.8;
+
+scene.add(goldLight);
+
+const blueLight=new THREE.PointLight(0x087cff,220,35);
+
+blueLight.position.set(4,3,-5);
+
+scene.add(blueLight);
+
+const purpleLight=new THREE.PointLight(0x853fff,130,30);
+
+purpleLight.position.set(-4,3,1);
+
+scene.add(purpleLight);
+
+
+// =====================================
+// MATERIALS
+// =====================================
+
+const gold=new THREE.MeshPhysicalMaterial({
+  color:0xe9ad31,
+  metalness:1,
+  roughness:.18,
+  clearcoat:1
+});
+
+const goldGlow=new THREE.MeshStandardMaterial({
+  color:0xffd879,
+  metalness:.8,
+  roughness:.15,
+  emissive:0x754000,
+  emissiveIntensity:.5
+});
+
+const blue=new THREE.MeshPhysicalMaterial({
+  color:0x1052a1,
+  metalness:.75,
+  roughness:.2,
+  clearcoat:1,
+  emissive:0x05285b,
+  emissiveIntensity:.45
+});
+
+const dark=new THREE.MeshStandardMaterial({
+  color:0x0b1525,
+  metalness:.8,
+  roughness:.25
+});
+
+const green=new THREE.MeshStandardMaterial({
+  color:0x13c784,
+  metalness:.5,
+  roughness:.2,
+  emissive:0x064d30,
+  emissiveIntensity:.8
+});
+
+
+// =====================================
+// FLOOR
+// =====================================
+
+const floor=new THREE.Mesh(
+  new THREE.PlaneGeometry(100,100),
+  new THREE.MeshStandardMaterial({
+    color:0x060b14,
+    metalness:.65,
+    roughness:.4
+  })
+);
+
+floor.rotation.x=-Math.PI/2;
+
+floor.position.y=-2.5;
+
+scene.add(floor);
+
+
+// =====================================
+// TEXTURE HELPER
+// =====================================
+
+function makeTexture(title,subtitle){
+
+  const canvas=document.createElement('canvas');
+
+  canvas.width=512;
+  canvas.height=256;
+
+  const ctx=canvas.getContext('2d');
+
+  ctx.fillStyle='#f5d58b';
+
+  ctx.font='bold 55px Arial';
+
+  ctx.textAlign='center';
+
+  ctx.fillText(title,256,105);
+
+  ctx.fillStyle='#9acbff';
+
+  ctx.font='bold 23px Arial';
+
+  ctx.fillText(subtitle,256,165);
+
+  const texture=new THREE.CanvasTexture(canvas);
+
+  texture.colorSpace=THREE.SRGBColorSpace;
+
+  return texture;
+}
+
+
+// =====================================
+// CENTRAL SECURITY SHIELD
+// =====================================
+
+const shieldGroup=new THREE.Group();
+
+scene.add(shieldGroup);
+
+shieldGroup.position.set(3,.5,-.5);
+
+
+const shieldShape=new THREE.Shape();
+
+shieldShape.moveTo(0,1.5);
+
+shieldShape.lineTo(1.2,1.1);
+
+shieldShape.lineTo(1.05,-.35);
+
+shieldShape.quadraticCurveTo(0,-1.6,-1.05,-.35);
+
+shieldShape.lineTo(-1.2,1.1);
+
+shieldShape.closePath();
+
+
+const shieldGeometry=new THREE.ExtrudeGeometry(
+  shieldShape,
+  {
+    depth:.25,
+    bevelEnabled:true,
+    bevelSegments:3,
+    steps:1,
+    bevelSize:.09,
+    bevelThickness:.09
+  }
+);
+
+const shield=new THREE.Mesh(
+  shieldGeometry,
+  blue
+);
+
+shieldGroup.add(shield);
+
+
+const shieldOutline=new THREE.LineSegments(
+  new THREE.EdgesGeometry(shieldGeometry),
+  new THREE.LineBasicMaterial({
+    color:0x6ecaff,
+    transparent:true,
+    opacity:.8
+  })
+);
+
+shieldGroup.add(shieldOutline);
+
+
+// =====================================
+// SHIELD LOCK
+// =====================================
+
+const lockGroup=new THREE.Group();
+
+shieldGroup.add(lockGroup);
+
+lockGroup.position.set(0,.05,.38);
+
+
+const lockBody=new THREE.Mesh(
+  new THREE.BoxGeometry(.75,.65,.16),
+  goldGlow
+);
+
+lockGroup.add(lockBody);
+
+
+const lockArc=new THREE.Mesh(
+  new THREE.TorusGeometry(.28,.075,12,48,Math.PI),
+  goldGlow
+);
+
+lockArc.position.y=.38;
+
+lockArc.rotation.z=Math.PI;
+
+lockGroup.add(lockArc);
+
+
+const keyHole=new THREE.Mesh(
+  new THREE.CircleGeometry(.07,24),
+  dark
+);
+
+keyHole.position.set(0,.03,.095);
+
+lockGroup.add(keyHole);
+
+
+// =====================================
+// LEFT CRYPTOGRAPHY MODULE
+// =====================================
+
+const cryptoGroup=new THREE.Group();
+
+scene.add(cryptoGroup);
+
+cryptoGroup.position.set(-1.2,.1,-.7);
+
+
+const cryptoBody=new THREE.Mesh(
+  new THREE.BoxGeometry(1.6,1.7,.45),
+  dark
+);
+
+cryptoGroup.add(cryptoBody);
+
+
+const cryptoTop=new THREE.Mesh(
+  new THREE.BoxGeometry(1.6,.12,.48),
+  gold
+);
+
+cryptoTop.position.y=.86;
+
+cryptoGroup.add(cryptoTop);
+
+
+for(let i=0;i<5;i++){
+
+  const line=new THREE.Mesh(
+    new THREE.BoxGeometry(
+      .95-i*.08,.07,.08
+    ),
+    i===4?goldGlow:blue
+  );
+
+  line.position.set(0,.45-i*.22,.27);
+
+  cryptoGroup.add(line);
+
+}
+
+
+// Hash icon
+
+const hashIcon=new THREE.Mesh(
+  new THREE.IcosahedronGeometry(.28,1),
+  goldGlow
+);
+
+hashIcon.position.set(0,-.75,.3);
+
+cryptoGroup.add(hashIcon);
+
+
+// =====================================
+// RIGHT TRANSPARENCY LEDGER
+// =====================================
+
+const ledgerGroup=new THREE.Group();
+
+scene.add(ledgerGroup);
+
+ledgerGroup.position.set(6.5,.1,-.8);
+
+
+const ledgerBody=new THREE.Mesh(
+  new THREE.BoxGeometry(1.65,2,.4),
+  blue
+);
+
+ledgerGroup.add(ledgerBody);
+
+
+for(let i=0;i<5;i++){
+
+  const row=new THREE.Mesh(
+    new THREE.BoxGeometry(1.15,.23,.08),
+    dark
+  );
+
+  row.position.set(0,.58-i*.31,.25);
+
+  ledgerGroup.add(row);
+
+
+  const check=new THREE.Mesh(
+    new THREE.TorusGeometry(.07,.025,8,24),
+    green
+  );
+
+  check.position.set(-.43,.58-i*.31,.32);
+
+  ledgerGroup.add(check);
+
+
+  const textLine=new THREE.Mesh(
+    new THREE.BoxGeometry(.48,.035,.04),
+    i===4?goldGlow:blue
+  );
+
+  textLine.position.set(.08,.58-i*.31,.32);
+
+  ledgerGroup.add(textLine);
+
+}
+
+
+// =====================================
+// DIGITAL SIGNATURE KEY
+// =====================================
+
+const keyGroup=new THREE.Group();
+
+scene.add(keyGroup);
+
+keyGroup.position.set(-1.3,-1.35,1);
+
+
+const keyRing=new THREE.Mesh(
+  new THREE.TorusGeometry(.35,.09,12,48),
+  goldGlow
+);
+
+keyGroup.add(keyRing);
+
+
+const keyStem=new THREE.Mesh(
+  new THREE.BoxGeometry(.85,.12,.12),
+  goldGlow
+);
+
+keyStem.position.x=.6;
+
+keyGroup.add(keyStem);
+
+
+const keyTooth1=new THREE.Mesh(
+  new THREE.BoxGeometry(.12,.3,.12),
+  goldGlow
+);
+
+keyTooth1.position.set(.85,-.1,0);
+
+keyGroup.add(keyTooth1);
+
+
+const keyTooth2=new THREE.Mesh(
+  new THREE.BoxGeometry(.12,.22,.12),
+  goldGlow
+);
+
+keyTooth2.position.set(.55,-.05,0);
+
+keyGroup.add(keyTooth2);
+
+
+// =====================================
+// BLOCKCHAIN NETWORK
+// =====================================
+
+const network=new THREE.Group();
+
+scene.add(network);
+
+network.position.set(3,-1.2,-2.5);
+
+const nodes=[];
+
+const nodePositions=[];
+
+for(let i=0;i<12;i++){
+
+  const angle=i/12*Math.PI*2;
+
+  const x=Math.cos(angle)*2.6;
+
+  const y=Math.sin(angle)*1.55;
+
+  const node=new THREE.Mesh(
+    new THREE.IcosahedronGeometry(.2,2),
+    blue
+  );
+
+  node.position.set(x,y,0);
+
+  network.add(node);
+
+  nodes.push(node);
+
+  nodePositions.push(node.position.clone());
+
+}
+
+for(let i=0;i<12;i++){
+
+  const geometry=new THREE.BufferGeometry()
+    .setFromPoints([
+      nodePositions[i],
+      nodePositions[(i+1)%12]
+    ]);
+
+  const line=new THREE.Line(
+    geometry,
+    new THREE.LineBasicMaterial({
+      color:0x328eff,
+      transparent:true,
+      opacity:.65
+    })
+  );
+
+  network.add(line);
+
+}
+
+
+// =====================================
+// SHIELD ENERGY RINGS
+// =====================================
+
+const rings=[];
+
+for(let i=0;i<4;i++){
+
+  const ring=new THREE.Mesh(
+    new THREE.TorusGeometry(
+      1.7+i*.3,.018,8,120
+    ),
+    new THREE.MeshBasicMaterial({
+      color:i%2===0?0x42aaff:0xffc65c,
+      transparent:true,
+      opacity:.45
+    })
+  );
+
+  ring.position.copy(shieldGroup.position);
+
+  ring.rotation.x=Math.PI/2;
+
+  scene.add(ring);
+
+  rings.push(ring);
+
+}
+
+
+// =====================================
+// DATA PARTICLES
+// =====================================
+
+const particleCount=1700;
+
+const positions=new Float32Array(particleCount*3);
+
+for(let i=0;i<particleCount;i++){
+
+  positions[i*3]=(Math.random()-.5)*23;
+
+  positions[i*3+1]=(Math.random()-.5)*12;
+
+  positions[i*3+2]=(Math.random()-.5)*10;
+
+}
+
+const particleGeometry=new THREE.BufferGeometry();
+
+particleGeometry.setAttribute(
+  'position',
+  new THREE.BufferAttribute(positions,3)
+);
+
+const particles=new THREE.Points(
+  particleGeometry,
+  new THREE.PointsMaterial({
+    color:0xffd078,
+    size:.035,
+    transparent:true,
+    opacity:.8,
+    blending:THREE.AdditiveBlending
+  })
+);
+
+scene.add(particles);
+
+
+// =====================================
+// DATA CONNECTIONS
+// =====================================
+
+function makeBeam(start,end,color){
+
+  const curve=new THREE.QuadraticBezierCurve3(
+    start,
+    new THREE.Vector3(
+      (start.x+end.x)/2,
+      Math.max(start.y,end.y)+.8,
+      (start.z+end.z)/2
+    ),
+    end
+  );
+
+  const mesh=new THREE.Mesh(
+    new THREE.TubeGeometry(curve,80,.025,8,false),
+    new THREE.MeshBasicMaterial({
+      color,
+      transparent:true,
+      opacity:.8
+    })
+  );
+
+  scene.add(mesh);
+
+  return mesh;
+}
+
+const beam1=makeBeam(
+  new THREE.Vector3(.2,.1,0),
+  new THREE.Vector3(1.7,.3,-.3),
+  0xffd36d
+);
+
+const beam2=makeBeam(
+  new THREE.Vector3(4.2,.3,-.3),
+  new THREE.Vector3(5.6,.1,-.3),
+  0x42aaff
+);
+
+
+// =====================================
+// BLOOM
+// =====================================
+
+const composer=new EffectComposer(renderer);
+
+composer.addPass(new RenderPass(scene,camera));
+
+composer.addPass(
+  new UnrealBloomPass(
+    new THREE.Vector2(innerWidth,innerHeight),
+    .9,.65,.2
+  )
+);
+
+
+// =====================================
+// GSAP TIMELINE
+// =====================================
+
+let timeline;
+
+function replay(){
+
+  if(timeline)timeline.kill();
+
+  shieldGroup.scale.setScalar(.001);
+
+  cryptoGroup.scale.setScalar(.001);
+
+  ledgerGroup.scale.setScalar(.001);
+
+  keyGroup.scale.setScalar(.001);
+
+  network.scale.setScalar(.001);
+
+  camera.position.set(0,7,22);
+
+  timeline=gsap.timeline({
+    onComplete:()=>{
+      document.getElementById('pause').textContent='Ⅱ PAUSE';
+    }
+  });
+
+
+  // CAMERA INTRO
+
+  timeline.to(camera.position,{
+    y:4,z:18,duration:2.2,ease:'power3.out'
+  });
+
+
+  // CRYPTOGRAPHY
+
+  timeline.to(cryptoGroup.scale,{
+    x:1,y:1,z:1,duration:1.2,ease:'back.out(1.5)'
+  });
+
+
+  // DIGITAL KEY
+
+  timeline.to(keyGroup.scale,{
+    x:1,y:1,z:1,duration:1.1,ease:'back.out(1.5)'
+  },'-=.4');
+
+
+  // SECURITY SHIELD
+
+  timeline.to(shieldGroup.scale,{
+    x:1,y:1,z:1,duration:1.4,ease:'back.out(1.5)'
+  },'-=.3');
+
+
+  // NETWORK VALIDATION
+
+  timeline.to(network.scale,{
+    x:1,y:1,z:1,duration:1.4,ease:'back.out(1.5)'
+  },'-=.5');
+
+
+  // PUBLIC LEDGER
+
+  timeline.to(ledgerGroup.scale,{
+    x:1,y:1,z:1,duration:1.2,ease:'back.out(1.5)'
+  },'-=.4');
+
+
+  // FINAL CAMERA
+
+  timeline.to(camera.position,{
+    x:1,y:3.5,z:15,duration:2.5,ease:'power2.inOut'
+  },'-=.8');
+
+}
+
+replay();
+
+
+// =====================================
+// REPLAY BUTTON
+// =====================================
+
+document.getElementById('replay').onclick=()=>replay();
+
+
+// =====================================
+// PAUSE / PLAY
+// =====================================
+
+let paused=false;
+
+document.getElementById('pause').onclick=()=>{
+
+  paused=!paused;
+
+  if(paused){
+
+    timeline.pause();
+
+    document.getElementById('pause').textContent='▶ PLAY';
+
+  }else{
+
+    timeline.resume();
+
+    document.getElementById('pause').textContent='Ⅱ PAUSE';
+
+  }
+
+};
+
+
+// =====================================
+// ANIMATION LOOP
+// =====================================
+
+const clock=new THREE.Clock();
+
+function animate(){
+
+  requestAnimationFrame(animate);
+
+  const t=clock.getElapsedTime();
+
+  shieldGroup.rotation.y=Math.sin(t*.5)*.07;
+
+  cryptoGroup.position.y=.1+Math.sin(t*.8)*.07;
+
+  ledgerGroup.position.y=.1+Math.sin(t*.8+1)*.07;
+
+  keyGroup.rotation.z=Math.sin(t*.7)*.08;
+
+  network.rotation.y=t*.1;
+
+  rings.forEach((ring,i)=>{
+
+    ring.rotation.z=t*(.12+i*.025);
+
+    ring.material.opacity=.3+Math.sin(t*2+i)*.15;
+
+  });
+
+  nodes.forEach((node,i)=>{
+
+    const pulse=1+Math.sin(t*2+i)*.08;
+
+    node.scale.setScalar(pulse);
+
+  });
+
+  particles.rotation.y=t*.012;
+
+  composer.render();
+
+}
+
+animate();
+
+
+// =====================================
+// RESIZE
+// =====================================
+
+window.addEventListener('resize',()=>{
+
+  camera.aspect=innerWidth/innerHeight;
+
+  camera.updateProjectionMatrix();
+
+  renderer.setSize(innerWidth,innerHeight);
+
+  composer.setSize(innerWidth,innerHeight);
+
+});
+
+</script>
+
+</body>
+</html>

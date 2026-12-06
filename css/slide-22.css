@@ -1,0 +1,25 @@
+﻿.desc{
+ margin-top:25px;
+ color:#c4c7ce;
+ font-size:clamp(14px,1.5vw,19px);
+ line-height:1.9;
+ max-width:500px;
+ font-family: 'Noto Sans Devanagari', Arial, sans-serif;
+ opacity:0;
+ animation:show 1s 2.3s forwards;
+}
+
+.warning{
+ margin-top:25px;
+ padding:14px 18px;
+ border-left:3px solid #ff4545;
+ background:rgba(255,35,35,.09);
+ color:#ffb0a6;
+ font-size:13px;
+ letter-spacing:0;
+ line-height:1.7;
+ width:fit-content;
+ font-family: 'Noto Sans Devanagari', Arial, sans-serif;
+ opacity:0;
+ animation:show 1s 3s forwards;
+}

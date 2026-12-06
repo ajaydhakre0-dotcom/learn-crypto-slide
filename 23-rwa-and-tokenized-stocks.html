@@ -1,0 +1,747 @@
+
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Storage Cost - Premium Documentary</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Anton&family=Noto+Sans+Devanagari:wght@700;800;900&display=swap');
+
+*{
+ margin:0;
+ padding:0;
+ box-sizing:border-box;
+}
+
+body{
+ background:#030407;
+ color:white;
+ font-family:Arial,sans-serif;
+ overflow:hidden;
+}
+
+#scene{
+ position:fixed;
+ inset:0;
+ z-index:0;
+}
+
+/* Cinematic Overlay */
+
+.overlay{
+ position:absolute;
+ inset:0;
+ z-index:2;
+ pointer-events:none;
+ background:
+ linear-gradient(90deg,
+ rgba(3,4,8,.98) 0%,
+ rgba(3,4,8,.85) 30%,
+ rgba(3,4,8,.20) 75%,
+ rgba(3,4,8,.10) 100%),
+ linear-gradient(0deg,
+ rgba(3,4,8,.85),
+ transparent 35%,
+ transparent 75%,
+ rgba(3,4,8,.5));
+}
+
+/* Header */
+
+.header{
+ position:absolute;
+ z-index:4;
+ top:5%;
+ left:6%;
+ font-size:15px;
+ font-weight:900;
+ letter-spacing:5px;
+ color:#e8bd60;
+}
+
+.header::before{
+ content:"";
+ display:inline-block;
+ width:35px;
+ height:3px;
+ background:#e8bd60;
+ margin-right:12px;
+ vertical-align:middle;
+}
+
+/* Main Content */
+
+.content{
+ position:absolute;
+ z-index:4;
+ top:22%;
+ left:7%;
+ width:58%;
+}
+
+/* Small Label */
+
+.tag{
+ font-size:19px;
+ font-weight:900;
+ letter-spacing:5px;
+ color:#ff5547;
+ margin-bottom:22px;
+}
+
+/* Main Heading */
+
+h1{
+ font-family:'Anton',Impact,sans-serif;
+ font-size:clamp(75px,10vw,150px);
+ line-height:.88;
+ letter-spacing:1px;
+ font-weight:900;
+ text-transform:uppercase;
+}
+
+h1 span{
+ display:block;
+ color:#f4c35c;
+ text-shadow:
+ 0 0 15px rgba(255,194,66,.3),
+ 0 0 45px rgba(255,194,66,.2);
+}
+
+/* Hindi Heading */
+
+.hindi{
+ margin-top:28px;
+ font-family:'Noto Sans Devanagari',sans-serif;
+ font-size:clamp(32px,4vw,58px);
+ font-weight:900;
+ line-height:1.3;
+ color:#fff;
+}
+
+/* Description */
+
+.description{
+ margin-top:20px;
+ max-width:750px;
+ font-size:clamp(19px,2vw,27px);
+ line-height:1.6;
+ font-weight:800;
+ color:#d8d9df;
+}
+
+/* Gold Information Bar */
+
+.info{
+ margin-top:28px;
+ display:inline-flex;
+ align-items:center;
+ gap:15px;
+ padding:15px 23px;
+ background:linear-gradient(90deg,#c08b2d,#f1ca70);
+ color:#080808;
+ font-size:19px;
+ font-weight:900;
+ letter-spacing:1px;
+}
+
+/* Right Side Counter */
+
+.counter{
+ position:absolute;
+ z-index:4;
+ right:7%;
+ top:35%;
+ text-align:right;
+}
+
+.counter small{
+ display:block;
+ font-size:14px;
+ font-weight:900;
+ letter-spacing:4px;
+ color:#e8bd60;
+}
+
+.counter strong{
+ display:block;
+ margin-top:12px;
+ font-size:clamp(45px,6vw,85px);
+ font-weight:900;
+ color:white;
+ text-shadow:0 0 30px #b58a36;
+}
+
+/* Footer */
+
+.footer{
+ position:absolute;
+ z-index:4;
+ bottom:5%;
+ left:6%;
+ right:6%;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ border-top:1px solid rgba(231,184,80,.5);
+ padding-top:17px;
+ font-size:12px;
+ font-weight:900;
+ letter-spacing:3px;
+ color:#e8bd60;
+}
+
+.number{
+ font-size:24px;
+ color:white;
+}
+
+/* Controls */
+
+.controls{
+ position:absolute;
+ z-index:5;
+ top:5%;
+ right:5%;
+ display:flex;
+ gap:10px;
+}
+
+button{
+ padding:12px 20px;
+ background:#e9bb55;
+ color:#080808;
+ border:0;
+ font-weight:900;
+ cursor:pointer;
+}
+
+/* Animation */
+
+.tag,.content h1,.hindi,.description,.info{
+ opacity:0;
+ transform:translateY(35px);
+ animation:reveal 1s forwards;
+}
+
+.content h1{animation-delay:.3s}
+.hindi{animation-delay:.8s}
+.description{animation-delay:1.2s}
+.info{animation-delay:1.6s}
+
+@keyframes reveal{
+ to{
+  opacity:1;
+  transform:translateY(0);
+ }
+}
+
+@media(max-width:700px){
+ .content{top:24%;width:88%}
+ h1{font-size:70px}
+ .hindi{font-size:32px}
+ .description{font-size:17px}
+ .counter{top:73%;right:7%}
+ .counter strong{font-size:35px}
+ .header{font-size:9px}
+ .footer{font-size:8px}
+}
+</style>
+</head>
+
+<body>
+
+<div id="scene"></div>
+<div class="overlay"></div>
+
+<div class="header">
+ FINANCIAL DOCUMENTARY / 003
+</div>
+
+<div class="content">
+
+ <div class="tag">
+  RISK NO. 02 / STORAGE
+ </div>
+
+ <h1>
+  STORAGE
+  <span>COST!</span>
+ </h1>
+
+ <div class="hindi">
+  सोने को रखने का खर्च
+ </div>
+
+ <div class="description">
+  सोना खरीदने के बाद भी कहानी खत्म नहीं होती।
+  उसे सुरक्षित रखने के लिए लॉकर, सुरक्षा
+  और बीमा का खर्च उठाना पड़ सकता है।
+ </div>
+
+ <div class="info">
+  BANK LOCKER • SECURITY • INSURANCE
+ </div>
+
+</div>
+
+<div class="counter">
+ <small>HIDDEN EXPENSE</small>
+ <strong>₹ COST</strong>
+</div>
+
+<div class="footer">
+ <span>PHYSICAL GOLD / HIDDEN RISKS</span>
+ <span class="number">03 / 07</span>
+ <span>LEARN CRYPTO ACADEMY</span>
+</div>
+
+<div class="controls">
+ <button id="pause">PAUSE</button>
+ <button id="replay">REPLAY</button>
+</div>
+
+<!-- PART 2 THREE.JS ENGINE HERE -->
+
+<script type="importmap">
+{
+ "imports":{
+  "three":"https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js",
+  "gsap":"https://cdn.jsdelivr.net/npm/gsap@3.14.2/index.js"
+ }
+}
+</script>
+
+<script type="module">
+import * as THREE from "three";
+import {gsap} from "gsap";
+
+// =================================
+// 01. CINEMATIC WORLD
+// =================================
+
+const scene=new THREE.Scene();
+scene.background=new THREE.Color(0x050609);
+scene.fog=new THREE.FogExp2(0x050609,.025);
+
+const camera=new THREE.PerspectiveCamera(
+ 38,innerWidth/innerHeight,.1,100
+);
+
+camera.position.set(10,5,17);
+
+// RENDERER
+const renderer=new THREE.WebGLRenderer({
+ antialias:true,
+ alpha:true
+});
+
+renderer.setSize(innerWidth,innerHeight);
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+renderer.shadowMap.enabled=true;
+renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+renderer.toneMapping=THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure=1.6;
+renderer.outputColorSpace=THREE.SRGBColorSpace;
+
+document.getElementById("scene").appendChild(renderer.domElement);
+
+// =================================
+// 02. LIGHTING SYSTEM
+// =================================
+
+scene.add(new THREE.AmbientLight(0xffffff,.65));
+
+const goldSpot=new THREE.SpotLight(
+ 0xffc45a,260,40,Math.PI/5,.5,1
+);
+
+goldSpot.position.set(0,9,5);
+goldSpot.castShadow=true;
+scene.add(goldSpot);
+
+const blueSpot=new THREE.PointLight(0x4168a9,100);
+blueSpot.position.set(-8,3,3);
+scene.add(blueSpot);
+
+const backSpot=new THREE.PointLight(0xffa82f,170);
+backSpot.position.set(0,4,-8);
+scene.add(backSpot);
+
+// =================================
+// 03. MATERIALS
+// =================================
+
+const steel=new THREE.MeshStandardMaterial({
+ color:0x536170,
+ metalness:.95,
+ roughness:.24
+});
+
+const darkSteel=new THREE.MeshStandardMaterial({
+ color:0x171e29,
+ metalness:.85,
+ roughness:.3
+});
+
+const gold=new THREE.MeshStandardMaterial({
+ color:0xffc52e,
+ metalness:1,
+ roughness:.16
+});
+
+const wallMat=new THREE.MeshStandardMaterial({
+ color:0x171c25,
+ metalness:.7,
+ roughness:.4
+});
+
+// =================================
+// 04. FLOOR
+// =================================
+
+const floor=new THREE.Mesh(
+ new THREE.PlaneGeometry(100,100),
+ new THREE.MeshStandardMaterial({
+  color:0x11151c,
+  metalness:.8,
+  roughness:.24
+ })
+);
+
+floor.rotation.x=-Math.PI/2;
+floor.position.y=-2.2;
+floor.receiveShadow=true;
+scene.add(floor);
+
+// REFLECTION STYLE FLOOR LINES
+
+const grid=new THREE.GridHelper(
+ 60,50,0x9b7436,0x29303b
+);
+
+grid.position.y=-2.18;
+grid.material.transparent=true;
+grid.material.opacity=.25;
+scene.add(grid);
+
+// =================================
+// 05. BANK WALLS
+// =================================
+
+function createWall(w,h,d,x,y,z,material){
+ const mesh=new THREE.Mesh(
+  new THREE.BoxGeometry(w,h,d),material
+ );
+ mesh.position.set(x,y,z);
+ mesh.receiveShadow=true;
+ mesh.castShadow=true;
+ scene.add(mesh);
+ return mesh;
+}
+
+createWall(20,12,1,0,4,-7,wallMat);
+createWall(1,12,16,-10,4,0,wallMat);
+createWall(1,12,16,10,4,0,wallMat);
+
+// =================================
+// 06. SAFETY DEPOSIT LOCKERS
+// =================================
+
+const lockerGroup=new THREE.Group();
+scene.add(lockerGroup);
+
+function createLocker(x,y,z){
+
+ const group=new THREE.Group();
+
+ const body=new THREE.Mesh(
+  new THREE.BoxGeometry(1.1,.9,.7),
+  darkSteel
+ );
+
+ group.add(body);
+
+ const front=new THREE.Mesh(
+  new THREE.BoxGeometry(.95,.75,.08),
+  steel
+ );
+
+ front.position.z=.39;
+ group.add(front);
+
+ const handle=new THREE.Mesh(
+  new THREE.CylinderGeometry(.055,.055,.16,24),
+  gold
+ );
+
+ handle.rotation.x=Math.PI/2;
+ handle.position.set(.32,0,.47);
+ group.add(handle);
+
+ const keyhole=new THREE.Mesh(
+  new THREE.CircleGeometry(.07,24),
+  new THREE.MeshBasicMaterial({color:0x090b10})
+ );
+
+ keyhole.position.set(-.25,0,.45);
+ group.add(keyhole);
+
+ group.position.set(x,y,z);
+ group.castShadow=true;
+ lockerGroup.add(group);
+
+ return group;
+}
+
+// Multiple Locker Rows
+
+for(let row=0;row<5;row++){
+ for(let col=0;col<8;col++){
+
+  createLocker(
+   -4.5+col*1.3,
+   -1.4+row*1.05,
+   -6.35
+  );
+ }
+}
+
+// Side Locker Wall
+
+for(let row=0;row<5;row++){
+ for(let col=0;col<5;col++){
+  createLocker(
+   -9.35,
+   -1.4+row*1.05,
+   -4+col*1.4
+  );
+ }
+}
+
+// =================================
+// 07. HERO VAULT
+// =================================
+
+const vault=new THREE.Group();
+scene.add(vault);
+
+const vaultBody=new THREE.Mesh(
+ new THREE.BoxGeometry(5,5,1.1),
+ darkSteel
+);
+
+vault.add(vaultBody);
+
+const frame=new THREE.Mesh(
+ new THREE.BoxGeometry(4.6,4.6,.3),
+ steel
+);
+
+frame.position.z=.65;
+vault.add(frame);
+
+// Circular Door
+
+const doorPivot=new THREE.Group();
+doorPivot.position.set(-2.1,0,.85);
+vault.add(doorPivot);
+
+const door=new THREE.Mesh(
+ new THREE.CylinderGeometry(2.05,2.05,.4,80),
+ steel
+);
+
+door.rotation.y=Math.PI/2;
+door.position.x=2.1;
+door.castShadow=true;
+doorPivot.add(door);
+
+// Door Ring
+
+const doorRing=new THREE.Mesh(
+ new THREE.TorusGeometry(1.55,.09,16,100),
+ gold
+);
+
+doorRing.rotation.y=Math.PI/2;
+doorRing.position.x=1.9;
+doorPivot.add(doorRing);
+
+// Handles
+
+for(let i=0;i<8;i++){
+
+ const a=i*Math.PI/4;
+
+ const handle=new THREE.Mesh(
+  new THREE.CylinderGeometry(.07,.07,.8,24),
+  gold
+ );
+
+ handle.position.set(
+  1.95,
+  Math.cos(a)*.95,
+  Math.sin(a)*.95
+ );
+
+ handle.rotation.x=Math.PI/2;
+ doorPivot.add(handle);
+}
+
+vault.position.set(1.5,.3,-1.7);
+
+// =================================
+// 08. GOLD BARS
+// =================================
+
+const goldBars=new THREE.Group();
+scene.add(goldBars);
+
+for(let row=0;row<3;row++){
+ for(let col=0;col<4;col++){
+
+  const bar=new THREE.Mesh(
+   new THREE.BoxGeometry(.85,.3,.55),
+   gold
+  );
+
+  bar.position.set(
+   -1.5+col*1,
+   -1+row*.55,
+   -1.4
+  );
+
+  bar.castShadow=true;
+  goldBars.add(bar);
+ }
+}
+
+goldBars.position.set(1.5,.3,-1.7);
+
+// =================================
+// 09. GOLD PARTICLES
+// =================================
+
+const particleCount=1200;
+const positions=new Float32Array(particleCount*3);
+
+for(let i=0;i<particleCount;i++){
+ positions[i*3]=(Math.random()-.5)*25;
+ positions[i*3+1]=Math.random()*12-3;
+ positions[i*3+2]=(Math.random()-.5)*20;
+}
+
+const particleGeo=new THREE.BufferGeometry();
+
+particleGeo.setAttribute(
+ "position",
+ new THREE.BufferAttribute(positions,3)
+);
+
+const particleMat=new THREE.PointsMaterial({
+ color:0xf5c76b,
+ size:.045,
+ transparent:true,
+ opacity:.7
+});
+
+const particles=new THREE.Points(
+ particleGeo,particleMat
+);
+
+scene.add(particles);
+
+// =================================
+// 10. CINEMATIC CAMERA ANIMATION
+// =================================
+
+const timeline=gsap.timeline({paused:true});
+
+timeline
+.to(camera.position,{
+ x:6,y:4,z:13,
+ duration:4,
+ ease:"power2.inOut"
+},0)
+
+.to(camera.position,{
+ x:4,y:3,z:9,
+ duration:3,
+ ease:"power2.inOut"
+},4)
+
+.to(doorPivot.rotation,{
+ y:-1.5,
+ duration:3,
+ ease:"power3.inOut"
+},6)
+
+.to(camera.position,{
+ x:2,y:2,z:7,
+ duration:3,
+ ease:"power2.inOut"
+},8);
+
+// =================================
+// 11. RENDER LOOP
+// =================================
+
+const clock=new THREE.Clock();
+
+function animate(){
+
+ requestAnimationFrame(animate);
+
+ const t=clock.getElapsedTime();
+
+ particles.rotation.y=t*.015;
+
+ goldSpot.intensity=260+Math.sin(t*.8)*20;
+
+ renderer.render(scene,camera);
+}
+
+animate();
+
+// =================================
+// 12. CONTROLS
+// =================================
+
+document.getElementById("pause").onclick=()=>{
+
+ if(timeline.paused()){
+  timeline.resume();
+  document.getElementById("pause").textContent="PAUSE";
+ }else{
+  timeline.pause();
+  document.getElementById("pause").textContent="PLAY";
+ }
+};
+
+document.getElementById("replay").onclick=()=>{
+ timeline.restart();
+ document.getElementById("pause").textContent="PAUSE";
+};
+
+timeline.play();
+
+// =================================
+// 13. RESPONSIVE
+// =================================
+
+window.addEventListener("resize",()=>{
+
+ camera.aspect=innerWidth/innerHeight;
+ camera.updateProjectionMatrix();
+
+ renderer.setSize(innerWidth,innerHeight);
+});
+</script>
+
+<script type="module" src="./23-rwa-and-tokenized-stocks.js"></script>
+</body>
+</html>
+

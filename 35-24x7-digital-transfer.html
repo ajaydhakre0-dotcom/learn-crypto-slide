@@ -1,0 +1,1226 @@
+
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>35 - 24x7 Digital Transfer | Learn Crypto Academy</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Noto+Sans+Devanagari:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+html,body{
+  width:100%;
+  height:100%;
+  overflow:hidden;
+  background:#03050a;
+  color:#fff;
+  font-family:'Noto Sans Devanagari',sans-serif;
+}
+
+#stage{
+  position:fixed;
+  inset:0;
+  z-index:0;
+}
+
+canvas{
+  display:block;
+}
+
+.shade{
+  position:fixed;
+  inset:0;
+  z-index:1;
+  pointer-events:none;
+  background:
+    linear-gradient(90deg,
+      rgba(0,0,0,.98) 0%,
+      rgba(0,0,0,.91) 35%,
+      rgba(0,0,0,.35) 68%,
+      rgba(0,0,0,.12) 100%),
+    radial-gradient(ellipse,
+      transparent 25%,
+      rgba(0,0,0,.55) 100%);
+}
+
+.top{
+  position:fixed;
+  top:22px;
+  left:4%;
+  z-index:5;
+  color:#dfb967;
+  font:700 12px Arial;
+  letter-spacing:4px;
+}
+
+.copy{
+  position:fixed;
+  left:4%;
+  top:15%;
+  width:43%;
+  z-index:5;
+}
+
+.eyebrow{
+  color:#e8bd67;
+  font-size:13px;
+  font-weight:800;
+  letter-spacing:3px;
+  margin-bottom:16px;
+}
+
+h1{
+  font-size:clamp(42px,4.5vw,70px);
+  line-height:1.12;
+  font-weight:900;
+  text-shadow:0 5px 30px #000;
+}
+
+h1 span{
+  color:#e9bd62;
+}
+
+.desc{
+  margin-top:20px;
+  max-width:570px;
+  font-size:clamp(13px,1.15vw,16px);
+  line-height:1.9;
+  color:#ddd;
+}
+
+.features{
+  margin-top:23px;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:13px;
+  max-width:560px;
+}
+
+.feature{
+  border-left:2px solid #b98c45;
+  padding:5px 0 5px 12px;
+}
+
+.feature strong{
+  display:block;
+  color:#f0cc7c;
+  font-size:12px;
+  margin-bottom:5px;
+}
+
+.feature small{
+  display:block;
+  color:#aaa;
+  font-size:11px;
+  line-height:1.7;
+}
+
+.statement{
+  margin-top:21px;
+  color:#f0cb7c;
+  font-size:12px;
+  font-weight:800;
+  letter-spacing:1px;
+  line-height:1.8;
+}
+
+.scene-label{
+  position:fixed;
+  right:4%;
+  top:8%;
+  z-index:5;
+  font:16px Anton,Arial;
+  letter-spacing:4px;
+  color:#d9b66d;
+}
+
+.footer{
+  position:fixed;
+  bottom:22px;
+  left:4%;
+  right:4%;
+  z-index:5;
+  display:flex;
+  justify-content:space-between;
+  color:#999;
+  font:10px Arial;
+  letter-spacing:2px;
+}
+
+.controls{
+  position:fixed;
+  right:25px;
+  bottom:18px;
+  z-index:20;
+  display:flex;
+  gap:8px;
+}
+
+button{
+  background:#121722;
+  color:#f5d48b;
+  border:1px solid #9e8149;
+  padding:10px 15px;
+  cursor:pointer;
+  font-size:12px;
+  border-radius:25px;
+}
+
+button:hover{
+  background:#51401f;
+}
+
+@media(max-width:700px){
+
+  .copy{
+    top:13%;
+    width:68%;
+  }
+
+  h1{
+    font-size:34px;
+  }
+
+  .desc{
+    font-size:12px;
+    line-height:1.7;
+  }
+
+  .features{
+    gap:9px;
+  }
+
+  .feature strong{
+    font-size:10px;
+  }
+
+  .feature small{
+    font-size:9px;
+  }
+
+  .statement{
+    font-size:9px;
+  }
+
+  .scene-label{
+    font-size:9px;
+  }
+
+  .footer{
+    font-size:8px;
+  }
+}
+</style>
+
+<script type="importmap">
+{
+  "imports":{
+    "three":"https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js",
+    "three/addons/":"https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/"
+  }
+}
+</script>
+</head>
+
+<body>
+
+<div id="stage"></div>
+<div class="shade"></div>
+
+<div class="top">
+  LEARN CRYPTO ACADEMY / ANUBIS DOCUMENTARY
+</div>
+
+<div class="scene-label">
+  DIGITAL GOLD TRANSFER NETWORK
+</div>
+
+<section class="copy">
+
+  <div class="eyebrow">
+    35 — THE 24/7 DIGITAL TRANSFER REVOLUTION
+  </div>
+
+  <h1>
+    24×7<br>
+    <span>DIGITAL TRANSFER</span><br>
+    कभी भी, कहीं भी!
+  </h1>
+
+  <p class="desc">
+    Digital Gold Token को Blockchain Network पर
+    एक Wallet से दूसरे Wallet में ट्रांसफर किया जा सकता है।
+    पारंपरिक भौतिक सोने की डिलीवरी के विपरीत,
+    डिजिटल ट्रांसफर में भौतिक बार को हर बार स्थानांतरित
+    करने की आवश्यकता नहीं होती।
+  </p>
+
+  <div class="features">
+
+    <div class="feature">
+      <strong>01. WALLET TO WALLET</strong>
+      <small>
+        डिजिटल टोकन एक Wallet से दूसरे Wallet तक भेजा जा सकता है।
+      </small>
+    </div>
+
+    <div class="feature">
+      <strong>02. NETWORK VALIDATION</strong>
+      <small>
+        नेटवर्क Transaction और उपलब्ध Balance की जांच करता है।
+      </small>
+    </div>
+
+    <div class="feature">
+      <strong>03. BLOCKCHAIN RECORD</strong>
+      <small>
+        स्वीकार किया गया Transfer Ledger में दर्ज होता है।
+      </small>
+    </div>
+
+    <div class="feature">
+      <strong>04. GLOBAL ACCESS</strong>
+      <small>
+        इंटरनेट और नेटवर्क उपलब्ध होने पर विभिन्न स्थानों से एक्सेस।
+      </small>
+    </div>
+
+  </div>
+
+  <div class="statement">
+    SEND → VALIDATE → CONFIRM → RECEIVE
+  </div>
+
+</section>
+
+<div class="footer">
+  <span>LEARN CRYPTO ACADEMY / DIGITAL GOLD</span>
+  <span>35 / 40</span>
+</div>
+
+<div class="controls">
+  <button id="replay">↻ REPLAY</button>
+  <button id="pause">Ⅱ PAUSE</button>
+</div>
+
+
+<!-- HINDI DOCUMENTARY VOICEOVER -->
+
+<script type="text/plain" id="voiceover">
+कल्पना कीजिए कि आपके पास Digital Gold Token है।
+
+आप उसे किसी दूसरे Wallet में भेजना चाहते हैं।
+
+पारंपरिक भौतिक सोने में आपको बार को
+एक जगह से दूसरी जगह पहुंचाने की व्यवस्था करनी पड़ सकती है।
+
+लेकिन Digital Token के मामले में
+आप Blockchain Network पर Transfer Request भेजते हैं।
+
+नेटवर्क निर्धारित नियमों के अनुसार
+Transaction की जांच करता है।
+
+यदि Transaction वैध है और आवश्यक शर्तें पूरी होती हैं,
+तो उसे नेटवर्क द्वारा स्वीकार किया जा सकता है।
+
+इसके बाद Blockchain Ledger में Transfer का रिकॉर्ड दर्ज होता है
+और प्राप्तकर्ता के Wallet में Token दिखाई देता है।
+
+इसका अर्थ यह नहीं कि हर नेटवर्क हर समय उपलब्ध होगा।
+
+Network Congestion, Maintenance, Fees और
+Exchange या Issuer की शर्तें भी महत्वपूर्ण हैं।
+
+Digital Transfer की सुविधा है,
+लेकिन सुरक्षा और सही Network का चुनाव भी उतना ही जरूरी है।
+</script>
+
+
+<script type="module">
+
+import * as THREE from 'three';
+
+import {
+  RoomEnvironment
+} from 'three/addons/environments/RoomEnvironment.js';
+
+import {
+  EffectComposer
+} from 'three/addons/postprocessing/EffectComposer.js';
+
+import {
+  RenderPass
+} from 'three/addons/postprocessing/RenderPass.js';
+
+import {
+  UnrealBloomPass
+} from 'three/addons/postprocessing/UnrealBloomPass.js';
+
+import gsap from 'https://cdn.jsdelivr.net/npm/gsap@3.14.2/index.js';
+
+
+// =====================================
+// SCENE
+// =====================================
+
+const scene=new THREE.Scene();
+
+scene.background=new THREE.Color(0x03050a);
+
+scene.fog=new THREE.FogExp2(0x03050a,.025);
+
+
+// =====================================
+// CAMERA
+// =====================================
+
+const camera=new THREE.PerspectiveCamera(
+  38,
+  innerWidth/innerHeight,
+  .1,
+  100
+);
+
+camera.position.set(0,6,20);
+
+camera.lookAt(3,0,0);
+
+
+// =====================================
+// RENDERER
+// =====================================
+
+const renderer=new THREE.WebGLRenderer({
+  antialias:true,
+  powerPreference:'high-performance'
+});
+
+renderer.setSize(innerWidth,innerHeight);
+
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+
+renderer.toneMapping=THREE.ACESFilmicToneMapping;
+
+renderer.toneMappingExposure=1.4;
+
+renderer.outputColorSpace=THREE.SRGBColorSpace;
+
+document.getElementById('stage').appendChild(renderer.domElement);
+
+
+// =====================================
+// ENVIRONMENT
+// =====================================
+
+const pmrem=new THREE.PMREMGenerator(renderer);
+
+scene.environment=pmrem.fromScene(
+  new RoomEnvironment(),
+  .04
+).texture;
+
+
+// =====================================
+// LIGHTING
+// =====================================
+
+scene.add(new THREE.AmbientLight(0xffffff,.65));
+
+const goldLight=new THREE.SpotLight(0xffd47c,300);
+
+goldLight.position.set(2,9,8);
+
+goldLight.angle=.65;
+
+goldLight.penumbra=.8;
+
+scene.add(goldLight);
+
+const blueLight=new THREE.PointLight(0x087cff,200,35);
+
+blueLight.position.set(4,3,-5);
+
+scene.add(blueLight);
+
+const purpleLight=new THREE.PointLight(0x853fff,120,30);
+
+purpleLight.position.set(-4,3,1);
+
+scene.add(purpleLight);
+
+
+// =====================================
+// MATERIALS
+// =====================================
+
+const goldMaterial=new THREE.MeshPhysicalMaterial({
+  color:0xe9ad31,
+  metalness:1,
+  roughness:.18,
+  clearcoat:1
+});
+
+const goldGlow=new THREE.MeshPhysicalMaterial({
+  color:0xffd978,
+  metalness:1,
+  roughness:.12,
+  emissive:0x754000,
+  emissiveIntensity:.45
+});
+
+const blueMaterial=new THREE.MeshPhysicalMaterial({
+  color:0x1052a1,
+  metalness:.75,
+  roughness:.23,
+  clearcoat:1,
+  emissive:0x05285b,
+  emissiveIntensity:.4
+});
+
+const darkMaterial=new THREE.MeshStandardMaterial({
+  color:0x0b1525,
+  metalness:.8,
+  roughness:.25
+});
+
+
+// =====================================
+// FLOOR
+// =====================================
+
+const floor=new THREE.Mesh(
+  new THREE.PlaneGeometry(100,100),
+  new THREE.MeshStandardMaterial({
+    color:0x060b14,
+    metalness:.65,
+    roughness:.4
+  })
+);
+
+floor.rotation.x=-Math.PI/2;
+
+floor.position.y=-2.5;
+
+scene.add(floor);
+
+
+// =====================================
+// TEXTURE HELPER
+// =====================================
+
+function createTexture(title,subtitle){
+
+  const canvas=document.createElement('canvas');
+
+  canvas.width=512;
+
+  canvas.height=256;
+
+  const ctx=canvas.getContext('2d');
+
+  ctx.fillStyle='#f5d58b';
+
+  ctx.font='bold 55px Arial';
+
+  ctx.textAlign='center';
+
+  ctx.fillText(title,256,105);
+
+  ctx.fillStyle='#a8d3ff';
+
+  ctx.font='bold 24px Arial';
+
+  ctx.fillText(subtitle,256,165);
+
+  const texture=new THREE.CanvasTexture(canvas);
+
+  texture.colorSpace=THREE.SRGBColorSpace;
+
+  return texture;
+
+}
+
+
+// =====================================
+// WALLET CREATION
+// =====================================
+
+function createWallet(label){
+
+  const group=new THREE.Group();
+
+  const body=new THREE.Mesh(
+    new THREE.BoxGeometry(1.6,2,.45),
+    blueMaterial
+  );
+
+  group.add(body);
+
+  const top=new THREE.Mesh(
+    new THREE.BoxGeometry(1.6,.2,.48),
+    goldMaterial
+  );
+
+  top.position.y=.7;
+
+  group.add(top);
+
+  const pocket=new THREE.Mesh(
+    new THREE.BoxGeometry(1.15,.65,.13),
+    darkMaterial
+  );
+
+  pocket.position.set(0,-.1,.28);
+
+  group.add(pocket);
+
+  const coin=new THREE.Mesh(
+    new THREE.CylinderGeometry(.3,.3,.1,48),
+    goldGlow
+  );
+
+  coin.rotation.x=Math.PI/2;
+
+  coin.position.set(0,-.1,.38);
+
+  group.add(coin);
+
+  const labelPlane=new THREE.Mesh(
+    new THREE.PlaneGeometry(1.25,.45),
+    new THREE.MeshBasicMaterial({
+      map:createTexture(label,'GOLD WALLET'),
+      transparent:true
+    })
+  );
+
+  labelPlane.position.set(0,-.75,.24);
+
+  group.add(labelPlane);
+
+  return group;
+
+}
+
+
+// =====================================
+// SENDER WALLET
+// =====================================
+
+const sender=createWallet('SENDER');
+
+scene.add(sender);
+
+sender.position.set(-2.2,.3,0);
+
+
+// =====================================
+// RECEIVER WALLET
+// =====================================
+
+const receiver=createWallet('RECEIVER');
+
+scene.add(receiver);
+
+receiver.position.set(7,.3,0);
+
+
+// =====================================
+// DIGITAL GOLD TOKEN
+// =====================================
+
+const tokenGroup=new THREE.Group();
+
+scene.add(tokenGroup);
+
+tokenGroup.position.set(-2.2,.5,.7);
+
+
+const tokenBody=new THREE.Mesh(
+  new THREE.CylinderGeometry(.7,.7,.2,80),
+  goldGlow
+);
+
+tokenBody.rotation.x=Math.PI/2;
+
+tokenGroup.add(tokenBody);
+
+
+const tokenFace=new THREE.Mesh(
+  new THREE.CylinderGeometry(.57,.57,.22,80),
+  darkMaterial
+);
+
+tokenFace.rotation.x=Math.PI/2;
+
+tokenFace.position.z=.01;
+
+tokenGroup.add(tokenFace);
+
+
+const tokenRing=new THREE.Mesh(
+  new THREE.TorusGeometry(.61,.035,12,80),
+  goldGlow
+);
+
+tokenRing.rotation.x=Math.PI/2;
+
+tokenGroup.add(tokenRing);
+
+
+const tokenSymbol=new THREE.Mesh(
+  new THREE.PlaneGeometry(.8,.8),
+  new THREE.MeshBasicMaterial({
+    map:createTexture('GOLD','TOKEN'),
+    transparent:true
+  })
+);
+
+tokenSymbol.position.z=.14;
+
+tokenGroup.add(tokenSymbol);
+
+
+// =====================================
+// NETWORK HUB
+// =====================================
+
+const hub=new THREE.Group();
+
+scene.add(hub);
+
+hub.position.set(2.5,.2,-1.8);
+
+
+const hubCore=new THREE.Mesh(
+  new THREE.IcosahedronGeometry(.8,2),
+  blueMaterial
+);
+
+hub.add(hubCore);
+
+
+const hubRing1=new THREE.Mesh(
+  new THREE.TorusGeometry(1.25,.035,12,100),
+  goldGlow
+);
+
+hub.add(hubRing1);
+
+
+const hubRing2=new THREE.Mesh(
+  new THREE.TorusGeometry(1.6,.018,12,100),
+  blueMaterial
+);
+
+hubRing2.rotation.x=Math.PI/2;
+
+hub.add(hubRing2);
+
+
+// NETWORK NODES
+
+const nodes=[];
+
+const nodePositions=[];
+
+for(let i=0;i<12;i++){
+
+  const angle=i/12*Math.PI*2;
+
+  const x=Math.cos(angle)*2.8;
+
+  const y=Math.sin(angle)*1.8;
+
+  const node=new THREE.Mesh(
+    new THREE.IcosahedronGeometry(.2,2),
+    blueMaterial
+  );
+
+  node.position.set(x,y,0);
+
+  hub.add(node);
+
+  nodes.push(node);
+
+  nodePositions.push(node.position.clone());
+
+}
+
+
+// NODE CONNECTIONS
+
+for(let i=0;i<12;i++){
+
+  const geometry=new THREE.BufferGeometry()
+    .setFromPoints([
+      nodePositions[i],
+      nodePositions[(i+1)%12]
+    ]);
+
+  const line=new THREE.Line(
+    geometry,
+    new THREE.LineBasicMaterial({
+      color:0x328eff,
+      transparent:true,
+      opacity:.65
+    })
+  );
+
+  hub.add(line);
+
+}
+
+
+// =====================================
+// CONNECTION BEAMS
+// =====================================
+
+function createBeam(start,end,color){
+
+  const curve=new THREE.QuadraticBezierCurve3(
+    start,
+    new THREE.Vector3(
+      (start.x+end.x)/2,
+      2.4,
+      (start.z+end.z)/2
+    ),
+    end
+  );
+
+  const beam=new THREE.Mesh(
+    new THREE.TubeGeometry(curve,100,.025,8,false),
+    new THREE.MeshBasicMaterial({
+      color,
+      transparent:true,
+      opacity:.8
+    })
+  );
+
+  scene.add(beam);
+
+  return beam;
+
+}
+
+const beam1=createBeam(
+  new THREE.Vector3(-1.4,.4,.2),
+  new THREE.Vector3(1.7,.4,-1),
+  0xffd36d
+);
+
+const beam2=createBeam(
+  new THREE.Vector3(3.4,.4,-1),
+  new THREE.Vector3(6.2,.4,.2),
+  0x49aaff
+);
+
+
+// =====================================
+// TRANSFER PATH
+// =====================================
+
+const transferCurve=new THREE.CatmullRomCurve3([
+
+  new THREE.Vector3(-2.2,.5,.7),
+
+  new THREE.Vector3(-.5,2.4,1),
+
+  new THREE.Vector3(2.5,2.6,.8),
+
+  new THREE.Vector3(5,2.2,1),
+
+  new THREE.Vector3(7,.5,.7)
+
+]);
+
+const transferPath=new THREE.Mesh(
+  new THREE.TubeGeometry(transferCurve,120,.018,8,false),
+  new THREE.MeshBasicMaterial({
+    color:0xffd36d,
+    transparent:true,
+    opacity:.4
+  })
+);
+
+scene.add(transferPath);
+
+
+// =====================================
+// PARTICLES
+// =====================================
+
+const particleCount=1800;
+
+const positions=new Float32Array(particleCount*3);
+
+for(let i=0;i<particleCount;i++){
+
+  positions[i*3]=(Math.random()-.5)*23;
+
+  positions[i*3+1]=(Math.random()-.5)*12;
+
+  positions[i*3+2]=(Math.random()-.5)*10;
+
+}
+
+const particleGeometry=new THREE.BufferGeometry();
+
+particleGeometry.setAttribute(
+  'position',
+  new THREE.BufferAttribute(positions,3)
+);
+
+const particles=new THREE.Points(
+  particleGeometry,
+  new THREE.PointsMaterial({
+    color:0xffd078,
+    size:.035,
+    transparent:true,
+    opacity:.8,
+    blending:THREE.AdditiveBlending
+  })
+);
+
+scene.add(particles);
+
+
+// =====================================
+// CLOCK RING
+// =====================================
+
+const clockGroup=new THREE.Group();
+
+scene.add(clockGroup);
+
+clockGroup.position.set(5.7,2.3,-1.5);
+
+
+const clockRing=new THREE.Mesh(
+  new THREE.TorusGeometry(1.05,.035,12,100),
+  goldGlow
+);
+
+clockGroup.add(clockRing);
+
+
+const clockCenter=new THREE.Mesh(
+  new THREE.SphereGeometry(.12,24,24),
+  goldGlow
+);
+
+clockGroup.add(clockCenter);
+
+
+const clockHand1=new THREE.Mesh(
+  new THREE.BoxGeometry(.045,.65,.035),
+  goldGlow
+);
+
+clockHand1.position.y=.3;
+
+clockGroup.add(clockHand1);
+
+
+const clockHand2=new THREE.Mesh(
+  new THREE.BoxGeometry(.045,.45,.035),
+  goldGlow
+);
+
+clockHand2.rotation.z=-Math.PI/2;
+
+clockHand2.position.set(.2,0,0);
+
+clockGroup.add(clockHand2);
+
+
+// =====================================
+// PARTICLE TOKEN
+// =====================================
+
+const transferCoin=new THREE.Mesh(
+  new THREE.SphereGeometry(.17,32,32),
+  goldGlow
+);
+
+scene.add(transferCoin);
+
+
+// =====================================
+// BLOOM
+// =====================================
+
+const composer=new EffectComposer(renderer);
+
+composer.addPass(
+  new RenderPass(scene,camera)
+);
+
+composer.addPass(
+  new UnrealBloomPass(
+    new THREE.Vector2(innerWidth,innerHeight),
+    .9,.65,.2
+  )
+);
+
+
+// =====================================
+// GSAP TIMELINE
+// =====================================
+
+let timeline;
+
+let paused=false;
+
+function replay(){
+
+  if(timeline){
+
+    timeline.kill();
+
+  }
+
+  sender.scale.setScalar(.001);
+
+  receiver.scale.setScalar(.001);
+
+  hub.scale.setScalar(.001);
+
+  clockGroup.scale.setScalar(.001);
+
+  tokenGroup.scale.setScalar(1);
+
+  tokenGroup.position.set(-2.2,.5,.7);
+
+  tokenGroup.visible=true;
+
+  transferCoin.visible=false;
+
+  camera.position.set(0,7,22);
+
+  timeline=gsap.timeline({
+
+    onComplete:()=>{
+
+      paused=false;
+
+      document.getElementById('pause').textContent='Ⅱ PAUSE';
+
+    }
+
+  });
+
+
+  // CAMERA INTRO
+
+  timeline.to(camera.position,{
+    y:4,
+    z:18,
+    duration:2.2,
+    ease:'power3.out'
+  });
+
+
+  // SENDER WALLET
+
+  timeline.to(sender.scale,{
+    x:1,y:1,z:1,
+    duration:1.2,
+    ease:'back.out(1.5)'
+  });
+
+
+  // NETWORK HUB
+
+  timeline.to(hub.scale,{
+    x:1,y:1,z:1,
+    duration:1.5,
+    ease:'back.out(1.5)'
+  },'-=.4');
+
+
+  // RECEIVER WALLET
+
+  timeline.to(receiver.scale,{
+    x:1,y:1,z:1,
+    duration:1.2,
+    ease:'back.out(1.5)'
+  },'-=.5');
+
+
+  // TOKEN LIFTS
+
+  timeline.to(tokenGroup.position,{
+    y:2.5,
+    duration:1,
+    ease:'power2.out'
+  });
+
+
+  // TOKEN TRANSFER
+
+  const transfer={progress:0};
+
+  timeline.call(()=>{
+
+    transferCoin.visible=true;
+
+  });
+
+  timeline.to(transfer,{
+    progress:1,
+    duration:4,
+    ease:'power1.inOut',
+
+    onUpdate:()=>{
+
+      const p=transferCurve.getPoint(transfer.progress);
+
+      transferCoin.position.copy(p);
+
+    }
+
+  });
+
+
+  // TOKEN REACHES RECEIVER
+
+  timeline.to(tokenGroup.position,{
+    x:7,
+    y:.5,
+    duration:1.2,
+    ease:'power2.inOut'
+  },'-=.3');
+
+
+  // CLOCK APPEARS
+
+  timeline.to(clockGroup.scale,{
+    x:1,y:1,z:1,
+    duration:1.1,
+    ease:'back.out(1.5)'
+  },'-=.5');
+
+
+  // FINAL CAMERA
+
+  timeline.to(camera.position,{
+    x:1,
+    y:3.5,
+    z:15,
+    duration:2.5,
+    ease:'power2.inOut'
+  },'-=1');
+
+}
+
+replay();
+
+
+// =====================================
+// REPLAY
+// =====================================
+
+document.getElementById('replay').onclick=()=>{
+
+  replay();
+
+};
+
+
+// =====================================
+// PAUSE / PLAY
+// =====================================
+
+document.getElementById('pause').onclick=()=>{
+
+  paused=!paused;
+
+  if(paused){
+
+    timeline.pause();
+
+    document.getElementById('pause').textContent='▶ PLAY';
+
+  }else{
+
+    timeline.resume();
+
+    document.getElementById('pause').textContent='Ⅱ PAUSE';
+
+  }
+
+};
+
+
+// =====================================
+// ANIMATION LOOP
+// =====================================
+
+const clock=new THREE.Clock();
+
+function animate(){
+
+  requestAnimationFrame(animate);
+
+  const t=clock.getElapsedTime();
+
+
+  sender.position.y=.3+Math.sin(t*.8)*.07;
+
+  receiver.position.y=.3+Math.sin(t*.8+1)*.07;
+
+  hub.rotation.y=t*.12;
+
+  hubRing1.rotation.z=t*.4;
+
+  hubRing2.rotation.y=t*.3;
+
+  clockHand1.rotation.z=-t*.8;
+
+  clockHand2.rotation.z=-t*.15;
+
+  tokenGroup.rotation.z=Math.sin(t*.5)*.05;
+
+  particles.rotation.y=t*.01;
+
+  nodes.forEach((node,i)=>{
+
+    node.position.z=Math.sin(t*1.4+i)*.13;
+
+  });
+
+  composer.render();
+
+}
+
+animate();
+
+
+// =====================================
+// RESIZE
+// =====================================
+
+window.addEventListener('resize',()=>{
+
+  camera.aspect=innerWidth/innerHeight;
+
+  camera.updateProjectionMatrix();
+
+  renderer.setSize(innerWidth,innerHeight);
+
+  composer.setSize(innerWidth,innerHeight);
+
+});
+
+</script>
+
+</body>
+</html>

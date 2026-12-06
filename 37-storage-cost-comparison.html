@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Physical Gold - Storage Cost Comparison</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700;900&family=Bebas+Neue&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;box-sizing:border-box}
+body{
+  background:#05070c;
+  color:white;
+  font-family:'Noto Sans Devanagari', Arial, Helvetica, sans-serif;
+  overflow:hidden;
+}
+#scene{position:fixed;inset:0}
+canvas{display:block}
+
+.overlay{
+ position:absolute;inset:0;z-index:2;
+ pointer-events:none;
+ background:linear-gradient(90deg,rgba(3,5,10,.94),rgba(3,5,10,.35) 70%),
+ linear-gradient(0deg,rgba(3,5,10,.7),transparent 45%);
+}
+
+.top{
+ position:absolute;top:6%;left:7%;
+ color:#cba55c;font-size:12px;letter-spacing:5px;
+ font-family:Arial, Helvetica, sans-serif;
+}
+
+.content{
+ position:absolute;top:24%;left:7%;width:50%;
+}
+
+.tag{
+ color:#ffaa33;font-size:13px;
+ letter-spacing:4px;font-weight:bold;
+ margin-bottom:18px;
+ font-family:Arial, Helvetica, sans-serif;
+ opacity:0;
+ animation:show 1s 1s forwards;
+}
+
+h1{
+ font-family:'Bebas Neue', Arial, sans-serif;
+ font-size:clamp(46px,6.4vw,88px);
+ line-height:.92;font-weight:400;
+ text-transform:uppercase;
+ letter-spacing:2px;
+ opacity:0;animation:show 1s 1.5s forwards;
+}
+
+h1 span{color:#e6b74f;display:block}
+
+.desc{
+ margin-top:22px;
+ color:#c4c7ce;
+ font-size:clamp(14px,1.45vw,18px);
+ line-height:1.9;
+ max-width:520px;
+ font-family:'Noto Sans Devanagari', Arial, sans-serif;
+ opacity:0;
+ animation:show 1s 2.3s forwards;
+}
+
+.warning{
+ margin-top:22px;
+ padding:14px 18px;
+ border-left:3px solid #ff9a33;
+ background:rgba(255,150,30,.09);
+ color:#ffcf9a;
+ font-size:14px;
+ letter-spacing:0;
+ line-height:1.8;
+ width:fit-content;
+ font-family:'Noto Sans Devanagari', Arial, sans-serif;
+ opacity:0;
+ animation:show 1s 3s forwards;
+}
+
+.bottom{
+ position:absolute;bottom:6%;left:7%;right:7%;
+ display:flex;justify-content:space-between;
+ color:#a7a9af;font-size:11px;letter-spacing:3px;
+ font-family:Arial, Helvetica, sans-serif;
+}
+
+.number{color:#d9ae59}
+
+.controls{
+ position:absolute;right:5%;bottom:12%;
+ z-index:5;display:flex;gap:8px;
+}
+button{
+ padding:10px 15px;
+ background:#b58a36;
+ border:0;
+ color:#08090d;
+ font-weight:bold;
+ cursor:pointer;
+ font-family:Arial, Helvetica, sans-serif;
+ letter-spacing:1px;
+}
+button:hover{background:#d9ae59}
+
+@keyframes show{
+ to{opacity:1;transform:translateY(0)}
+}
+
+@media(max-width:650px){
+ .content{width:84%;top:24%}
+ h1{font-size:44px;letter-spacing:1px}
+ .desc{font-size:14px}
+ .warning{font-size:12px}
+ .top{font-size:9px;letter-spacing:3px}
+ .bottom{font-size:8px;letter-spacing:1px}
+}
+</style>
+</head>
+
+<body>
+<div id="scene"></div>
+<div class="overlay"></div>
+
+<div class="top">PHYSICAL GOLD / COST ANALYSIS</div>
+
+<div class="content">
+ <div class="tag">COST 03 / STORAGE</div>
+
+ <h1>
+  STORAGE
+  <span>COST.</span>
+ </h1>
+
+ <div class="desc">
+  सोना खरीदना आसान है — लेकिन उसे सुरक्षित रखना
+  हर साल आपकी जेब से पैसे निकालता है। लॉकर किराया,
+  बीमा और ट्रांसपोर्ट खर्च मिलकर रिटर्न को कम कर देते हैं।
+ </div>
+
+ <div class="warning">
+  ⚠ लॉकर फीस • इंश्योरेंस • ट्रांसपोर्ट • हिडन चार्जेस
+ </div>
+</div>
+
+<div class="bottom">
+ <span>DIGITAL GOLD / LOWER CARRY COST</span>
+ <span class="number">37 / 100</span>
+ <span>LEARN CRYPTO ACADEMY</span>
+</div>
+
+<div class="controls">
+ <button id="pause">PAUSE</button>
+ <button id="replay">REPLAY</button>
+</div>
+
+<script type="importmap">
+{
+ "imports":{
+ "three":"https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js",
+ "gsap":"https://cdn.jsdelivr.net/npm/gsap@3.14.2/index.js"
+ }
+}
+</script>
+
+<script type="module">
+import * as THREE from "three";
+import {gsap} from "gsap";
+
+// -------------------------
+// SCENE
+// -------------------------
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x05070b);
+scene.fog = new THREE.Fog(0x05070b, 12, 32);
+
+const camera = new THREE.PerspectiveCamera(40, innerWidth/innerHeight, .1, 100);
+camera.position.set(8, 5, 16);
+
+const renderer = new THREE.WebGLRenderer({antialias:true});
+renderer.setSize(innerWidth, innerHeight);
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.45;
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+document.getElementById("scene").appendChild(renderer.domElement);
+
+// -------------------------
+// ENVIRONMENT MAP (metal reflections)
+// -------------------------
+const pmremGenerator = new THREE.PMREMGenerator(renderer);
+pmremGenerator.compileEquirectangularShader();
+
+const envScene = new THREE.Scene();
+const envMesh = new THREE.Mesh(
+  new THREE.SphereGeometry(10, 32, 32),
+  new THREE.MeshBasicMaterial({side: THREE.BackSide, color: 0x131821})
+);
+envScene.add(envMesh);
+
+for (let i = 0; i < 8; i++) {
+  const m = new THREE.MeshBasicMaterial({color: i % 2 ? 0xffdd99 : 0x7d9dff});
+  const mesh = new THREE.Mesh(new THREE.PlaneGeometry(6, 0.5), m);
+  const ang = (i / 8) * Math.PI * 2;
+  mesh.position.set(Math.cos(ang) * 8, Math.sin(ang * 1.5) * 5, Math.sin(ang) * 8);
+  mesh.lookAt(0, 0, 0);
+  envScene.add(mesh);
+}
+const envMap = pmremGenerator.fromScene(envScene, 0.04).texture;
+
+// -------------------------
+// LIGHTS
+// -------------------------
+scene.add(new THREE.AmbientLight(0xffffff, 0.4));
+
+const keyLight = new THREE.PointLight(0xffbb48, 160, 35);
+keyLight.position.set(0, 6, 2);
+keyLight.castShadow = true;
+scene.add(keyLight);
+
+const coolRim = new THREE.PointLight(0x4466cc, 80);
+coolRim.position.set(-9, 4, 4);
+scene.add(coolRim);
+
+const topFill = new THREE.DirectionalLight(0xfff0cc, 0.6);
+topFill.position.set(3, 10, 5);
+scene.add(topFill);
+
+// -------------------------
+// FLOOR
+// -------------------------
+const floor = new THREE.Mesh(
+  new THREE.PlaneGeometry(70, 70),
+  new THREE.MeshStandardMaterial({
+    color: 0x12151b,
+    metalness: 0.85,
+    roughness: 0.24,
+    envMap: envMap,
+    envMapIntensity: 0.5
+  })
+);
+floor.rotation.x = -Math.PI / 2;
+floor.position.y = -2;
+floor.receiveShadow = true;
+scene.add(floor);
+
+const grid = new THREE.GridHelper(60, 60, 0x3a4050, 0x1a1f28);
+grid.position.y = -1.99;
+grid.material.transparent = true;
+grid.material.opacity = 0.3;
+scene.add(grid);
+
+// -------------------------
+// BACK WALL
+// -------------------------
+const wall = new THREE.Mesh(
+  new THREE.BoxGeometry(20, 10, 0.6),
+  new THREE.MeshStandardMaterial({
+    color: 0x1c2028,
+    metalness: 0.55,
+    roughness: 0.7
+  })
+);
+wall.position.set(0, 3, -5);
+wall.receiveShadow = true;
+scene.add(wall);
+
+// -------------------------
+// MATERIALS
+// -------------------------
+const steel = new THREE.MeshStandardMaterial({
+  color: 0x56616c, metalness: 0.95, roughness: 0.2,
+  envMap: envMap, envMapIntensity: 1.2
+});
+
+const goldMat = new THREE.MeshStandardMaterial({
+  color: 0xffc329,
+  metalness: 1,
+  roughness: 0.16,
+  envMap: envMap,
+  envMapIntensity: 1.8,
+  emissive: 0x2a1a00,
+  emissiveIntensity: 0.12
+});
+
+// -------------------------
+// COMPARISON BAR CHART (3D)
+// -------------------------
+// Bars represent annual storage cost per ₹10L worth of gold.
+// Physical side: locker + insurance + transport → tall bar.
+// Digital side: platform fee → short bar.
+const chartGroup = new THREE.Group();
+chartGroup.position.set(1.6, -2, -1.5);
+scene.add(chartGroup);
+
+// Bar base plate
+const basePlate = new THREE.Mesh(
+  new THREE.BoxGeometry(9, 0.18, 3.2),
+  new THREE.MeshStandardMaterial({
+    color: 0x1a1f26, metalness: 0.8, roughness: 0.3,
+    envMap: envMap, envMapIntensity: 0.7
+  })
+);
+basePlate.position.set(0, 0.09, 0);
+basePlate.receiveShadow = true;
+chartGroup.add(basePlate);
+
+// Bar definitions: [label, height, color, xPos]
+const barDefs = [
+  {name: "LOCKER", h: 3.4, color: 0xffb347, x: -3.2, sub: 1600},
+  {name: "INSURANCE", h: 2.2, color: 0xff9a33, x: -1.6, sub: 1100},
+  {name: "TRANSPORT", h: 1.4, color: 0xff7a1a, x: 0, sub: 700},
+  {name: "DIGITAL FEE", h: 0.35, color: 0x44ddaa, x: 2.0, sub: 180},
+  {name: "PLATFORM", h: 0.55, color: 0x33cc99, x: 3.2, sub: 280}
+];
+
+const barMeshes = [];
+
+barDefs.forEach((def, i) => {
+  const barMat = new THREE.MeshStandardMaterial({
+    color: def.color,
+    metalness: 0.65,
+    roughness: 0.28,
+    envMap: envMap,
+    envMapIntensity: 0.9,
+    emissive: new THREE.Color(def.color).multiplyScalar(0.12),
+    emissiveIntensity: 1
+  });
+
+  const barGeo = new THREE.BoxGeometry(1.0, def.h, 1.0);
+  const bar = new THREE.Mesh(barGeo, barMat);
+  // Anchor at bottom: shift up by half height
+  bar.position.set(def.x, 0.18 + def.h / 2, 0);
+  bar.scale.y = 0.001; // animate in
+  bar.castShadow = true;
+  bar.receiveShadow = true;
+  chartGroup.add(bar);
+
+  // Glowing cap on top of each bar
+  const cap = new THREE.Mesh(
+    new THREE.BoxGeometry(1.04, 0.06, 1.04),
+    new THREE.MeshBasicMaterial({color: def.color})
+  );
+  cap.position.set(def.x, 0.18 + def.h, 0);
+  cap.scale.y = 0.001;
+  chartGroup.add(cap);
+
+  // Sub-label plane above the bar (rendered via canvas texture)
+  const c = document.createElement("canvas");
+  c.width = 256; c.height = 128;
+  const cx = c.getContext("2d");
+  cx.clearRect(0, 0, 256, 128);
+  cx.fillStyle = "#ffe9b8";
+  cx.font = "bold 54px Arial";
+  cx.textAlign = "center";
+  cx.fillText(def.name, 128, 58);
+  cx.font = "bold 40px Arial";
+  cx.fillStyle = "#ffc86b";
+  cx.fillText("₹" + def.sub, 128, 108);
+
+  const tex = new THREE.CanvasTexture(c);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  tex.anisotropy = renderer.capabilities.getMaxAnisotropy();
+
+  const labelMesh = new THREE.Mesh(
+    new THREE.PlaneGeometry(1.5, 0.75),
+    new THREE.MeshBasicMaterial({
+      map: tex, transparent: true, toneMapped: false, depthWrite: false
+    })
+  );
+  labelMesh.position.set(def.x, 0.18 + def.h + 0.65, 0.65);
+  labelMesh.scale.setScalar(0.001);
+  chartGroup.add(labelMesh);
+
+  barMeshes.push({bar, cap, labelMesh, def});
+});
+
+// Y-axis ruler (thin gold line with notches)
+const axisLine = new THREE.Mesh(
+  new THREE.BoxGeometry(0.05, 4.2, 0.05),
+  new THREE.MeshBasicMaterial({color: 0x6b5a2c})
+);
+axisLine.position.set(-4.4, 2.1, 0);
+chartGroup.add(axisLine);
+
+for (let i = 0; i <= 4; i++) {
+  const notch = new THREE.Mesh(
+    new THREE.BoxGeometry(0.3, 0.03, 0.03),
+    new THREE.MeshBasicMaterial({color: 0x8d7742})
+  );
+  notch.position.set(-4.25, 0.18 + i * 1.0, 0);
+  chartGroup.add(notch);
+}
+
+// Cost categories title card floating at back
+const titleCanvas = document.createElement("canvas");
+titleCanvas.width = 1024;
+titleCanvas.height = 256;
+const tctx = titleCanvas.getContext("2d");
+tctx.clearRect(0, 0, 1024, 256);
+tctx.fillStyle = "#e6b74f";
+tctx.font = "bold 72px Arial";
+tctx.textAlign = "center";
+tctx.fillText("ANNUAL STORAGE COST", 512, 100);
+tctx.font = "bold 52px 'Noto Sans Devanagari', Arial";
+tctx.fillStyle = "#ffcf8a";
+tctx.fillText("₹10 लाख सोने पर / प्रति वर्ष", 512, 180);
+
+const titleTex = new THREE.CanvasTexture(titleCanvas);
+titleTex.colorSpace = THREE.SRGBColorSpace;
+const titleMesh = new THREE.Mesh(
+  new THREE.PlaneGeometry(9, 2.25),
+  new THREE.MeshBasicMaterial({
+    map: titleTex, transparent: true, toneMapped: false, depthWrite: false
+  })
+);
+titleMesh.position.set(1.6, 3.2, -3.4);
+scene.add(titleMesh);
+
+// -------------------------
+// GOLD BAR STACK (left side, physical gold reference)
+// -------------------------
+const stackGroup = new THREE.Group();
+stackGroup.position.set(-3.2, -0.6, 1.4);
+scene.add(stackGroup);
+
+const miniBarGeo = new THREE.BoxGeometry(0.9, 0.32, 0.55);
+for (let row = 0; row < 4; row++) {
+  for (let col = 0; col < 2; col++) {
+    const b = new THREE.Mesh(miniBarGeo, goldMat);
+    b.position.set(col * 0.95, row * 0.34, 0);
+    b.rotation.y = (Math.random() - 0.5) * 0.12;
+    b.castShadow = true;
+    b.receiveShadow = true;
+    stackGroup.add(b);
+  }
+}
+// top single
+const topBar = new THREE.Mesh(miniBarGeo, goldMat);
+topBar.position.set(0.47, 4 * 0.34, 0);
+topBar.rotation.y = (Math.random() - 0.5) * 0.1;
+topBar.castShadow = true;
+stackGroup.add(topBar);
+
+// -------------------------
+// VAULT LOCKER ICON (right side, subtle steel box)
+// -------------------------
+const lockerGroup = new THREE.Group();
+lockerGroup.position.set(5.2, -1.2, 2.2);
+lockerGroup.rotation.y = -0.45;
+scene.add(lockerGroup);
+
+const lockerBox = new THREE.Mesh(
+  new THREE.BoxGeometry(1.6, 2.2, 1.6),
+  new THREE.MeshStandardMaterial({
+    color: 0x3a424d, metalness: 0.9, roughness: 0.32,
+    envMap: envMap, envMapIntensity: 1.0
+  })
+);
+lockerBox.castShadow = true;
+lockerBox.position.y = 1.1;
+lockerGroup.add(lockerBox);
+
+const lockerDoorLine = new THREE.Mesh(
+  new THREE.BoxGeometry(1.4, 0.04, 0.04),
+  new THREE.MeshBasicMaterial({color: 0x9aa7b0})
+);
+lockerDoorLine.position.set(0, 1.1, 0.81);
+lockerGroup.add(lockerDoorLine);
+
+const knob = new THREE.Mesh(
+  new THREE.CylinderGeometry(0.09, 0.09, 0.12, 16),
+  new THREE.MeshStandardMaterial({
+    color: 0xd4b16b, metalness: 1, roughness: 0.2,
+    envMap: envMap, envMapIntensity: 1.4
+  })
+);
+knob.rotation.x = Math.PI / 2;
+knob.position.set(0.45, 1.1, 0.85);
+lockerGroup.add(knob);
+
+// -------------------------
+// DUST PARTICLES
+// -------------------------
+const particleCount = 700;
+const positions = new Float32Array(particleCount * 3);
+const sizes = new Float32Array(particleCount);
+
+for (let i = 0; i < particleCount; i++) {
+  positions[i * 3]     = (Math.random() - 0.5) * 22;
+  positions[i * 3 + 1] = Math.random() * 10 - 2;
+  positions[i * 3 + 2] = (Math.random() - 0.5) * 14;
+  sizes[i] = 0.4 + Math.random() * 0.8;
+}
+
+const pg = new THREE.BufferGeometry();
+pg.setAttribute("position", new THREE.BufferAttribute(positions, 3));
+pg.setAttribute("aSize", new THREE.BufferAttribute(sizes, 1));
+
+const dustMat = new THREE.ShaderMaterial({
+  transparent: true,
+  depthWrite: false,
+  blending: THREE.AdditiveBlending,
+  uniforms: {
+    uColor: {value: new THREE.Color(0xe0b060)},
+    uSize: {value: 0.05},
+    uTime: {value: 0}
+  },
+  vertexShader: `
+    attribute float aSize;
+    uniform float uSize;
+    uniform float uTime;
+    varying float vAlpha;
+    void main() {
+      vec3 pos = position;
+      pos.y += sin(uTime * 0.35 + pos.x * 1.2) * 0.18;
+      pos.x += sin(uTime * 0.28 + pos.z * 0.9) * 0.12;
+      vec4 mv = modelViewMatrix * vec4(pos, 1.0);
+      gl_PointSize = aSize * uSize * (300.0 / -mv.z);
+      gl_Position = projectionMatrix * mv;
+      vAlpha = smoothstep(0.0, 1.0, aSize);
+    }
+  `,
+  fragmentShader: `
+    uniform vec3 uColor;
+    varying float vAlpha;
+    void main() {
+      vec2 c = gl_PointCoord - vec2(0.5);
+      float d = length(c);
+      if (d > 0.5) discard;
+      float glow = smoothstep(0.5, 0.0, d);
+      gl_FragColor = vec4(uColor, glow * vAlpha * 0.85);
+    }
+  `
+});
+const dust = new THREE.Points(pg, dustMat);
+scene.add(dust);
+
+// -------------------------
+// ANIMATION TIMELINE
+// -------------------------
+const tl = gsap.timeline({paused: true});
+
+// Camera intro swing
+tl.to(camera.position, {
+  x: 5, y: 4, z: 12, duration: 2.8, ease: "power2.inOut"
+}, 0);
+
+tl.to(camera.lookAt, {}) // placeholder no-op is invalid; skip
+
+// Bars animate up one by one
+barMeshes.forEach((entry, i) => {
+  const {bar, cap, labelMesh, def} = entry;
+  tl.to(bar.scale, {
+    y: 1, duration: 0.9, ease: "power3.out"
+  }, 0.8 + i * 0.28);
+  tl.to(cap.scale, {
+    y: 1, duration: 0.9, ease: "power3.out"
+  }, 0.8 + i * 0.28);
+  tl.to(labelMesh.scale, {
+    x: 1, y: 1, z: 1, duration: 0.7, ease: "back.out(1.6)"
+  }, 1.1 + i * 0.28);
+});
+
+// Gold stack reveal
+tl.to(stackGroup.scale, {
+  x: 1, y: 1, z: 1, duration: 1.2, ease: "back.out(1.5)"
+}, 0.3);
+
+// Locker box subtle rotate
+tl.to(lockerGroup.rotation, {
+  y: -0.15, duration: 4, ease: "sine.inOut"
+}, 2);
+
+// Camera pan to see bars
+tl.to(camera.position, {
+  x: 3, y: 3.5, z: 10, duration: 3, ease: "power2.inOut"
+}, 3.5);
+
+// Highlight physical cost (tall bars pulse)
+const tallBars = barMeshes.slice(0, 3);
+tallBars.forEach((entry, i) => {
+  tl.to(entry.bar.material, {
+    emissiveIntensity: 2.2, duration: 0.5, yoyo: true, repeat: 1
+  }, 5 + i * 0.15);
+});
+
+// Highlight digital cost (short bars pulse green)
+const shortBars = barMeshes.slice(3);
+shortBars.forEach((entry, i) => {
+  tl.to(entry.bar.material, {
+    emissiveIntensity: 2.6, duration: 0.5, yoyo: true, repeat: 1
+  }, 6 + i * 0.15);
+});
+
+// Final camera settle
+tl.to(camera.position, {
+  x: 4, y: 3, z: 11, duration: 2.5, ease: "power1.inOut"
+}, 7);
+
+tl.play();
+
+// -------------------------
+// ANIMATION LOOP
+// -------------------------
+const clock = new THREE.Clock();
+
+function animate() {
+  requestAnimationFrame(animate);
+  const t = clock.getElapsedTime();
+
+  dust.rotation.y = t * 0.02;
+  dustMat.uniforms.uTime.value = t;
+  keyLight.intensity = 160 + Math.sin(t * 1.4) * 18;
+
+  // Subtle idle bob on gold stack
+  stackGroup.position.y = -0.6 + Math.sin(t * 0.7) * 0.04;
+
+  // Locker gentle sway
+  if (tl.paused()) {
+    lockerGroup.rotation.y = -0.45 + Math.sin(t * 0.5) * 0.08;
+  }
+
+  // Keep camera looking at chart center
+  camera.lookAt(1.6, 0.8, -1.5);
+
+  renderer.render(scene, camera);
+}
+animate();
+
+// -------------------------
+// CONTROLS
+// -------------------------
+document.getElementById("pause").onclick = () => {
+  if (tl.paused()) {
+    tl.resume();
+    document.getElementById("pause").textContent = "PAUSE";
+  } else {
+    tl.pause();
+    document.getElementById("pause").textContent = "PLAY";
+  }
+};
+
+document.getElementById("replay").onclick = () => {
+  tl.restart();
+  document.getElementById("pause").textContent = "PAUSE";
+};
+
+// -------------------------
+// RESIZE
+// -------------------------
+window.addEventListener("resize", () => {
+  camera.aspect = innerWidth / innerHeight;
+  camera.updateProjectionMatrix();
+  renderer.setSize(innerWidth, innerHeight);
+});
+</script>
+</body>
+</html>

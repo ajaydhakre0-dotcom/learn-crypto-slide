@@ -1,0 +1,833 @@
+
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Physical Gold Documentary | Scene 05</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Noto+Sans+Devanagari:wght@700;800;900&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+
+body{
+ overflow:hidden;
+ background:#030303;
+ color:white;
+ font-family:'Noto Sans Devanagari',sans-serif;
+}
+
+#stage{
+ width:100vw;
+ height:100vh;
+ position:relative;
+ overflow:hidden;
+ background:
+ radial-gradient(ellipse at 75% 45%,#5b3513 0%,#1b1008 37%,#030303 80%);
+}
+
+#world{
+ position:absolute;
+ inset:0;
+ z-index:1;
+}
+
+#world canvas{
+ display:block;
+}
+
+.vignette{
+ position:absolute;
+ inset:0;
+ z-index:2;
+ pointer-events:none;
+ background:
+ linear-gradient(90deg,#030303 0%,rgba(3,3,3,.93) 30%,rgba(3,3,3,.12) 78%,rgba(0,0,0,.45)),
+ linear-gradient(0deg,rgba(0,0,0,.8),transparent 40%),
+ radial-gradient(ellipse,transparent 35%,rgba(0,0,0,.55) 100%);
+}
+
+.topline{
+ position:absolute;
+ z-index:5;
+ top:5%;
+ left:6%;
+ display:flex;
+ align-items:center;
+ gap:12px;
+ color:#eac47c;
+ font:900 clamp(11px,1.1vw,17px) Arial;
+ letter-spacing:4px;
+}
+
+.topline:before{
+ content:"";
+ width:35px;
+ height:3px;
+ background:#e9b650;
+}
+
+.chapter{
+ position:absolute;
+ z-index:5;
+ right:6%;
+ top:5%;
+ font:bold 15px Arial;
+ letter-spacing:3px;
+ color:#d9ad60;
+}
+
+.copy{
+ position:absolute;
+ z-index:5;
+ left:6%;
+ top:24%;
+ width:46%;
+}
+
+.kicker{
+ color:#e5b35b;
+ font:900 clamp(12px,1.2vw,19px) Arial;
+ letter-spacing:4px;
+ margin-bottom:20px;
+}
+
+.headline{
+ font-family:'Anton',sans-serif;
+ font-size:clamp(65px,9.2vw,142px);
+ line-height:.87;
+ letter-spacing:1px;
+ color:#f6d69a;
+ text-shadow:0 6px 35px #000;
+}
+
+.headline .white{
+ color:#fff;
+}
+
+.hindi{
+ margin-top:25px;
+ max-width:690px;
+ font-size:clamp(22px,3vw,43px);
+ line-height:1.4;
+ font-weight:900;
+ color:#fff;
+ text-shadow:0 3px 18px #000;
+}
+
+.description{
+ margin-top:18px;
+ color:#c5b49b;
+ font-size:clamp(12px,1.2vw,18px);
+ font-weight:700;
+ line-height:1.8;
+}
+
+.loss-tag{
+ display:inline-flex;
+ margin-top:24px;
+ align-items:center;
+ gap:12px;
+ padding:12px 18px;
+ border-left:3px solid #ed4936;
+ background:linear-gradient(90deg,rgba(130,20,12,.4),transparent);
+ color:#ff7969;
+ font-weight:900;
+ font-size:clamp(12px,1.2vw,17px);
+ letter-spacing:2px;
+}
+
+.loss-tag:before{
+ content:"!";
+ width:23px;
+ height:23px;
+ border:1px solid #ff5a48;
+ border-radius:50%;
+ display:grid;
+ place-items:center;
+}
+
+.right-info{
+ position:absolute;
+ z-index:5;
+ right:6%;
+ bottom:11%;
+ text-align:right;
+}
+
+.right-info strong{
+ display:block;
+ font:clamp(30px,4.4vw,65px) Anton;
+ color:#ff6551;
+ text-shadow:0 0 25px rgba(255,55,35,.35);
+}
+
+.right-info span{
+ font:900 clamp(10px,1vw,15px) Arial;
+ letter-spacing:3px;
+ color:#d8c6a7;
+}
+
+.rule{
+ position:absolute;
+ z-index:5;
+ bottom:6%;
+ left:6%;
+ width:88%;
+ height:1px;
+ background:linear-gradient(90deg,#d5a44c,rgba(255,255,255,.08),transparent);
+}
+
+.footer{
+ position:absolute;
+ z-index:5;
+ bottom:2.5%;
+ left:6%;
+ color:#8f806b;
+ font:10px Arial;
+ letter-spacing:3px;
+}
+
+.controls{
+ position:absolute;
+ right:20px;
+ bottom:18px;
+ z-index:10;
+}
+
+button{
+ background:rgba(210,165,84,.92);
+ border:1px solid #ffe0a0;
+ color:#120c04;
+ padding:9px 15px;
+ font-weight:900;
+ cursor:pointer;
+ margin-left:5px;
+}
+
+button:hover{background:#fff0ca}
+
+@media(max-width:700px){
+ .copy{top:23%;width:80%}
+ .right-info{bottom:11%;right:5%}
+ .headline{font-size:clamp(60px,13vw,100px)}
+ .hindi{font-size:clamp(20px,4vw,30px)}
+}
+</style>
+</head>
+
+<body>
+<div id="stage">
+
+ <div id="world"></div>
+ <div class="vignette"></div>
+
+ <div class="topline">PHYSICAL GOLD / THE REAL COST</div>
+ <div class="chapter">CHAPTER 05 — 10</div>
+
+ <div class="copy">
+  <div class="kicker">THE RESALE TRAP</div>
+
+  <div class="headline">
+   SELLING<br>
+   <span class="white">GOLD</span><br>
+   COSTS YOU.
+  </div>
+
+  <div class="hindi">
+   सोना बेचते समय पूरी कीमत वापस नहीं मिलती!
+  </div>
+
+  <div class="description">
+   मेकिंग चार्ज, शुद्धता की जाँच और Buyback Policy<br>
+   आपके मिलने वाले पैसे को प्रभावित कर सकते हैं।
+  </div>
+
+  <div class="loss-tag">
+   MAKING CHARGES ARE NOT FULLY RECOVERABLE
+  </div>
+ </div>
+
+ <div class="right-info">
+  <strong>RESALE LOSS</strong>
+  <span>UNDERSTAND THE REAL VALUE</span>
+ </div>
+
+ <div class="rule"></div>
+ <div class="footer">FINANCIAL DOCUMENTARY • 2026</div>
+
+ <div class="controls">
+  <button id="replay">REPLAY</button>
+  <button id="pause">PAUSE</button>
+ </div>
+</div>
+
+<script type="importmap">
+{
+ "imports":{
+  "three":"https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js",
+  "three/addons/":"https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/"
+ }
+}
+</script>
+
+<script type="module">
+import * as THREE from 'three';
+
+import {RoomEnvironment} from
+'three/addons/environments/RoomEnvironment.js';
+
+import {EffectComposer} from
+'three/addons/postprocessing/EffectComposer.js';
+
+import {RenderPass} from
+'three/addons/postprocessing/RenderPass.js';
+
+import {UnrealBloomPass} from
+'three/addons/postprocessing/UnrealBloomPass.js';
+
+import gsap from
+'https://cdn.jsdelivr.net/npm/gsap@3.14.2/index.js';
+
+// ---------------------------------
+// SCENE
+// ---------------------------------
+
+const scene=new THREE.Scene();
+
+scene.background=new THREE.Color(0x100904);
+scene.fog=new THREE.FogExp2(0x100904,0.025);
+
+const camera=new THREE.PerspectiveCamera(
+ 35,
+ innerWidth/innerHeight,
+ 0.1,
+ 100
+);
+
+camera.position.set(8,5,13);
+camera.lookAt(2,0,0);
+
+// ---------------------------------
+// RENDERER
+// ---------------------------------
+
+const renderer=new THREE.WebGLRenderer({
+ antialias:true,
+ powerPreference:'high-performance'
+});
+
+renderer.setSize(innerWidth,innerHeight);
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+
+renderer.shadowMap.enabled=true;
+renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+
+renderer.toneMapping=THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure=1.3;
+renderer.outputColorSpace=THREE.SRGBColorSpace;
+
+document.getElementById('world').appendChild(renderer.domElement);
+
+// ---------------------------------
+// ENVIRONMENT REFLECTIONS
+// ---------------------------------
+
+const pmrem=new THREE.PMREMGenerator(renderer);
+
+scene.environment=pmrem.fromScene(
+ new RoomEnvironment(),
+ 0.04
+).texture;
+
+// ---------------------------------
+// CINEMATIC LIGHTING
+// ---------------------------------
+
+scene.add(new THREE.AmbientLight(0xffd7a0,0.28));
+
+const keyLight=new THREE.SpotLight(
+ 0xffc36a,240,40,Math.PI/5,0.65
+);
+
+keyLight.position.set(3,9,7);
+keyLight.castShadow=true;
+keyLight.shadow.mapSize.set(2048,2048);
+scene.add(keyLight);
+
+const rimLight=new THREE.PointLight(
+ 0xff780d,100,18
+);
+
+rimLight.position.set(5,3,-4);
+scene.add(rimLight);
+
+const coolLight=new THREE.PointLight(
+ 0x456b91,30,18
+);
+
+coolLight.position.set(-5,4,2);
+scene.add(coolLight);
+
+// ---------------------------------
+// MATERIALS
+// ---------------------------------
+
+const gold=new THREE.MeshPhysicalMaterial({
+ color:0xffc04b,
+ metalness:1,
+ roughness:0.16,
+ clearcoat:1,
+ clearcoatRoughness:0.12
+});
+
+const darkMetal=new THREE.MeshPhysicalMaterial({
+ color:0x171b1d,
+ metalness:0.9,
+ roughness:0.22
+});
+
+const silver=new THREE.MeshStandardMaterial({
+ color:0x9da6a9,
+ metalness:0.95,
+ roughness:0.18
+});
+
+const diamond=new THREE.MeshPhysicalMaterial({
+ color:0xd9f4ff,
+ metalness:0.05,
+ roughness:0.03,
+ transmission:0.3,
+ thickness:0.5,
+ clearcoat:1
+});
+
+// ---------------------------------
+// FLOOR
+// ---------------------------------
+
+const floor=new THREE.Mesh(
+ new THREE.PlaneGeometry(100,100),
+ new THREE.MeshStandardMaterial({
+  color:0x17100b,
+  metalness:0.65,
+  roughness:0.22
+ })
+);
+
+floor.rotation.x=-Math.PI/2;
+floor.position.y=-2.15;
+floor.receiveShadow=true;
+scene.add(floor);
+
+// ---------------------------------
+// DISPLAY TABLE
+// ---------------------------------
+
+const table=new THREE.Group();
+scene.add(table);
+
+const base=new THREE.Mesh(
+ new THREE.BoxGeometry(5.5,0.35,3.8),
+ darkMetal
+);
+
+base.position.set(2,-1.55,0);
+base.castShadow=true;
+base.receiveShadow=true;
+table.add(base);
+
+const trim=new THREE.Mesh(
+ new THREE.BoxGeometry(5.58,0.07,3.87),
+ gold
+);
+
+trim.position.set(2,-1.35,0);
+table.add(trim);
+
+const glassTop=new THREE.Mesh(
+ new THREE.BoxGeometry(5.2,0.07,3.5),
+ new THREE.MeshPhysicalMaterial({
+  color:0x8795a0,
+  metalness:0.4,
+  roughness:0.08,
+  transparent:true,
+  opacity:0.5
+ })
+);
+
+glassTop.position.set(2,-1.29,0);
+table.add(glassTop);
+
+// ---------------------------------
+// DIGITAL WEIGHING MACHINE
+// ---------------------------------
+
+const scale=new THREE.Group();
+scale.position.set(2,-1.1,1.1);
+scene.add(scale);
+
+const scaleBody=new THREE.Mesh(
+ new THREE.BoxGeometry(2.8,0.55,1.9),
+ darkMetal
+);
+
+scaleBody.castShadow=true;
+scale.add(scaleBody);
+
+const scaleTop=new THREE.Mesh(
+ new THREE.BoxGeometry(2.55,0.09,1.65),
+ silver
+);
+
+scaleTop.position.y=0.32;
+scale.add(scaleTop);
+
+const display=new THREE.Mesh(
+ new THREE.BoxGeometry(1.65,0.43,0.08),
+ new THREE.MeshStandardMaterial({
+  color:0x00130c,
+  emissive:0x00a85c,
+  emissiveIntensity:1.6
+ })
+);
+
+display.position.set(0,0.06,0.99);
+scale.add(display);
+
+// Digital readout
+function createDisplay(text){
+
+ const canvas=document.createElement('canvas');
+ canvas.width=512;
+ canvas.height=128;
+
+ const ctx=canvas.getContext('2d');
+
+ ctx.fillStyle='#00170b';
+ ctx.fillRect(0,0,512,128);
+
+ ctx.fillStyle='#67ff9b';
+ ctx.font='bold 72px Arial';
+ ctx.textAlign='center';
+ ctx.fillText(text,256,88);
+
+ const texture=new THREE.CanvasTexture(canvas);
+
+ const mesh=new THREE.Mesh(
+  new THREE.PlaneGeometry(1.5,0.37),
+  new THREE.MeshBasicMaterial({map:texture})
+ );
+
+ mesh.position.set(0,0.07,1.04);
+ mesh.rotation.x=0;
+
+ return mesh;
+}
+
+const readout=createDisplay('SELL VALUE');
+scale.add(readout);
+
+// ---------------------------------
+// GOLD JEWELLERY
+// ---------------------------------
+
+const jewellery=new THREE.Group();
+scene.add(jewellery);
+
+// Necklace curve
+const necklacePoints=[];
+
+for(let i=0;i<=100;i++){
+ const t=i/100;
+ const angle=t*Math.PI*2;
+
+ necklacePoints.push(
+  new THREE.Vector3(
+   1.65*Math.cos(angle),
+   1.05*Math.sin(angle)-0.25,
+   0
+  )
+ );
+}
+
+const necklaceCurve=new THREE.CatmullRomCurve3(
+ necklacePoints,
+ true
+);
+
+// Chain
+const chainLinks=new THREE.Group();
+
+for(let i=0;i<85;i++){
+
+ const t=i/85;
+ const point=necklaceCurve.getPoint(t);
+
+ const link=new THREE.Mesh(
+  new THREE.TorusGeometry(0.085,0.026,8,16),
+  gold
+ );
+
+ link.position.copy(point);
+ link.rotation.x=Math.PI/2;
+ link.rotation.z=t*Math.PI*2;
+ link.castShadow=true;
+
+ chainLinks.add(link);
+}
+
+jewellery.add(chainLinks);
+
+// Pendant
+const pendant=new THREE.Group();
+
+const pendantRing=new THREE.Mesh(
+ new THREE.TorusGeometry(0.28,0.085,16,48),
+ gold
+);
+
+pendantRing.position.y=-1.25;
+pendant.add(pendantRing);
+
+const pendantStone=new THREE.Mesh(
+ new THREE.OctahedronGeometry(0.26,1),
+ diamond
+);
+
+pendantStone.position.y=-1.25;
+pendantStone.scale.set(0.8,1.2,0.8);
+pendant.add(pendantStone);
+
+jewellery.add(pendant);
+
+jewellery.position.set(2,0.15,-0.15);
+jewellery.rotation.set(0.12,-0.25,0.12);
+
+// ---------------------------------
+// GOLD RING
+// ---------------------------------
+
+const ring=new THREE.Mesh(
+ new THREE.TorusGeometry(0.48,0.12,24,80),
+ gold
+);
+
+ring.position.set(3.7,-0.5,0.9);
+ring.rotation.set(1.2,0.2,0.2);
+ring.castShadow=true;
+scene.add(ring);
+
+// Ring gemstone
+const stone=new THREE.Mesh(
+ new THREE.OctahedronGeometry(0.2,2),
+ diamond
+);
+
+stone.position.set(3.7,-0.08,0.9);
+scene.add(stone);
+
+// ---------------------------------
+// GOLD BAR
+// ---------------------------------
+
+const bar=new THREE.Mesh(
+ new THREE.BoxGeometry(1.8,0.35,0.9),
+ gold
+);
+
+bar.position.set(4.3,-0.8,-1.1);
+bar.rotation.y=-0.3;
+bar.castShadow=true;
+scene.add(bar);
+
+// ---------------------------------
+// BACKGROUND ARCHITECTURE
+// ---------------------------------
+
+const wall=new THREE.Mesh(
+ new THREE.BoxGeometry(0.3,12,18),
+ darkMetal
+);
+
+wall.position.set(7,3,-3);
+scene.add(wall);
+
+for(let i=0;i<5;i++){
+
+ const strip=new THREE.Mesh(
+  new THREE.BoxGeometry(0.035,8,0.035),
+  new THREE.MeshBasicMaterial({
+   color:0xffb74b
+  })
+ );
+
+ strip.position.set(6.8,i*1.7-2,-5);
+ scene.add(strip);
+}
+
+// ---------------------------------
+// ATMOSPHERIC GOLD DUST
+// ---------------------------------
+
+const particleCount=550;
+const particlePositions=new Float32Array(particleCount*3);
+
+for(let i=0;i<particleCount;i++){
+
+ particlePositions[i*3]=(Math.random()-.5)*15;
+ particlePositions[i*3+1]=Math.random()*8-2;
+ particlePositions[i*3+2]=(Math.random()-.5)*12;
+}
+
+const particleGeo=new THREE.BufferGeometry();
+
+particleGeo.setAttribute(
+ 'position',
+ new THREE.BufferAttribute(particlePositions,3)
+);
+
+const particles=new THREE.Points(
+ particleGeo,
+ new THREE.PointsMaterial({
+  color:0xffd27a,
+  size:0.035,
+  transparent:true,
+  opacity:0.8,
+  sizeAttenuation:true
+ })
+);
+
+scene.add(particles);
+
+// ---------------------------------
+// BLOOM
+// ---------------------------------
+
+const composer=new EffectComposer(renderer);
+
+composer.addPass(new RenderPass(scene,camera));
+
+const bloom=new UnrealBloomPass(
+ new THREE.Vector2(innerWidth,innerHeight),
+ 0.7,
+ 0.5,
+ 0.8
+);
+
+composer.addPass(bloom);
+
+// ---------------------------------
+// CINEMATIC ANIMATION
+// ---------------------------------
+
+const master=gsap.timeline({
+ paused:true
+});
+
+master
+ .fromTo(camera.position,
+  {x:10,y:7,z:18},
+  {x:7,y:5,z:13,duration:4,ease:'power2.inOut'}
+ )
+ .to(camera.position,{
+  x:5.8,y:3.6,z:10.5,
+  duration:5,
+  ease:'power2.inOut'
+ })
+ .to(jewellery.rotation,{
+  y:0.35,
+  duration:3,
+  ease:'power1.inOut'
+ },'-=3')
+ .to(ring.rotation,{
+  z:0.7,
+  duration:2.5,
+  ease:'power1.inOut'
+ },'-=2')
+ .to(camera.position,{
+  x:7,y:4.2,z:12,
+  duration:4,
+  ease:'power2.inOut'
+ });
+
+// jewellery floating
+gsap.to(jewellery.position,{
+ y:0.4,
+ duration:2.8,
+ repeat:-1,
+ yoyo:true,
+ ease:'sine.inOut'
+});
+
+// ring rotation
+gsap.to(ring.rotation,{
+ y:Math.PI*2,
+ duration:12,
+ repeat:-1,
+ ease:'none'
+});
+
+// Floating dust
+gsap.to(particles.rotation,{
+ y:Math.PI*2,
+ duration:70,
+ repeat:-1,
+ ease:'none'
+});
+
+// Light pulse
+gsap.to(rimLight,{
+ intensity:150,
+ duration:2,
+ repeat:-1,
+ yoyo:true
+});
+
+// Start
+master.play();
+
+// ---------------------------------
+// BUTTONS
+// ---------------------------------
+
+document.getElementById('replay').onclick=()=>{
+ master.restart();
+};
+
+document.getElementById('pause').onclick=()=>{
+ master.paused(!master.paused());
+};
+
+// ---------------------------------
+// RENDER
+// ---------------------------------
+
+function animate(){
+ requestAnimationFrame(animate);
+
+ camera.lookAt(2,0,0);
+
+ composer.render();
+}
+
+animate();
+
+// ---------------------------------
+// RESIZE
+// ---------------------------------
+
+window.addEventListener('resize',()=>{
+
+ camera.aspect=innerWidth/innerHeight;
+ camera.updateProjectionMatrix();
+
+ renderer.setSize(innerWidth,innerHeight);
+ composer.setSize(innerWidth,innerHeight);
+ bloom.resolution.set(innerWidth,innerHeight);
+});
+
+</script>
+</body>
+</html>

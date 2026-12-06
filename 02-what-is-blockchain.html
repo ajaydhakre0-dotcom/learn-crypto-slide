@@ -1,0 +1,990 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#05050f">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>Blockchain · The Future of Trust · learncrypto.online</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@500;700&display=swap" rel="stylesheet">
+
+  <style>
+    /* ==========================================
+       Tokens
+       --u = 1% of a 16:9 slide, so the same design
+       fills ANY screen (phone, tablet, laptop, TV).
+    ========================================== */
+    :root {
+      --bg: #05050f;
+      --accent: #00e5ff;
+      --blue: #0077ff;
+      --danger: #ff4d4d;
+      --ink: #03121f;
+      --navy: #0a1c3a;
+      --navy-glass: rgba(6, 16, 36, 0.9);
+
+      --font: 'Calibri', 'Carlito', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+      --font-hi: 'Nirmala UI', 'Noto Sans Devanagari', 'Mangal', 'Kohinoor Devanagari', sans-serif;
+
+      --u: min(1vw, 1.7778vh);
+
+      /* layout */
+      --pad-x: calc(var(--u) * 3.6);
+      --pad-top: calc(var(--u) * 7.5);
+      --pad-bottom: calc(var(--u) * 8);
+
+      /* font sizes (landscape) — with readable minimums */
+      --fs-label:     max(13px, calc(var(--u) * 1.5));
+      --fs-eyebrow:   max(14px, calc(var(--u) * 1.7));
+      --fs-h1:        max(52px, calc(var(--u) * 8.2));
+      --fs-h2:        max(22px, calc(var(--u) * 3));
+      --fs-body:      max(17px, calc(var(--u) * 2.1));
+      --fs-hindi:     max(17px, calc(var(--u) * 1.95));
+      --fs-sum-title: max(18px, calc(var(--u) * 2.1));
+      --fs-list:      max(16px, calc(var(--u) * 1.8));
+      --fs-year:      max(22px, calc(var(--u) * 2.9));
+      --fs-tl:        max(16px, calc(var(--u) * 1.85));
+      --fs-sub:       max(14px, calc(var(--u) * 1.4));
+      --fs-brand:     max(15px, calc(var(--u) * 1.6));
+      --btn:          max(48px, calc(var(--u) * 2.8));
+    }
+
+    /* Portrait phones / tablets: size by screen WIDTH so text is big */
+    @media (max-aspect-ratio: 1/1) {
+      :root {
+        --pad-x: 5vw;
+        --pad-top: calc(env(safe-area-inset-top, 0px) + 68px);
+        --pad-bottom: calc(env(safe-area-inset-bottom, 0px) + 92px);
+
+        --fs-label:     max(13px, 4vw);
+        --fs-eyebrow:   max(14px, 4.2vw);
+        --fs-h1:        max(52px, 19vw);
+        --fs-h2:        max(22px, 6.6vw);
+        --fs-body:      max(18px, 5.4vw);
+        --fs-hindi:     max(18px, 5vw);
+        --fs-sum-title: max(19px, 5.6vw);
+        --fs-list:      max(17px, 4.9vw);
+        --fs-year:      max(22px, 7.4vw);
+        --fs-tl:        max(18px, 5.6vw);
+        --fs-sub:       max(15px, 4.3vw);
+        --fs-brand:     max(15px, 4vw);
+        --btn:          52px;
+      }
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: var(--bg);
+      color: #fff;
+      font-family: var(--font);
+      -webkit-text-size-adjust: 100%;
+      text-size-adjust: 100%;
+    }
+
+    /* ==========================================
+       Full-screen deck + canvas
+    ========================================== */
+    #deck {
+      position: fixed;
+      inset: 0;
+      overflow: hidden;
+      touch-action: pan-y;
+      background:
+        radial-gradient(circle at 80% 45%, rgba(0, 119, 255, 0.35), transparent 40%),
+        radial-gradient(circle at 15% 85%, rgba(0, 229, 255, 0.14), transparent 45%),
+        repeating-linear-gradient(0deg,  rgba(0, 229, 255, 0.05) 0 1px, transparent 1px 60px),
+        repeating-linear-gradient(90deg, rgba(0, 229, 255, 0.05) 0 1px, transparent 1px 60px),
+        var(--bg);
+    }
+
+    #gl {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+    }
+
+    /* ==========================================
+       Colored band ("patti") behind text.
+       Inline + clone = band follows every wrapped line.
+    ========================================== */
+    .band {
+      display: inline;
+      padding: 0.1em 0.55em;
+      -webkit-box-decoration-break: clone;
+      box-decoration-break: clone;
+    }
+
+    .b-cyan  { background: var(--accent); color: var(--ink); }
+    .b-white { background: #ffffff;       color: #06142a; }
+    .b-navy  { background: var(--navy);   color: #ffffff; }
+    .b-glass { background: var(--navy-glass); color: #ffffff; }
+    .b-blue  { background: linear-gradient(90deg, #0062e0, #00a6ff); color: #ffffff; }
+    .b-red   { background: var(--danger); color: #ffffff; }
+
+    /* ==========================================
+       Slides
+    ========================================== */
+    .slide {
+      position: absolute;
+      inset: 0;
+      z-index: 5;
+      display: flex;
+      flex-direction: column;
+      padding: var(--pad-top) var(--pad-x) var(--pad-bottom);
+      overflow-x: hidden;
+      overflow-y: auto;            /* safety net on tiny screens */
+      scrollbar-width: none;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateX(5%);
+      transition: opacity 0.5s, transform 0.5s, visibility 0s 0.5s;
+    }
+
+    .slide::-webkit-scrollbar { display: none; }
+
+    .slide.before { transform: translateX(-5%); }
+
+    .slide.active {
+      opacity: 1;
+      visibility: visible;
+      transform: none;
+      transition: opacity 0.5s, transform 0.5s, visibility 0s 0s;
+    }
+
+    /* margin:auto = centered when it fits, scrolls from top when it doesn't */
+    .inner {
+      width: 100%;
+      margin: auto 0;
+    }
+
+    .inner.narrow { max-width: 68%; }
+
+    @media (max-aspect-ratio: 1/1) {
+      .inner.narrow { max-width: 100%; }
+    }
+
+    @keyframes rise {
+      from { opacity: 0; transform: translateY(22px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .slide .reveal { opacity: 0; }
+
+    .slide.active .reveal {
+      animation: rise 0.7s var(--d, 0s) ease-out forwards;
+    }
+
+    /* ==========================================
+       Typography
+    ========================================== */
+    .top-label {
+      margin-bottom: 0.6em;
+      font-size: var(--fs-label);
+      font-weight: 700;
+      letter-spacing: 0.26em;
+      text-transform: uppercase;
+      line-height: 1.9;
+    }
+
+    .top-label .band { border-left: 0.4em solid var(--accent); }
+
+    .eyebrow {
+      margin-bottom: 0.6em;
+      font-size: var(--fs-eyebrow);
+      font-weight: 800;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      line-height: 1.9;
+    }
+
+    h1 {
+      margin-bottom: 0.12em;
+      font-size: var(--fs-h1);
+      font-weight: 900;
+      line-height: 1.12;
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+    }
+
+    h1 .band {
+      display: inline-block;
+      padding: 0 0.22em;
+    }
+
+    h2 {
+      margin-bottom: 0.5em;
+      font-size: var(--fs-h2);
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      line-height: 1.6;
+    }
+
+    .description {
+      margin-bottom: 0.5em;
+      font-size: var(--fs-body);
+      font-weight: 500;
+      line-height: 1.65;
+    }
+
+    .hindi {
+      font-family: var(--font-hi);
+      font-size: var(--fs-hindi);
+      font-weight: 500;
+      line-height: 1.8;
+    }
+
+    /* portrait: stack BLOCK / CHAIN so it can be huge */
+    @media (max-aspect-ratio: 1/1) {
+      .top-label { letter-spacing: 0.12em; }
+      .eyebrow   { letter-spacing: 0.1em; }
+      h2         { letter-spacing: 0.08em; }
+
+      h1 .band {
+        display: block;
+        width: fit-content;
+        margin-bottom: 0.06em;
+      }
+    }
+
+    /* ---- Slide 2: summary ---- */
+    .section-title {
+      margin-bottom: 0.7em;
+      font-size: var(--fs-sum-title);
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      line-height: 1.7;
+    }
+
+    .section-title .band { padding: 0.2em 0.8em; }
+
+    .summary-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.9em;
+      font-size: var(--fs-list);
+    }
+
+    .summary-list li { line-height: 1.85; }
+
+    .summary-list .label {
+      margin-right: 0.3em;
+      font-weight: 800;
+    }
+
+    .summary-list .band { padding: 0.12em 0.7em; }
+
+    /* ---- Slide 3: timeline ---- */
+    .timeline {
+      position: relative;
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: calc(var(--u) * 1.8);
+      padding-top: calc(var(--u) * 3.4);
+    }
+
+    .timeline::before {
+      content: '';
+      position: absolute;
+      top: calc(var(--u) * 0.9);
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: rgba(0, 229, 255, 0.6);
+      border-radius: 4px;
+    }
+
+    .tl-item {
+      position: relative;
+      opacity: 0;
+    }
+
+    .slide.active .tl-item {
+      animation: rise 0.7s calc(0.25s * var(--i) + 0.2s) ease-out forwards;
+    }
+
+    .tl-item:nth-child(1) { --i: 1; --c: var(--danger); }
+    .tl-item:nth-child(2) { --i: 2; }
+    .tl-item:nth-child(3) { --i: 3; }
+    .tl-item:nth-child(4) { --i: 4; }
+    .tl-item:nth-child(5) { --i: 5; }
+
+    .tl-item::before {
+      content: '';
+      position: absolute;
+      top: calc(var(--u) * -3.4 + var(--u) * 0.9 - 9px);
+      left: 0;
+      width: 22px;
+      height: 22px;
+      background: var(--bg);
+      border: 4px solid var(--c, var(--accent));
+      border-radius: 50%;
+    }
+
+    .tl-year {
+      margin-bottom: 0.3em;
+      font-size: var(--fs-year);
+      font-weight: 900;
+      letter-spacing: 0.04em;
+      line-height: 1.5;
+    }
+
+    .tl-text {
+      margin-bottom: 0.3em;
+      font-size: var(--fs-tl);
+      font-weight: 700;
+      line-height: 1.75;
+    }
+
+    .tl-sub {
+      font-size: var(--fs-sub);
+      font-weight: 500;
+      line-height: 1.9;
+    }
+
+    .credit {
+      margin-top: 2em;
+      font-size: var(--fs-sub);
+      letter-spacing: 0.08em;
+    }
+
+    .credit a { color: var(--accent); font-weight: 800; text-decoration: none; }
+
+    @media (max-aspect-ratio: 1/1) {
+      .timeline {
+        grid-template-columns: 1fr;
+        gap: 1.1em;
+        padding: 0 0 0 9vw;
+      }
+
+      .timeline::before {
+        top: 0;
+        bottom: 0;
+        left: 2.2vw;
+        right: auto;
+        width: 4px;
+        height: auto;
+      }
+
+      .tl-item::before {
+        top: 0.35em;
+        left: calc(-9vw + 2.2vw - 9px);
+      }
+    }
+
+    /* ==========================================
+       Top bar (brand + fullscreen) and bottom nav
+    ========================================== */
+    .topbar {
+      position: fixed;
+      top: calc(env(safe-area-inset-top, 0px) + var(--u) * 1.8);
+      right: var(--pad-x);
+      z-index: 40;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    @media (max-aspect-ratio: 1/1) {
+      .topbar { top: calc(env(safe-area-inset-top, 0px) + 12px); }
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.6em;
+      padding: 0.45em 1.1em;
+      background: var(--accent);
+      border-radius: 50px;
+      color: var(--ink);
+      font-size: var(--fs-brand);
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .brand .dot {
+      width: 0.7em;
+      height: 0.7em;
+      background: var(--ink);
+      border-radius: 50%;
+      animation: pulse 2s infinite;
+    }
+
+    .brand em {
+      font-style: normal;
+      color: #fff;
+      background: var(--ink);
+      padding: 0 0.3em;
+      border-radius: 5px;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1;   transform: scale(1); }
+      50%      { opacity: 0.5; transform: scale(0.75); }
+    }
+
+    .btn {
+      width: var(--btn);
+      height: var(--btn);
+      display: grid;
+      place-items: center;
+      border: 2px solid var(--accent);
+      border-radius: 50%;
+      background: var(--navy-glass);
+      color: var(--accent);
+      cursor: pointer;
+      transition: background 0.2s, color 0.2s, opacity 0.2s;
+    }
+
+    .btn svg { width: 46%; height: 46%; }
+    .btn:hover:not(:disabled) { background: var(--accent); color: var(--ink); }
+    .btn:disabled { opacity: 0.3; cursor: default; }
+    .btn[hidden] { display: none; }
+
+    .btn.small { width: calc(var(--btn) * 0.82); height: calc(var(--btn) * 0.82); }
+
+    .nav {
+      position: fixed;
+      left: 50%;
+      bottom: calc(env(safe-area-inset-bottom, 0px) + var(--u) * 2);
+      transform: translateX(-50%);
+      z-index: 40;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 8px 14px;
+      background: var(--navy-glass);
+      border: 1px solid rgba(0, 229, 255, 0.45);
+      border-radius: 60px;
+      backdrop-filter: blur(8px);
+    }
+
+    @media (max-aspect-ratio: 1/1) {
+      .nav { bottom: calc(env(safe-area-inset-bottom, 0px) + 16px); }
+    }
+
+    .dots { display: flex; align-items: center; gap: 10px; }
+
+    .dot-btn {
+      width: 14px;
+      height: 14px;
+      padding: 0;
+      border: 0;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.35);
+      cursor: pointer;
+      transition: width 0.3s, background 0.3s;
+    }
+
+    .dot-btn.on { width: 38px; background: var(--accent); }
+
+    @media (prefers-reduced-motion: reduce) {
+      .slide, .slide.active { transition-duration: 0.01s; }
+      .slide.active .reveal,
+      .slide.active .tl-item { animation-duration: 0.01s; animation-delay: 0s; }
+      .brand .dot { animation: none; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div id="deck">
+    <canvas id="gl" aria-hidden="true"></canvas>
+
+    <!-- ===== Slide 1 · Title ===== -->
+    <section class="slide active" id="slide1" aria-label="Title">
+      <div class="inner narrow">
+        <div class="top-label reveal">
+          <span class="band b-navy">THE NEXT GENERATION OF TECHNOLOGY</span>
+        </div>
+
+        <div class="eyebrow reveal" style="--d:0.12s">
+          <span class="band b-cyan">DECENTRALIZED • TRANSPARENT • SECURE</span>
+        </div>
+
+        <h1 class="reveal" style="--d:0.24s">
+          <span class="band b-white">BLOCK</span><span class="band b-blue">CHAIN</span>
+        </h1>
+
+        <h2 class="reveal" style="--d:0.36s">
+          <span class="band b-navy">THE FUTURE OF TRUST</span>
+        </h2>
+
+        <p class="description reveal" style="--d:0.48s">
+          <span class="band b-glass">Discover the technology transforming money, business and the digital world.</span>
+        </p>
+
+        <p class="hindi reveal" lang="hi" style="--d:0.6s">
+          <span class="band b-blue">ब्लॉकचेन तकनीक को जानें — जो पैसे, व्यापार और डिजिटल दुनिया को बदल रही है।</span>
+        </p>
+      </div>
+    </section>
+
+    <!-- ===== Slide 2 · Summary ===== -->
+    <section class="slide" id="slide2" aria-label="Blockchain summary">
+      <div class="inner narrow">
+        <div class="section-title reveal">
+          <span class="band b-cyan">Blockchain Summary</span>
+        </div>
+
+        <ul class="summary-list">
+          <li class="reveal" style="--d:0.12s">
+            <span class="band b-white label">What is it?</span><span class="band b-glass">A decentralized, distributed ledger that records transactions securely and transparently.</span>
+          </li>
+          <li class="reveal" style="--d:0.24s">
+            <span class="band b-white label">How it works:</span><span class="band b-glass">Data is stored in blocks, linked by cryptography, and validated by a network of nodes.</span>
+          </li>
+          <li class="reveal" style="--d:0.36s">
+            <span class="band b-white label">Key Benefit:</span><span class="band b-glass">Eliminates intermediaries, ensures immutability, and builds trust without a central authority.</span>
+          </li>
+          <li class="reveal" style="--d:0.48s">
+            <span class="band b-white label">Why it matters:</span><span class="band b-glass">Powers cryptocurrencies, smart contracts, DeFi, and the future of Web3.</span>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ===== Slide 3 · Timeline ===== -->
+    <section class="slide" id="slide3" aria-label="The journey 2008 to present">
+      <div class="inner">
+        <div class="section-title reveal">
+          <span class="band b-cyan">The Journey · 2008 → Present</span>
+        </div>
+
+        <div class="timeline">
+          <div class="tl-item">
+            <div class="tl-year"><span class="band b-red">2008</span></div>
+            <div class="tl-text"><span class="band b-navy">Lehman Brothers Crash</span></div>
+            <div class="tl-sub"><span class="band b-glass">Global Financial Crisis</span></div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-year"><span class="band b-cyan">2009</span></div>
+            <div class="tl-text"><span class="band b-navy">Bitcoin Genesis Block</span></div>
+            <div class="tl-sub"><span class="band b-glass">Birth of Blockchain</span></div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-year"><span class="band b-cyan">2015</span></div>
+            <div class="tl-text"><span class="band b-navy">Ethereum Launch</span></div>
+            <div class="tl-sub"><span class="band b-glass">Smart Contracts Introduced</span></div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-year"><span class="band b-cyan">2020</span></div>
+            <div class="tl-text"><span class="band b-navy">DeFi Boom</span></div>
+            <div class="tl-sub"><span class="band b-glass">Decentralized Finance</span></div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-year"><span class="band b-cyan">2024+</span></div>
+            <div class="tl-text"><span class="band b-navy">Web3 &amp; Real-World Adoption</span></div>
+            <div class="tl-sub"><span class="band b-glass">The Future of Trust</span></div>
+          </div>
+        </div>
+
+        <p class="credit reveal" style="--d:1.6s">
+          <span class="band b-glass">Powered by <a href="https://learncrypto.online" target="_blank" rel="noopener">learncrypto.online</a></span>
+        </p>
+      </div>
+    </section>
+
+    <!-- ===== Top bar ===== -->
+    <div class="topbar">
+      <a class="brand" href="https://learncrypto.online" target="_blank" rel="noopener">
+        <span class="dot"></span>
+        <span>learn<em>crypto</em>.online</span>
+      </a>
+
+      <button class="btn small" id="fs" type="button" aria-label="Toggle full screen" hidden>
+        <svg id="fs-in" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>
+        <svg id="fs-out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" style="display:none"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg>
+      </button>
+    </div>
+
+    <!-- ===== Bottom navigation ===== -->
+    <nav class="nav" aria-label="Slides">
+      <button class="btn" id="prev" type="button" aria-label="Previous slide">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>
+      </button>
+      <div class="dots" id="dots"></div>
+      <button class="btn" id="next" type="button" aria-label="Next slide">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>
+      </button>
+    </nav>
+  </div>
+
+  <!-- ==========================================
+       Deck controls: buttons, dots, keys, swipe, wheel, fullscreen
+  ========================================== -->
+  <script>
+    (() => {
+      const deck   = document.getElementById('deck');
+      const slides = [...document.querySelectorAll('.slide')];
+      const dotsEl = document.getElementById('dots');
+      const prev   = document.getElementById('prev');
+      const next   = document.getElementById('next');
+      let index = 0;
+
+      const dots = slides.map((_, n) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'dot-btn';
+        b.setAttribute('aria-label', 'Go to slide ' + (n + 1));
+        b.addEventListener('click', () => go(n));
+        dotsEl.appendChild(b);
+        return b;
+      });
+
+      function go(n) {
+        index = Math.max(0, Math.min(slides.length - 1, n));
+
+        slides.forEach((s, k) => {
+          s.classList.toggle('active', k === index);
+          s.classList.toggle('before', k < index);
+          s.setAttribute('aria-hidden', String(k !== index));
+          if (k === index) s.scrollTop = 0;
+        });
+
+        dots.forEach((d, k) => d.classList.toggle('on', k === index));
+        prev.disabled = index === 0;
+        next.disabled = index === slides.length - 1;
+
+        window.__slide = index;
+        window.dispatchEvent(new CustomEvent('slidechange', { detail: index }));
+        history.replaceState(null, '', '#' + (index + 1));
+      }
+
+      prev.addEventListener('click', () => go(index - 1));
+      next.addEventListener('click', () => go(index + 1));
+
+      /* keyboard */
+      addEventListener('keydown', (e) => {
+        if (['ArrowRight', 'ArrowDown', 'PageDown', ' ', 'Enter'].includes(e.key)) { e.preventDefault(); go(index + 1); }
+        else if (['ArrowLeft', 'ArrowUp', 'PageUp', 'Backspace'].includes(e.key))  { e.preventDefault(); go(index - 1); }
+        else if (e.key === 'Home') go(0);
+        else if (e.key === 'End')  go(slides.length - 1);
+        else if (e.key.toLowerCase() === 'f') toggleFullscreen();
+      });
+
+      /* swipe (mobile) */
+      let sx = 0, sy = 0;
+      deck.addEventListener('touchstart', (e) => {
+        sx = e.touches[0].clientX;
+        sy = e.touches[0].clientY;
+      }, { passive: true });
+
+      deck.addEventListener('touchend', (e) => {
+        const dx = e.changedTouches[0].clientX - sx;
+        const dy = e.changedTouches[0].clientY - sy;
+        if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.2) go(index + (dx < 0 ? 1 : -1));
+      }, { passive: true });
+
+      /* mouse wheel (only when the slide itself isn't scrollable) */
+      let wheelLock = false;
+      deck.addEventListener('wheel', (e) => {
+        const s = slides[index];
+        if (s.scrollHeight > s.clientHeight + 4 || wheelLock || Math.abs(e.deltaY) < 20) return;
+        wheelLock = true;
+        go(index + (e.deltaY > 0 ? 1 : -1));
+        setTimeout(() => (wheelLock = false), 700);
+      }, { passive: true });
+
+      /* fullscreen */
+      const fsBtn = document.getElementById('fs');
+      const fsIn  = document.getElementById('fs-in');
+      const fsOut = document.getElementById('fs-out');
+      const root  = document.documentElement;
+      const fsEl  = () => document.fullscreenElement || document.webkitFullscreenElement;
+
+      function toggleFullscreen() {
+        if (fsEl()) {
+          (document.exitFullscreen || document.webkitExitFullscreen).call(document);
+        } else {
+          const req = root.requestFullscreen || root.webkitRequestFullscreen;
+          if (req) req.call(root);
+        }
+      }
+
+      if (document.fullscreenEnabled || document.webkitFullscreenEnabled) fsBtn.hidden = false;
+      fsBtn.addEventListener('click', toggleFullscreen);
+
+      const syncFs = () => {
+        fsIn.style.display  = fsEl() ? 'none' : '';
+        fsOut.style.display = fsEl() ? '' : 'none';
+      };
+      document.addEventListener('fullscreenchange', syncFs);
+      document.addEventListener('webkitfullscreenchange', syncFs);
+
+      /* start */
+      const fromHash = parseInt(location.hash.slice(1), 10);
+      go(Number.isNaN(fromHash) ? 0 : fromHash - 1);
+    })();
+  </script>
+
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://unpkg.com/three@0.160.0/build/three.module.js"
+      }
+    }
+  </script>
+
+  <!-- ==========================================
+       3D background: floating cubes + hero blockchain
+  ========================================== -->
+  <script type="module">
+    import * as THREE from 'three';
+
+    const CYAN = 0x00e5ff, BLUE = 0x4488ff, DEEP = 0x0077ff;
+    const rand = (a, b) => a + Math.random() * (b - a);
+
+    /* ---------- renderer / scene / camera ---------- */
+    const canvas = document.getElementById('gl');
+    const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+    renderer.setClearColor(0x000000, 0);
+
+    const scene = new THREE.Scene();
+    scene.fog = new THREE.FogExp2(0x05050f, 0.018);
+
+    const camera = new THREE.PerspectiveCamera(45, 16 / 9, 0.1, 200);
+    camera.position.set(0, 0, 14);
+
+    /* ---------- lights ---------- */
+    scene.add(new THREE.AmbientLight(0x6070a0, 1.4));
+
+    const sun = new THREE.DirectionalLight(0xffffff, 2);
+    sun.position.set(5, 8, 8);
+    scene.add(sun);
+
+    const cyanLight = new THREE.PointLight(CYAN, 90, 40);
+    const blueLight = new THREE.PointLight(DEEP, 90, 40);
+    scene.add(cyanLight, blueLight);
+
+    /* ---------- hero: vertical chain of linked blocks ---------- */
+    const BLOCKS = 4;
+    const SPACING = 2.5;
+
+    const anchor = new THREE.Group();   // placement (position / rotation / scale per screen)
+    const hero = new THREE.Group();     // animation (sway)
+    anchor.add(hero);
+    scene.add(anchor);
+
+    const blocks = [];
+    const links = [];
+
+    for (let i = 0; i < BLOCKS; i++) {
+      const y = ((BLOCKS - 1) / 2 - i) * SPACING;
+      const geo = new THREE.BoxGeometry(1.5, 1.5, 1.5);
+
+      const g = new THREE.Group();
+      g.position.y = y;
+      g.add(
+        new THREE.Mesh(geo, new THREE.MeshStandardMaterial({
+          color: i === 0 ? 0x00e5ff : 0x1f6bff,
+          emissive: i === 0 ? 0x007a99 : 0x0a2e8a,
+          emissiveIntensity: 0.9,
+          metalness: 0.6,
+          roughness: 0.3,
+          transparent: true,
+          opacity: 0.88
+        })),
+        new THREE.LineSegments(new THREE.EdgesGeometry(geo), new THREE.LineBasicMaterial({ color: 0xffffff })),
+        new THREE.Mesh(
+          new THREE.BoxGeometry(0.7, 0.7, 0.7),
+          new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.9 })
+        )
+      );
+      g.userData = { y, phase: i * 0.9 };
+      hero.add(g);
+      blocks.push(g);
+
+      if (i < BLOCKS - 1) {
+        const link = new THREE.Mesh(
+          new THREE.CylinderGeometry(0.07, 0.07, SPACING - 1.5, 12),
+          new THREE.MeshBasicMaterial({ color: CYAN, transparent: true, opacity: 0.9 })
+        );
+        link.position.y = y - SPACING / 2;
+        hero.add(link);
+        links.push(link);
+      }
+    }
+
+    /* ---------- background cubes (stored in screen-relative units) ---------- */
+    const field = new THREE.Group();
+    const floaters = [];
+
+    for (let i = 0; i < 55; i++) {
+      const accent = i % 4 === 0;
+      const s = rand(0.25, 0.7);
+      const geo = new THREE.BoxGeometry(s, s, s);
+
+      const mesh = new THREE.Mesh(
+        geo,
+        new THREE.MeshStandardMaterial({
+          color: accent ? CYAN : BLUE,
+          emissive: accent ? 0x004466 : 0x001133,
+          metalness: 0.8,
+          roughness: 0.4,
+          transparent: true,
+          opacity: 0.3
+        })
+      );
+      mesh.add(new THREE.LineSegments(
+        new THREE.EdgesGeometry(geo),
+        new THREE.LineBasicMaterial({ color: accent ? CYAN : BLUE, transparent: true, opacity: 0.45 })
+      ));
+
+      mesh.rotation.set(rand(0, Math.PI), rand(0, Math.PI), 0);
+      mesh.userData = {
+        nx: rand(-0.5, 0.5),
+        ny: rand(-0.5, 0.5),
+        z: rand(-14, -2),
+        base: { x: 0, y: 0 },
+        accent,
+        phase: rand(0, 6.28),
+        speed: rand(0.2, 0.7)
+      };
+
+      field.add(mesh);
+      floaters.push(mesh);
+    }
+    scene.add(field);
+
+    /* ---------- particles + grid ---------- */
+    const pCount = 500;
+    const pPos = new Float32Array(pCount * 3);
+    for (let i = 0; i < pCount; i++) {
+      pPos[i * 3]     = rand(-20, 20);
+      pPos[i * 3 + 1] = rand(-12, 12);
+      pPos[i * 3 + 2] = rand(-15, 6);
+    }
+    const pGeo = new THREE.BufferGeometry();
+    pGeo.setAttribute('position', new THREE.BufferAttribute(pPos, 3));
+
+    const particles = new THREE.Points(pGeo, new THREE.PointsMaterial({
+      color: CYAN, size: 0.06, transparent: true, opacity: 0.55,
+      blending: THREE.AdditiveBlending, sizeAttenuation: true
+    }));
+    scene.add(particles);
+
+    const grid = new THREE.GridHelper(60, 60, 0x0a4a7a, 0x082a4a);
+    grid.position.y = -6.5;
+    scene.add(grid);
+
+    /* ---------- responsive layout ---------- */
+    let portrait = false;
+    let baseScale = 1;
+    let lightX = 0;
+
+    function layout() {
+      const w = canvas.clientWidth  || innerWidth;
+      const h = canvas.clientHeight || innerHeight;
+
+      renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
+      renderer.setSize(w, h, false);
+
+      camera.aspect = w / h;
+      camera.updateProjectionMatrix();
+
+      const visH = 2 * camera.position.z * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
+      const visW = visH * camera.aspect;
+
+      if (camera.aspect >= 1) {
+        // landscape: chain stands in the right-hand gap
+        portrait = false;
+        anchor.rotation.z = 0;
+        anchor.position.set(visW * 0.32, 0, 0);
+        baseScale = Math.min(1.1, visH / 12, (visW * 0.34) / 2.8);
+      } else {
+        // portrait: chain lies horizontally near the bottom
+        portrait = true;
+        anchor.rotation.z = Math.PI / 2;
+        anchor.position.set(0, -visH * 0.3, 0);
+        baseScale = Math.min(1, (visW * 0.9) / (BLOCKS * SPACING));
+      }
+
+      lightX = anchor.position.x;
+
+      floaters.forEach((m) => {
+        const d = m.userData;
+        const k = (camera.position.z - d.z) / camera.position.z;   // depth factor
+        d.base.x = d.nx * visW * k;
+        d.base.y = d.ny * visH * k;
+        m.position.z = d.z;
+      });
+    }
+
+    layout();
+    new ResizeObserver(layout).observe(canvas);
+    addEventListener('orientationchange', () => setTimeout(layout, 200));
+
+    /* ---------- show the hero only where it doesn't fight the text ---------- */
+    let slide = window.__slide || 0;
+    addEventListener('slidechange', (e) => { slide = e.detail; });
+
+    let heroVis = 0;
+    const heroWanted = () => (slide === 0 || (!portrait && slide === 1)) ? 1 : 0;
+
+    /* ---------- animate ---------- */
+    const clock = new THREE.Clock();
+    const origin = new THREE.Vector3(0, 0, 0);
+
+    renderer.setAnimationLoop(() => {
+      const t = clock.getElapsedTime();
+
+      heroVis += (heroWanted() - heroVis) * 0.08;
+      anchor.visible = heroVis > 0.01;
+      anchor.scale.setScalar(Math.max(baseScale * heroVis, 0.0001));
+
+      hero.rotation.y = Math.sin(t * 0.35) * 0.35;
+      blocks.forEach((b) => {
+        b.rotation.y = t * 0.6 + b.userData.phase;
+        b.rotation.x = Math.sin(t * 0.5 + b.userData.phase) * 0.25;
+        b.position.y = b.userData.y + Math.sin(t * 1.1 + b.userData.phase) * 0.12;
+      });
+      links.forEach((l, i) => {
+        l.material.opacity = 0.55 + Math.sin(t * 3 - i * 0.8) * 0.4;
+      });
+
+      floaters.forEach((m, i) => {
+        const { base, phase, speed, accent } = m.userData;
+        m.position.x = base.x + Math.cos(t * speed * 0.8 + phase) * 1.2;
+        m.position.y = base.y + Math.sin(t * speed + phase) * 1.2;
+        m.rotation.x += 0.002;
+        m.rotation.y += 0.003;
+        if (accent) m.material.opacity = 0.3 + Math.sin(t * 1.5 + i) * 0.1;
+      });
+      particles.rotation.y = t * 0.01;
+
+      camera.position.x = Math.sin(t * 0.08) * 0.4;
+      camera.position.y = Math.cos(t * 0.1) * 0.25;
+      camera.lookAt(origin);
+
+      cyanLight.position.set(lightX - 4 + Math.sin(t * 0.5) * 2, 3, 5);
+      blueLight.position.set(lightX + 4 + Math.cos(t * 0.6) * 2, -3, 5);
+
+      renderer.render(scene, camera);
+    });
+  </script>
+
+  <script type="module" src="./01-blockchain-introduction.js"></script>
+</body>
+</html>

@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Anatomy of a Block · Motion Graphics · learncrypto.online</title>
+<style>
+:root{--bg:#05050f;--accent:#00e5ff;--amber:#ffb020;--danger:#ff4d4d;--good:#22c55e;--ink:#03121f;--glass:rgba(6,16,36,.92);--font:'Calibri','Carlito','Segoe UI',Arial,sans-serif;--hi:'Nirmala UI','Noto Sans Devanagari','Mangal',sans-serif;color-scheme:dark}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%;overflow:hidden;background:var(--bg);color:#fff;font-family:var(--font)}
+#deck{position:fixed;inset:0;background:radial-gradient(circle at 82% 40%,rgba(0,119,255,.32),transparent 42%),radial-gradient(circle at 12% 85%,rgba(255,176,32,.13),transparent 45%),var(--bg)}
+#gl{position:absolute;inset:0;width:100%;height:100%}
+#wrap{position:absolute;inset:0;z-index:5;display:flex;flex-direction:column;align-items:center;padding:calc(env(safe-area-inset-top,0px) + 62px) 3vw calc(env(safe-area-inset-bottom,0px) + 12px)}
+#stage{position:relative;flex:1;min-height:0;width:100%;max-width:1500px}
+.sc{position:absolute;inset:0;display:none}
+.sc.on{display:block}
+.sc svg{width:100%;height:100%}
+svg text{font-family:var(--font);font-weight:800}
+.mono{font-family:Consolas,'Courier New',monospace!important}
+.a{animation:pop .7s var(--d,0s) both}
+@keyframes pop{from{opacity:0;translate:0 40px}to{opacity:1;translate:0 0}}
+.ln{stroke-dasharray:1;stroke-dashoffset:1;animation:dr .9s var(--d,0s) forwards}
+@keyframes dr{to{stroke-dashoffset:0}}
+.pulse{animation:pl 1.2s var(--d,0s) infinite alternate}
+@keyframes pl{from{filter:drop-shadow(0 0 4px #ffb020)}to{filter:drop-shadow(0 0 22px #ffb020)}}
+#cap{text-align:center;margin:6px 0;min-height:7.2em;max-width:1200px}
+#cap .e{font-size:clamp(19px,2.8vw,36px);font-weight:700;line-height:1.8}
+#cap .h{font-family:var(--hi);font-size:clamp(17px,2.2vw,28px);line-height:1.9;margin-top:.2em}
+.band{padding:.1em .6em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.cy{background:var(--accent);color:var(--ink)}.gl{background:var(--glass)}.bl{background:linear-gradient(90deg,#0062e0,#00a6ff)}
+#fx{animation:fxin .35s both}
+@keyframes fxin{from{opacity:0;translate:0 12px}to{opacity:1;translate:0 0}}
+.ctl{display:flex;align-items:center;gap:12px;padding:8px 14px;background:var(--glass);border:1px solid rgba(0,229,255,.45);border-radius:60px}
+.ctl button{width:50px;height:50px;border:2px solid var(--accent);border-radius:50%;background:transparent;color:var(--accent);font-size:22px;font-weight:900;cursor:pointer}
+.ctl button:disabled{opacity:.3}
+#dots{display:flex;gap:8px}
+#dots i{width:12px;height:12px;border-radius:50%;background:rgba(0,229,255,.3);cursor:pointer}
+#dots i.on{background:var(--amber);transform:scale(1.3)}
+#pgw{position:fixed;top:0;left:0;right:0;height:6px;z-index:60;background:rgba(255,255,255,.1)}
+#pg{height:100%;width:0;background:linear-gradient(90deg,var(--amber),var(--accent))}
+.brand{position:fixed;top:calc(env(safe-area-inset-top,0px) + 12px);right:3vw;z-index:40;padding:.45em 1.1em;background:var(--accent);color:var(--ink);border-radius:50px;font-weight:800;letter-spacing:.05em;text-decoration:none;font-size:15px}
+.brand em{font-style:normal;color:#fff;background:var(--ink);padding:0 .3em;border-radius:5px}
+@media(prefers-reduced-motion:reduce){.a,.ln,.pulse{animation-duration:.01s!important;animation-delay:0s!important}}
+</style>
+</head>
+<body>
+<div id="pgw"><div id="pg"></div></div>
+<a class="brand" href="https://learncrypto.online" target="_blank" rel="noopener">learn<em>crypto</em>.online</a>
+<div id="deck">
+<canvas id="gl" aria-hidden="true"></canvas>
+<div id="wrap">
+<div id="stage">
+
+<div class="sc" id="s0"><svg viewBox="0 0 1280 720" role="img" aria-label="Title: Anatomy of a block">
+<g class="a" style="--d:.2s"><text x="640" y="110" text-anchor="middle" font-size="64" fill="#fff" letter-spacing="8">ANATOMY OF A</text></g>
+<rect class="ln" pathLength="1" x="340" y="150" width="600" height="360" rx="30" fill="none" stroke="#00e5ff" stroke-width="9"/>
+<rect class="a" style="--d:1s" x="346" y="156" width="588" height="348" rx="26" fill="#0a1c3a"/>
+<g class="a pulse" style="--d:1.3s"><text x="640" y="385" text-anchor="middle" font-size="150" fill="#ffb020">BLOCK</text></g>
+<g class="a" style="--d:1.9s"><text x="640" y="470" text-anchor="middle" font-size="40" fill="#00e5ff" letter-spacing="10">₿ BITCOIN</text></g>
+<g class="a" style="--d:2.4s"><rect x="470" y="570" width="340" height="60" rx="30" fill="#fff"/><text x="640" y="612" text-anchor="middle" font-size="32" fill="#06142a">80 BYTE HEADER + BODY</text></g></svg></div>
+
+<div class="sc" id="s1"><svg viewBox="0 0 1280 720" role="img" aria-label="A block has a header and a body">
+<rect class="ln" pathLength="1" x="120" y="110" width="500" height="500" rx="24" fill="none" stroke="#00e5ff" stroke-width="8"/>
+<rect class="ln" pathLength="1" style="--d:.6s" x="660" y="110" width="500" height="500" rx="24" fill="none" stroke="#ffb020" stroke-width="8"/>
+<g class="a" style="--d:1s"><text x="370" y="220" text-anchor="middle" font-size="76" fill="#00e5ff">HEADER</text><rect x="260" y="250" width="220" height="56" rx="28" fill="#fff"/><text x="370" y="291" text-anchor="middle" font-size="34" fill="#06142a">80 bytes</text></g>
+<g class="a" style="--d:1.6s" font-size="32" fill="#fff" text-anchor="middle"><text x="370" y="400">version · prev hash</text><text x="370" y="450">merkle root · time</text><text x="370" y="500">bits · nonce</text></g>
+<g class="a" style="--d:1.3s"><text x="910" y="220" text-anchor="middle" font-size="76" fill="#ffb020">BODY</text><rect x="760" y="250" width="300" height="56" rx="28" fill="#fff"/><text x="910" y="291" text-anchor="middle" font-size="34" fill="#06142a">transactions</text></g>
+<g class="a" style="--d:1.9s" font-size="32" fill="#fff" text-anchor="middle"><text x="910" y="400">1 coinbase (reward)</text><text x="910" y="450">+ thousands of</text><text x="910" y="500">user transactions</text></g>
+<g class="a" style="--d:2.4s"><circle cx="640" cy="360" r="34" fill="#fff"/><text x="640" y="376" text-anchor="middle" font-size="52" fill="#06142a">+</text></g></svg></div>
+
+<div class="sc" id="s2"><svg id="v2" viewBox="0 0 1280 720" role="img" aria-label="Six header fields"></svg></div>
+<div class="sc" id="s3"><svg id="v3" viewBox="0 0 1280 720" role="img" aria-label="Transactions entering the block body"></svg></div>
+<div class="sc" id="s4"><svg id="v4" viewBox="0 0 1280 720" role="img" aria-label="Merkle tree"></svg></div>
+
+<div class="sc" id="s5"><svg viewBox="0 0 1280 720" role="img" aria-label="Mining: hashing the header until the hash is below target">
+<g class="a"><rect x="50" y="170" width="380" height="380" rx="22" fill="#0a1c3a" stroke="#00e5ff" stroke-width="7"/><text x="240" y="225" text-anchor="middle" font-size="42" fill="#00e5ff">HEADER</text>
+<g font-size="28" fill="#fff"><text x="80" y="285">version: 0x20000000</text><text x="80" y="325">prev: c71d…</text><text x="80" y="365">root: 4be8…</text><text x="80" y="405">time: 1700000000</text><text x="80" y="445">bits: 0x1d00ffff</text><text x="80" y="500" fill="#ffb020" font-size="34">nonce: <tspan id="nn" class="mono">0</tspan></text></g></g>
+<g class="ln" style="--d:.8s"><path pathLength="1" d="M436 360H520" stroke="#fff" stroke-width="7" fill="none"/></g>
+<g class="a" style="--d:.8s"><rect class="pulse" x="520" y="250" width="240" height="220" rx="22" fill="#ffb020"/><text x="640" y="340" text-anchor="middle" font-size="46" fill="#03121f">SHA-256</text><text x="640" y="390" text-anchor="middle" font-size="46" fill="#03121f">×2</text><text x="640" y="440" text-anchor="middle" font-size="26" fill="#03121f">⛏ MINING</text></g>
+<g class="ln" style="--d:1.2s"><path pathLength="1" d="M766 360H850" stroke="#fff" stroke-width="7" fill="none"/></g>
+<g class="a" style="--d:1.2s"><rect x="850" y="170" width="380" height="380" rx="22" fill="#0a1c3a" stroke="#fff" stroke-width="7"/><text x="1040" y="225" text-anchor="middle" font-size="42" fill="#fff">HASH</text>
+<g class="mono" font-size="30" fill="#00e5ff"><text id="h1" x="880" y="295">0</text><text id="h2" x="880" y="345">0</text><text id="h3" x="880" y="395">0</text><text id="h4" x="880" y="445">0</text></g>
+<text id="ok" x="1040" y="510" text-anchor="middle" font-size="32" fill="#22c55e" opacity="0">✓ BELOW TARGET</text></g>
+<g class="a" style="--d:1.8s"><rect x="340" y="595" width="600" height="56" rx="28" fill="#fff"/><text x="640" y="634" text-anchor="middle" font-size="30" fill="#06142a">Goal: hash must start with 0000… (illustrative values)</text></g></svg></div>
+
+<div class="sc" id="s6"><svg id="v6" viewBox="0 0 1280 720" role="img" aria-label="Blocks linked in a chain, then one is tampered"></svg></div>
+
+<div class="sc" id="s7"><svg id="v7" viewBox="0 0 1280 720" role="img" aria-label="Summary of block parts"></svg></div>
+
+</div>
+<div id="cap"></div>
+<div class="ctl"><button id="pv" aria-label="Previous">‹</button><button id="pp" aria-label="Play or pause">❚❚</button><button id="nx" aria-label="Next">›</button><div id="dots"></div><button id="rp" aria-label="Replay">↻</button></div>
+</div></div>
+
+<script>
+const A=(d,s)=>`<g class="a" style="--d:${d}s">${s}</g>`;
+const L=(d,p,c,w=6,x='')=>`<path class="ln" pathLength="1" style="--d:${d}s" d="${p}" stroke="${c}" stroke-width="${w}" fill="none" ${x}/>`;
+const T=(x,y,s,f,t,a='middle',e='')=>`<text x="${x}" y="${y}" text-anchor="${a}" font-size="${s}" fill="${f}" ${e}>${t}</text>`;
+
+/* scene 2: header rows */
+(()=>{const r=[['VERSION','4 B','rules the block follows'],['PREV HASH','32 B','link to the previous block'],['MERKLE ROOT','32 B','fingerprint of all transactions'],['TIMESTAMP','4 B','when it was mined'],['BITS','4 B','difficulty target to beat'],['NONCE','4 B','miners change this number']];
+v2.innerHTML=r.map((q,i)=>{const y=40+i*108,h=i==5;return A(.3+i*.55,`<rect x="80" y="${y}" width="380" height="90" rx="16" fill="${h?'#ffb020':'#00e5ff'}"/>${T(270,y+62,40,'#03121f',q[0])}<rect x="480" y="${y}" width="150" height="90" rx="16" fill="#fff"/>${T(555,y+62,40,'#06142a',q[1])}<rect x="650" y="${y}" width="550" height="90" rx="16" fill="#0a1c3a" stroke="${h?'#ffb020':'#00e5ff'}" stroke-width="4"/>${T(675,y+60,32,'#fff',q[2],'start')}`)}).join('')})();
+
+/* scene 3: transactions */
+(()=>{const t=['COINBASE → miner  +3.125 ₿','Alice → Bob  0.50 ₿','Carol → Dev  0.02 ₿','Eve → Zed  1.20 ₿','Mia → Raj  0.07 ₿','Ana → Sam  0.31 ₿'];
+let s=`<rect class="ln" pathLength="1" x="200" y="30" width="880" height="660" rx="26" fill="none" stroke="#ffb020" stroke-width="8"/>`+A(.2,T(640,92,44,'#ffb020','BLOCK BODY'));
+t.forEach((x,i)=>{const y=120+i*88,c=i==0;s+=A(.8+i*.6,`<rect ${c?'class="pulse"':''} x="250" y="${y}" width="780" height="72" rx="14" fill="${c?'#ffb020':'#0a1c3a'}" stroke="#00e5ff" stroke-width="${c?0:4}"/>${T(280,y+49,34,c?'#03121f':'#fff','Tx '+(i+1)+' · '+x,'start')}`)});
+v3.innerHTML=s+A(4.6,T(640,672,32,'#fff','+ thousands more…'))})();
+
+/* scene 4: merkle */
+(()=>{const tx=[240,500,760,1020],bx=(c,y,w,h,f,tc,t,d)=>A(d,`<rect x="${c-w/2}" y="${y}" width="${w}" height="${h}" rx="14" fill="${f}" stroke="#fff" stroke-width="3"/>${T(c,y+h*.68,34,tc,t)}`);
+let s='';tx.forEach((c,i)=>s+=bx(c,540,190,70,'#0a1c3a','#fff','Tx '+(i+1),i*.25));
+s+=L(1.3,'M240 540L370 410',"#fff",4)+L(1.3,'M500 540L370 410',"#fff",4)+L(1.5,'M760 540L890 410',"#fff",4)+L(1.5,'M1020 540L890 410',"#fff",4);
+s+=bx(370,340,240,70,'#00e5ff','#03121f','H(1+2)',2.1)+bx(890,340,240,70,'#00e5ff','#03121f','H(3+4)',2.1);
+s+=L(2.8,'M370 340L630 230',"#fff",4)+L(2.8,'M890 340L630 230',"#fff",4);
+s+=`<g class="a pulse" style="--d:3.5s"><rect x="450" y="150" width="360" height="80" rx="16" fill="#ffb020"/>${T(630,206,40,'#03121f','MERKLE ROOT')}</g>`;
+s+=A(4.3,T(630,100,34,'#00e5ff','↓ goes into the block header'));
+v4.innerHTML=s})();
+
+/* scene 6: chain + tamper */
+(()=>{const B=(x,n,p,h,bad,d)=>A(d,`<rect x="${x}" y="200" width="340" height="270" rx="20" fill="${bad?'#3a0a14':'#0a1c3a'}" stroke="${bad?'#ff4d4d':'#00e5ff'}" stroke-width="7"/>${T(x+24,255,38,bad?'#ff4d4d':'#00e5ff','BLOCK #'+n,'start')}${T(x+24,320,32,'#fff','Prev: '+p,'start')}${T(x+24,375,32,bad?'#ff4d4d':'#fff','Hash: '+h,'start')}${T(x+24,430,28,bad?'#ff4d4d':'#ffb020',bad&&n==2?'Data EDITED':'Data ok','start')}`);
+let s=B(50,1,'0000','9f3a',0,.2)+B(470,2,'9f3a','c71d',0,.8)+B(890,3,'c71d','4be8',0,1.4);
+s+=L(1.1,'M392 335H466','#fff',6,'marker-end="url(#ar)"')+L(1.7,'M812 335H886','#fff',6,'marker-end="url(#ar)"');
+s+=B(470,2,'9f3a','e0b2',1,4.6)+B(890,3,'c71d  ≠ e0b2','4be8',1,5.8);
+s+=L(5.5,'M812 335H886','#ff4d4d',8,'stroke-dasharray="14 12" marker-end="url(#ar)"').replace('stroke-dasharray:1;','');
+s+=A(6.6,`<rect x="420" y="540" width="440" height="70" rx="35" fill="#ff4d4d"/>${T(640,590,38,'#fff','✗ CHAIN BROKEN')}`);
+s+=A(.2,T(640,120,44,'#fff','Each block stores the previous hash'));
+v6.innerHTML=`<defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L10 5L0 10z" fill="#fff"/></marker></defs>`+s})();
+
+/* scene 7: recap */
+(()=>{const c=[['📋 HEADER','80 bytes','#00e5ff'],['💸 TRANSACTIONS','coinbase + users','#ffb020'],['🌳 MERKLE ROOT','one fingerprint','#00e5ff'],['⛏ NONCE + HASH','proof of work','#ffb020']];
+let s=A(.1,T(640,100,60,'#fff','BLOCK ='));
+c.forEach((q,i)=>{const x=60+(i%2)*600,y=150+Math.floor(i/2)*200;s+=A(.6+i*.5,`<rect x="${x}" y="${y}" width="560" height="170" rx="22" fill="#0a1c3a" stroke="${q[2]}" stroke-width="7"/>${T(x+280,y+80,46,q[2],q[0])}${T(x+280,y+135,34,'#fff',q[1])}`)});
+v7.innerHTML=s+A(3,`<rect x="360" y="570" width="560" height="80" rx="40" fill="#ffb020" class="pulse"/>${T(640,626,42,'#03121f','Linked by hashes = BLOCKCHAIN')}`)})();
+
+/* captions + player */
+const CAP=[['Anatomy of a Bitcoin block','बिटकॉइन ब्लॉक की बनावट'],['Every block = a small header + a body of transactions','हर ब्लॉक = छोटा हेडर + ट्रांज़ैक्शन की बॉडी'],['The 80-byte header has 6 fields. The nonce is the one miners change.','हेडर में 6 फ़ील्ड होते हैं, माइनर सिर्फ़ nonce बदलते हैं।'],['The body starts with the coinbase: the miner’s reward, then user payments.','बॉडी में पहला tx coinbase (इनाम), फिर यूज़र के पेमेंट।'],['Transactions are hashed in pairs until one Merkle root remains.','जोड़ियों में हैश होकर एक Merkle root बनता है।'],['Miners hash the header again and again until the hash is below the target.','माइनर हेडर को बार-बार हैश करते हैं, जब तक हैश टार्गेट से छोटा न आए।'],['Change one old block and every later link breaks.','पुराना ब्लॉक बदला तो आगे की पूरी चेन टूट जाती है।'],['Header + transactions + Merkle root + nonce = one block.','हेडर + ट्रांज़ैक्शन + Merkle root + nonce = एक ब्लॉक।']];
+const DUR=[5,7,8,8,8,9,10,7],S=[...document.querySelectorAll('.sc')],cap=document.getElementById('cap'),pg=document.getElementById('pg'),pp=document.getElementById('pp'),dots=document.getElementById('dots');
+let cur=0,tm,playing=true,hx;
+S.forEach((_,i)=>{const d=document.createElement('i');d.onclick=()=>show(i);dots.appendChild(d)});
+const hex=n=>Array.from({length:n},()=>'0123456789abcdef'[Math.random()*16|0]).join('');
+function mine(){clearInterval(hx);const nn=document.getElementById('nn'),ok=document.getElementById('ok');ok.setAttribute('opacity',0);const set=(h)=>[1,2,3,4].forEach(k=>document.getElementById('h'+k).textContent=h.slice((k-1)*16,k*16));let t0=Date.now();
+hx=setInterval(()=>{if(Date.now()-t0>4200){clearInterval(hx);nn.textContent='2083749125';set('0000a3f9c27d5b81e46f0d93a7c5b21e8f4d6a09b3c71e52d8f0a46b9e1c3d70');ok.setAttribute('opacity',1)}else{nn.textContent=Math.floor(Math.random()*4294967295);set(hex(64))}},70)}
+function show(i){cur=(i+S.length)%S.length;clearTimeout(tm);clearInterval(hx);
+S.forEach((s,k)=>s.classList.toggle('on',k===cur));dots.childNodes.forEach((d,k)=>d.classList.toggle('on',k===cur));
+cap.innerHTML=`<div id="fx"><div class="e"><span class="band gl">${CAP[cur][0]}</span></div><div class="h" lang="hi"><span class="band bl">${CAP[cur][1]}</span></div></div>`;
+pg.style.transition='none';pg.style.width=(cur/S.length*100)+'%';void pg.offsetWidth;
+if(cur===5)mine();
+if(playing){pg.style.transition=`width ${DUR[cur]}s linear`;pg.style.width=((cur+1)/S.length*100)+'%';tm=setTimeout(()=>cur<S.length-1?show(cur+1):toggle(false),DUR[cur]*1000)}}
+function toggle(v){playing=v===undefined?!playing:v;pp.textContent=playing?'❚❚':'▶';if(playing)show(cur===S.length-1&&false?0:cur);else{clearTimeout(tm);pg.style.transition='none'}}
+pv.onclick=()=>show(cur-1);nx.onclick=()=>show(cur+1);pp.onclick=()=>toggle();rp.onclick=()=>{playing=true;pp.textContent='❚❚';show(0)};
+addEventListener('keydown',e=>{if(e.key==='ArrowRight')show(cur+1);else if(e.key==='ArrowLeft')show(cur-1);else if(e.key===' '){e.preventDefault();toggle()}});
+let sx=0;document.addEventListener('touchstart',e=>sx=e.touches[0].clientX,{passive:true});document.addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-sx;if(Math.abs(d)>60)show(cur+(d<0?1:-1))},{passive:true});
+show(0);
+
+/* background: cubes + BTC coins */
+(()=>{const cv=document.getElementById('gl'),x=cv.getContext('2d');let W,H;
+function rs(){const d=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;cv.width=W*d;cv.height=H*d;x.setTransform(d,0,0,d,0,0)}
+rs();addEventListener('resize',rs);
+const V=[[-1,-1,-1],[1,-1,-1],[1,1,-1],[-1,1,-1],[-1,-1,1],[1,-1,1],[1,1,1],[-1,1,1]],E=[[0,1],[1,2],[2,3],[3,0],[4,5],[5,6],[6,7],[7,4],[0,4],[1,5],[2,6],[3,7]],R=(a,b)=>a+Math.random()*(b-a),K=['0,229,255','255,176,32'];
+const C=Array.from({length:8},(_,i)=>({x:R(0,1),y:R(0,1),z:R(.4,1),s:R(14,40),ax:R(0,6),ay:R(0,6),vx:R(-.012,.012),vy:R(-.012,.012),ph:R(0,6),col:K[i%2]}));
+const P=Array.from({length:16},()=>({x:R(0,1),y:R(0,1),v:R(.0004,.002)}));
+const B=Array.from({length:4},()=>({x:R(0,1),y:R(0,1),r:R(18,38),ph:R(0,6),sp:R(.0006,.0016)}));
+function draw(t){x.clearRect(0,0,W,H);
+P.forEach(p=>{p.y-=p.v;if(p.y<0)p.y=1;x.fillStyle='rgba(0,229,255,.22)';x.fillRect(p.x*W,p.y*H,2,2)});
+B.forEach(b=>{const cx=b.x*W+Math.sin(t/2500+b.ph)*34,cy=b.y*H+Math.cos(t/2000+b.ph)*40,f=Math.abs(Math.cos(t*b.sp+b.ph));x.save();x.shadowColor='#f7931a';x.shadowBlur=10;x.fillStyle='rgba(247,147,26,.1)';x.strokeStyle='rgba(247,147,26,.4)';x.lineWidth=3;x.beginPath();x.ellipse(cx,cy,b.r*(.2+.8*f),b.r,0,0,7);x.fill();x.stroke();x.restore();if(f>.45){x.save();x.translate(cx,cy);x.scale(f,1);x.fillStyle='rgba(255,200,110,.55)';x.font='900 '+b.r*1.2+'px Arial';x.textAlign='center';x.textBaseline='middle';x.fillText('₿',0,0);x.restore()}});
+C.forEach(c=>{c.ax+=c.vx;c.ay+=c.vy;const cx=c.x*W+Math.sin(t/1800+c.ph)*28,cy=c.y*H+Math.cos(t/2200+c.ph)*28,s=c.s*c.z;
+const q=V.map(([a,b,d])=>{const y1=b*Math.cos(c.ax)-d*Math.sin(c.ax),z1=b*Math.sin(c.ax)+d*Math.cos(c.ax),x2=a*Math.cos(c.ay)+z1*Math.sin(c.ay),z2=-a*Math.sin(c.ay)+z1*Math.cos(c.ay),k=1/(1+z2*.18);return[cx+x2*s*k,cy+y1*s*k]});
+x.strokeStyle='rgba('+c.col+','+(.1+.12*c.z)+')';x.lineWidth=1.5;x.beginPath();E.forEach(([a,b])=>{x.moveTo(q[a][0],q[a][1]);x.lineTo(q[b][0],q[b][1])});x.stroke()})}
+if(matchMedia('(prefers-reduced-motion: reduce)').matches)draw(0);else(function L(t){draw(t);requestAnimationFrame(L)})(0)})();
+</script>
+</body>
+</html>

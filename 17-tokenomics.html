@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5, user-scalable=yes">
+  <title>Tokenomics · iPad friendly · LARGE FONT</title>
+
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"
+      }
+    }
+  </script>
+
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      background: #030914;
+      color: white;
+      font-family: system-ui, 'Segoe UI', Arial, sans-serif;
+      overflow: hidden;
+      height: 100vh;
+      width: 100vw;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .slide {
+      width: 100vw;
+      height: 100vh;
+      padding: 1.5vh 2.8vw;
+      position: relative;
+      overflow: hidden;
+      background: radial-gradient(ellipse at 50% 45%, #10323e 0%, #0a1a28 48%, #030914 90%);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .grid-bg {
+      position: absolute;
+      inset: 0;
+      opacity: 0.12;
+      background-image:
+        linear-gradient(#00ffd0 1px, transparent 1px),
+        linear-gradient(90deg, #00ffd0 1px, transparent 1px);
+      background-size: 45px 45px;
+      transform: perspective(500px) rotateX(60deg) scale(2);
+      transform-origin: bottom;
+      pointer-events: none;
+    }
+
+    .content {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      gap: 0.8vh;
+    }
+
+    /* ---------- LARGE TYPOGRAPHY ---------- */
+    .tag {
+      color: #00ffd0;
+      font-size: clamp(0.9rem, 1.35vw, 1.2rem);
+      letter-spacing: 0.4vw;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      font-size: clamp(2.6rem, 5.8vw, 5rem);
+      line-height: 1.05;
+      margin: 0.2vh 0 0.3vh;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    h1 span { color: #00ffd0; font-weight: 300; }
+
+    .subtitle {
+      color: #b8d0e2;
+      font-size: clamp(1.1rem, 1.65vw, 1.4rem);
+      line-height: 1.5;
+      max-width: 90%;
+      margin-bottom: 0.2vh;
+    }
+
+    /* ---------- HERO: 3D chart + key info ---------- */
+    .hero {
+      display: grid;
+      grid-template-columns: 1fr 1.1fr;
+      gap: 1.6vw;
+      margin-top: 0.5vh;
+      flex: 1 1 auto;
+      min-height: 0;
+      align-items: stretch;
+    }
+
+    .scene-wrap {
+      position: relative;
+      border: 1px solid #1c5c65;
+      border-radius: 16px;
+      overflow: hidden;
+      background: radial-gradient(circle, #0a3a3a44, transparent 70%);
+      min-height: 120px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    #scene { flex: 1 1 auto; width: 100%; min-height: 0; }
+
+    .scene-label {
+      position: absolute;
+      top: 0.8vh;
+      left: 1vw;
+      color: #00ffd0;
+      font-size: clamp(0.7rem, 1vw, 0.95rem);
+      letter-spacing: 0.12vw;
+      z-index: 3;
+      font-weight: 600;
+      pointer-events: none;
+      text-shadow: 0 0 8px #030914;
+    }
+
+    .info-strip {
+      display: flex;
+      flex-direction: column;
+      gap: 0.7vh;
+      justify-content: center;
+    }
+
+    .info-item {
+      display: flex;
+      gap: 0.9vw;
+      align-items: flex-start;
+      background: rgba(8, 27, 44, 0.85);
+      border: 1px solid #1b5a5a;
+      border-radius: 12px;
+      padding: 1vh 1vw;
+      backdrop-filter: blur(2px);
+    }
+
+    .info-item .icon {
+      font-size: clamp(1.5rem, 2.3vw, 2.1rem);
+      line-height: 1;
+      flex-shrink: 0;
+      margin-top: 0.1vh;
+    }
+
+    .info-item h3 {
+      color: #00ffd0;
+      font-size: clamp(0.95rem, 1.35vw, 1.2rem);
+      font-weight: 800;
+      margin-bottom: 0.2vh;
+      letter-spacing: 0.03em;
+    }
+
+    .info-item p {
+      color: #b8d0e2;
+      font-size: clamp(0.85rem, 1.15vw, 1.05rem);
+      line-height: 1.45;
+    }
+
+    /* ---------- FIVE TOKENOMIC CARDS ---------- */
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 0.8vw;
+      margin-top: 0.6vh;
+      flex: 0 0 auto;
+    }
+
+    .card {
+      background: #081b2c;
+      border: 1px solid #1b5a5a;
+      border-radius: 14px;
+      padding: 1vh 0.8vw;
+      text-align: center;
+      transition: 0.2s;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 4px;
+      background: var(--accent, #00ffd0);
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      border-color: var(--accent, #00ffd0);
+      box-shadow: 0 0 18px color-mix(in srgb, var(--accent) 45%, transparent);
+    }
+
+    .card-icon {
+      font-size: clamp(1.8rem, 2.8vw, 2.5rem);
+      margin-bottom: 0.25vh;
+      line-height: 1;
+    }
+
+    .card h3 {
+      color: var(--accent, #00ffd0);
+      font-size: clamp(0.82rem, 1.1vw, 1rem);
+      margin-bottom: 0.25vh;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      line-height: 1.2;
+    }
+
+    .card p {
+      color: #b0c8da;
+      font-size: clamp(0.7rem, 0.92vw, 0.85rem);
+      line-height: 1.4;
+    }
+
+    /* ---------- BOTTOM FEATURES ---------- */
+    .bottom {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.9vw;
+      margin-top: 0.6vh;
+      flex: 0 0 auto;
+    }
+
+    .feature {
+      background: #081a2a;
+      border: 1px solid #174e54;
+      border-radius: 12px;
+      padding: 0.9vh 0.8vw;
+    }
+
+    .feature h3 {
+      color: #00ffd0;
+      font-size: clamp(0.85rem, 1.15vw, 1.05rem);
+      margin-bottom: 0.25vh;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+    }
+
+    .feature p {
+      color: #b0c8da;
+      font-size: clamp(0.72rem, 0.95vw, 0.88rem);
+      line-height: 1.45;
+    }
+
+    /* ---------- FOOTER ---------- */
+    .footer {
+      color: #5d7c85;
+      font-size: clamp(0.62rem, 0.85vw, 0.8rem);
+      letter-spacing: 0.2vw;
+      margin-top: 0.3vh;
+      text-align: right;
+      flex: 0 0 auto;
+    }
+
+    /* ---------- RESPONSIVE ---------- */
+    @media (max-width: 1050px) {
+      .cards { grid-template-columns: repeat(3, 1fr); gap: 1vw; }
+      .hero { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (max-width: 900px) {
+      .slide { padding: 1vh 1.8vw; }
+      .bottom { gap: 0.7vw; }
+    }
+
+    @media (max-height: 760px) {
+      .slide { padding: 0.9vh 2vw; }
+      h1 { font-size: clamp(1.9rem, 4.5vw, 3rem); }
+      .subtitle { font-size: 0.95rem; }
+      .scene-wrap { min-height: 85px; }
+      .info-item p { font-size: 0.8rem; }
+      .card p { font-size: 0.65rem; }
+      .feature p { font-size: 0.65rem; }
+    }
+
+    @media (max-width: 650px) {
+      .cards { grid-template-columns: repeat(2, 1fr); }
+      .bottom { grid-template-columns: repeat(2, 1fr); }
+      .hero { grid-template-columns: 1fr; }
+    }
+
+    .content, .slide, .cards, .bottom { overflow: hidden; }
+  </style>
+</head>
+
+<body>
+  <div class="slide">
+    <div class="grid-bg"></div>
+
+    <div class="content">
+      <!-- HEADER -->
+      <div>
+        <div class="tag">BLOCKCHAIN MASTERCLASS · 17</div>
+        <h1>TOKEN<span>OMICS</span></h1>
+        <p class="subtitle">
+          The economic design of a cryptocurrency — supply, distribution, incentives, and long-term value.
+        </p>
+      </div>
+
+      <!-- HERO: 3D pie chart + key concepts -->
+      <div class="hero">
+        <div class="scene-wrap">
+          <div class="scene-label">3D TOKEN DISTRIBUTION MODEL</div>
+          <div id="scene"></div>
+        </div>
+
+        <div class="info-strip">
+          <div class="info-item">
+            <span class="icon">📊</span>
+            <div>
+              <h3>WHAT IS TOKENOMICS?</h3>
+              <p>Tokenomics = Token + Economics. यह बताता है कि एक token कैसे create होता है, distribute होता है, और कैसे use होता है।</p>
+            </div>
+          </div>
+          <div class="info-item">
+            <span class="icon">🔥</span>
+            <div>
+              <h3>SUPPLY MECHANICS</h3>
+              <p>Max supply, circulating supply, और burn mechanisms token की scarcity और value को affect करते हैं।</p>
+            </div>
+          </div>
+          <div class="info-item">
+            <span class="icon">🎯</span>
+            <div>
+              <h3>WHY IT MATTERS</h3>
+              <p>Strong tokenomics long-term sustainability, investor trust, और healthy price discovery को support करते हैं।</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- FIVE TOKENOMIC CARDS -->
+      <div class="cards">
+        <div class="card" style="--accent:#ffb84a;">
+          <div class="card-icon">📦</div>
+          <h3>TOTAL SUPPLY</h3>
+          <p>कुल कितने tokens exist करेंगे — fixed या inflationary.</p>
+        </div>
+
+        <div class="card" style="--accent:#46ffe0;">
+          <div class="card-icon">🔄</div>
+          <h3>CIRCULATING SUPPLY</h3>
+          <p>Market में currently available tokens की संख्या।</p>
+        </div>
+
+        <div class="card" style="--accent:#ff7eb6;">
+          <div class="card-icon">🔥</div>
+          <h3>BURN MECHANISM</h3>
+          <p>Tokens को permanently destroy करके supply कम करना।</p>
+        </div>
+
+        <div class="card" style="--accent:#8a9bff;">
+          <div class="card-icon">🏦</div>
+          <h3>ALLOCATION</h3>
+          <p>Team, investors, community, और treasury के बीच distribution।</p>
+        </div>
+
+        <div class="card" style="--accent:#b48cff;">
+          <div class="card-icon">🎁</div>
+          <h3>INCENTIVES</h3>
+          <p>Staking, mining, और rewards से participation को encourage करना।</p>
+        </div>
+      </div>
+
+      <!-- BOTTOM FEATURES -->
+      <div class="bottom">
+        <div class="feature">
+          <h3>SCARCITY</h3>
+          <p>Limited supply demand के साथ मिलकर value को support करती है।</p>
+        </div>
+        <div class="feature">
+          <h3>DISTRIBUTION</h3>
+          <p>Fair allocation community trust और decentralization बनाता है।</p>
+        </div>
+        <div class="feature">
+          <h3>UTILITY</h3>
+          <p>Real use cases token की long-term demand create करते हैं।</p>
+        </div>
+        <div class="feature">
+          <h3>GOVERNANCE</h3>
+          <p>Token holders को protocol decisions में भाग लेने का अधिकार।</p>
+        </div>
+      </div>
+
+      <!-- FOOTER -->
+      <div class="footer">
+        LEARN CRYPTO ACADEMY · TOKEN ECONOMIC DESIGN
+      </div>
+    </div>
+  </div>
+
+  <script type="module">
+    import * as THREE from 'three';
+
+    const container = document.getElementById('scene');
+    if (!container) throw new Error('scene container missing');
+
+    const scene = new THREE.Scene();
+    scene.background = null;
+
+    const camera = new THREE.PerspectiveCamera(
+      45,
+      container.clientWidth / container.clientHeight,
+      0.1,
+      100
+    );
+    camera.position.set(0, 2.2, 6.5);
+    camera.lookAt(0, 0, 0);
+
+    const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+    renderer.setSize(container.clientWidth, container.clientHeight);
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.setClearColor(0x000000, 0);
+    container.appendChild(renderer.domElement);
+
+    // LIGHTS
+    scene.add(new THREE.AmbientLight(0xffffff, 1.9));
+    const keyLight = new THREE.PointLight(0x00ffd0, 70, 25, 2);
+    keyLight.position.set(3, 5, 5);
+    scene.add(keyLight);
+    const warmLight = new THREE.PointLight(0xffb84a, 40, 25, 2);
+    warmLight.position.set(-3, 3, 3);
+    scene.add(warmLight);
+
+    // ============================================================
+    // 3D PIE / DONUT CHART — token distribution
+    // ============================================================
+    const chartGroup = new THREE.Group();
+    chartGroup.rotation.x = -0.35;   // tilt toward viewer
+    scene.add(chartGroup);
+
+    const chartData = [
+      { value: 0.40, color: 0x46ffe0, offset: 0.00 },  // Community
+      { value: 0.22, color: 0xffb84a, offset: 0.00 },  // Team
+      { value: 0.18, color: 0xff7eb6, offset: 0.00 },  // Investors
+      { value: 0.12, color: 0x8a9bff, offset: 0.00 },  // Treasury
+      { value: 0.08, color: 0xb48cff, offset: 0.00 }   // Liquidity
+    ];
+
+    const radius = 1.7;
+    const innerRadius = 0.72;
+    const depth = 0.38;
+    const total = chartData.reduce((s, d) => s + d.value, 0);
+    let startAngle = 0;
+
+    const pieMeshes = [];
+
+    chartData.forEach((slice, i) => {
+      const angle = (slice.value / total) * Math.PI * 2;
+      const endAngle = startAngle + angle;
+
+      const shape = new THREE.Shape();
+      shape.moveTo(0, 0);
+      shape.absarc(0, 0, radius, startAngle, endAngle, false);
+      shape.lineTo(
+        Math.cos(endAngle) * innerRadius,
+        Math.sin(endAngle) * innerRadius
+      );
+      shape.absarc(0, 0, innerRadius, endAngle, startAngle, true);
+      shape.lineTo(0, 0);
+
+      const extrudeSettings = {
+        depth: depth,
+        bevelEnabled: true,
+        bevelThickness: 0.04,
+        bevelSize: 0.04,
+        bevelSegments: 4,
+        curveSegments: 48
+      };
+
+      const geometry = new THREE.ExtrudeGeometry(shape, extrudeSettings);
+      geometry.translate(0, 0, -depth / 2);
+
+      const material = new THREE.MeshStandardMaterial({
+        color: slice.color,
+        emissive: slice.color,
+        emissiveIntensity: 0.35,
+        metalness: 0.55,
+        roughness: 0.32
+      });
+
+      const mesh = new THREE.Mesh(geometry, material);
+      chartGroup.add(mesh);
+      pieMeshes.push(mesh);
+
+      // edge highlight
+      const edge = new THREE.LineSegments(
+        new THREE.EdgesGeometry(geometry),
+        new THREE.LineBasicMaterial({
+          color: slice.color,
+          transparent: true,
+          opacity: 0.6
+        })
+      );
+      chartGroup.add(edge);
+
+      startAngle = endAngle;
+    });
+
+    // centre glowing core of the donut
+    const coreDisc = new THREE.Mesh(
+      new THREE.CylinderGeometry(innerRadius, innerRadius, depth * 1.05, 60),
+      new THREE.MeshBasicMaterial({
+        color: 0x031018,
+        transparent: true,
+        opacity: 0.85
+      })
+    );
+    coreDisc.rotation.x = Math.PI / 2;
+    chartGroup.add(coreDisc);
+
+    const coreRing = new THREE.Mesh(
+      new THREE.TorusGeometry(innerRadius, 0.03, 10, 60),
+      new THREE.MeshBasicMaterial({ color: 0x00ffd0 })
+    );
+    chartGroup.add(coreRing);
+
+    // orbit ring around chart
+    const orbitRing = new THREE.Mesh(
+      new THREE.TorusGeometry(2.35, 0.015, 8, 120),
+      new THREE.MeshBasicMaterial({
+        color: 0x00ffd0,
+        transparent: true,
+        opacity: 0.4
+      })
+    );
+    orbitRing.rotation.x = Math.PI / 2;
+    scene.add(orbitRing);
+
+    // floating tokens around chart
+    const floatingTokens = [];
+    for (let i = 0; i < 5; i++) {
+      const t = new THREE.Mesh(
+        new THREE.OctahedronGeometry(0.11, 0),
+        new THREE.MeshStandardMaterial({
+          color: chartData[i].color,
+          emissive: chartData[i].color,
+          emissiveIntensity: 0.7,
+          metalness: 0.6,
+          roughness: 0.25
+        })
+      );
+      const a = (i / 5) * Math.PI * 2;
+      t.position.set(Math.cos(a) * 2.35, 0.3, Math.sin(a) * 2.35);
+      scene.add(t);
+      floatingTokens.push({ mesh: t, angle: a });
+    }
+
+    // particles
+    const positions = [];
+    for (let i = 0; i < 350; i++) {
+      positions.push(
+        (Math.random() - 0.5) * 12,
+        (Math.random() - 0.5) * 6,
+        (Math.random() - 0.5) * 6
+      );
+    }
+    const particleGeo = new THREE.BufferGeometry();
+    particleGeo.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
+    const particles = new THREE.Points(
+      particleGeo,
+      new THREE.PointsMaterial({
+        color: 0x9ffff0,
+        size: 0.03,
+        transparent: true,
+        opacity: 0.75
+      })
+    );
+    scene.add(particles);
+
+    // ---- animation ----
+    function animate() {
+      requestAnimationFrame(animate);
+      const t = performance.now() * 0.001;
+
+      // slow chart rotation
+      chartGroup.rotation.z += 0.0035;
+
+      // gentle bob on slices
+      pieMeshes.forEach((m, i) => {
+        m.position.y = Math.sin(t * 1.2 + i * 0.7) * 0.03;
+      });
+
+      // floating tokens orbit + spin
+      floatingTokens.forEach((item, i) => {
+        const a = item.angle + t * 0.5;
+        item.mesh.position.x = Math.cos(a) * 2.35;
+        item.mesh.position.z = Math.sin(a) * 2.35;
+        item.mesh.position.y = 0.3 + Math.sin(t * 1.8 + i) * 0.18;
+        item.mesh.rotation.x += 0.02;
+        item.mesh.rotation.y += 0.03;
+      });
+
+      orbitRing.rotation.z += 0.002;
+
+      particles.rotation.y += 0.0004;
+
+      renderer.render(scene, camera);
+    }
+    animate();
+
+    // ---- resize ----
+    function resizeScene() {
+      const w = container.clientWidth;
+      const h = container.clientHeight;
+      if (w === 0 || h === 0) return;
+      camera.aspect = w / h;
+      camera.updateProjectionMatrix();
+      renderer.setSize(w, h);
+    }
+
+    window.addEventListener('resize', resizeScene);
+    window.addEventListener('load', resizeScene);
+    setTimeout(resizeScene, 150);
+
+    if (window.ResizeObserver) {
+      const ro = new ResizeObserver(() => resizeScene());
+      ro.observe(container);
+    }
+  </script>
+
+<script type="module" src="./17-tokenomics.js"></script>
+</body>
+</html>

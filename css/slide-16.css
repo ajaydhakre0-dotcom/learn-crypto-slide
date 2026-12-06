@@ -1,0 +1,205 @@
+﻿/* LEARN CRYPTO ACADEMY
+   PERSONAL CSS - SLIDE 16
+*/
+
+:root {
+  --accent: #ff6b91;
+  --bg: #030914;
+  --text: #f4f9ff;
+  --muted: #9bb4ca;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  width: 100%;
+  min-height: 100%;
+}
+
+body {
+  min-height: 100vh;
+  overflow: hidden;
+  color: var(--text);
+  font-family: "Segoe UI", Arial, sans-serif;
+  background:
+    radial-gradient(ellipse at 50% 40%, var(--accent)22, transparent 48%),
+    linear-gradient(135deg, #020711, #071629 60%, #020711);
+}
+
+/* Animated background grid */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(#168db522 1px, transparent 1px),
+    linear-gradient(90deg, #168db522 1px, transparent 1px);
+  background-size: 55px 55px;
+  animation: gridMove 25s linear infinite;
+}
+
+@keyframes gridMove {
+  to { background-position: 55px 55px; }
+}
+
+/* Main slide */
+.slide {
+  position: relative;
+  z-index: 1;
+  min-height: 100vh;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 7vw;
+}
+
+/* Academy branding */
+.slide::before {
+  content: "LEARN CRYPTO ACADEMY";
+  position: absolute;
+  top: 30px;
+  left: 35px;
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 4px;
+}
+
+/* Decorative 3D orbit */
+.slide::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  width: min(45vw, 550px);
+  aspect-ratio: 1;
+  border: 1px solid var(--accent);
+  border-radius: 50%;
+  opacity: .22;
+  box-shadow: 0 0 70px var(--accent);
+  animation: orbit 8s ease-in-out infinite;
+}
+
+@keyframes orbit {
+  50% {
+    transform: scale(1.1) rotate(20deg);
+    opacity: .55;
+  }
+}
+
+/* Headings */
+.slide h1 {
+  max-width: 1200px;
+  color: #fff;
+  font-size: clamp(36px, 6vw, 84px);
+  line-height: 1.12;
+  letter-spacing: -2px;
+  text-shadow: 0 0 30px var(--accent);
+  animation: reveal 1s ease both;
+}
+
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: translateY(35px);
+    filter: blur(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+
+.slide p {
+  max-width: 850px;
+  margin-top: 25px;
+  color: var(--muted);
+  font-size: clamp(14px, 1.5vw, 20px);
+  line-height: 1.7;
+}
+
+/* Graphics panel */
+.panel {
+  padding: 25px;
+  border: 1px solid var(--accent);
+  border-radius: 15px;
+  background: linear-gradient(145deg, #0c2942, #061321);
+  box-shadow: 0 15px 40px #0008, 0 0 25px var(--accent);
+  transition: transform .3s ease;
+}
+
+.panel:hover {
+  transform: translateY(-6px);
+}
+
+/* 3D cube */
+.cube {
+  width: 90px;
+  height: 90px;
+  border: 2px solid var(--accent);
+  background: #0b2944;
+  box-shadow: 0 0 30px var(--accent);
+  transform: rotate(45deg);
+  animation: cubeRotate 8s linear infinite;
+}
+
+@keyframes cubeRotate {
+  to { transform: rotate(405deg); }
+}
+
+/* Buttons */
+button, .btn {
+  padding: 12px 22px;
+  border: 1px solid var(--accent);
+  border-radius: 30px;
+  color: white;
+  background: #08243c;
+  cursor: pointer;
+}
+
+button:hover, .btn:hover {
+  background: #10517b;
+  box-shadow: 0 0 25px var(--accent);
+}
+
+/* Footer */
+.footer {
+  position: absolute;
+  bottom: 22px;
+  color: var(--muted);
+  font-size: 11px;
+  letter-spacing: 3px;
+}
+
+/* Responsive */
+@media(max-width: 900px) {
+  .slide { padding: 6vw; }
+  .slide h1 { font-size: clamp(34px, 7vw, 65px); }
+}
+
+@media(max-width: 600px) {
+  body { overflow: auto; }
+  .slide { min-height: 100svh; padding: 70px 22px; }
+  .slide::before {
+    top: 18px;
+    left: 18px;
+    font-size: 9px;
+    letter-spacing: 2px;
+  }
+  .slide h1 { font-size: clamp(32px, 9vw, 48px); }
+  .slide::after { width: 85vw; }
+}
+
+@media(prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+  }
+}

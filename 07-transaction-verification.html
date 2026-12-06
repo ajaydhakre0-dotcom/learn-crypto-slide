@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5, user-scalable=yes">
+<title>Transaction Verification · Blockchain Masterclass</title>
+
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"
+  }
+}
+</script>
+
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html, body {
+  width: 100%;
+  height: 100%;
+  background: #030914;
+  color: white;
+  font-family: system-ui, 'Segoe UI', Arial, sans-serif;
+  overflow: hidden;
+}
+
+/* === iPad-first single screen layout === */
+.slide {
+  width: 100vw;
+  height: 100vh;
+  max-height: 100vh;
+  padding: 1.8vh 3.5vw;
+  position: relative;
+  overflow: hidden;
+  background: radial-gradient(ellipse at 75% 45%, #103450 0%, #071522 40%, #030914 80%);
+  display: flex;
+  flex-direction: column;
+}
+
+.grid {
+  position: absolute;
+  inset: 0;
+  opacity: .16;
+  background-image:
+    linear-gradient(#00baff 1px, transparent 1px),
+    linear-gradient(90deg, #00baff 1px, transparent 1px);
+  background-size: 45px 45px;
+  transform: perspective(500px) rotateX(60deg) scale(2);
+  transform-origin: bottom;
+  pointer-events: none;
+}
+
+.content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+}
+
+/* === EXTRA LARGE HEADER === */
+.tag {
+  color: #00e5ff;
+  letter-spacing: 0.28em;
+  font-size: clamp(1.1rem, 1.5vw, 1.4rem);
+  font-weight: 700;
+  flex-shrink: 0;
+  text-transform: uppercase;
+}
+
+h1 {
+  font-size: clamp(3rem, 6vw, 6rem);
+  margin: 0.5vh 0 0.3vh;
+  font-weight: 900;
+  letter-spacing: -0.03em;
+  line-height: 1.02;
+  flex-shrink: 0;
+}
+
+h1 span { color: #00e5ff; }
+
+.subtitle {
+  color: #b8d0e2;
+  font-size: clamp(1.3rem, 1.9vw, 1.65rem);
+  line-height: 1.45;
+  flex-shrink: 0;
+  font-weight: 400;
+}
+
+.main {
+  display: grid;
+  grid-template-columns: 1.3fr 0.9fr;
+  gap: 1.4vw;
+  margin-top: 1.2vh;
+  flex: 1;
+  min-height: 0;
+}
+
+.scene-panel {
+  height: 100%;
+  min-height: 0;
+  position: relative;
+  border: 2px solid #164b67;
+  border-radius: 16px;
+  background: rgba(3, 15, 29, 0.65);
+  overflow: hidden;
+}
+
+#scene { width: 100%; height: 100%; }
+
+.scene-label {
+  position: absolute;
+  top: 1.2vh;
+  left: 1.2vw;
+  color: #00e5ff;
+  font-size: clamp(0.9rem, 1.2vw, 1.1rem);
+  letter-spacing: 0.15em;
+  z-index: 2;
+  font-weight: 700;
+}
+
+.status {
+  position: absolute;
+  bottom: 1.2vh;
+  left: 1.2vw;
+  right: 1.2vw;
+  color: #a8cfdf;
+  font-size: clamp(1rem, 1.3vw, 1.2rem);
+  background: #061522e0;
+  padding: 1vh 1.2vw;
+  border: 2px solid #16445b;
+  border-radius: 10px;
+  z-index: 2;
+  line-height: 1.4;
+  font-weight: 500;
+}
+
+.side {
+  display: flex;
+  flex-direction: column;
+  gap: 1vh;
+  min-height: 0;
+}
+
+.panel {
+  background: rgba(7, 25, 42, 0.92);
+  border: 2px solid #16445e;
+  border-radius: 14px;
+  padding: 1.2vh 1.1vw;
+  flex-shrink: 0;
+}
+
+.panel h2 {
+  color: #00e5ff;
+  font-size: clamp(1.15rem, 1.5vw, 1.4rem);
+  margin-bottom: 0.9vh;
+  letter-spacing: 0.03em;
+  font-weight: 800;
+}
+
+.transaction {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.8vw;
+  align-items: center;
+  margin-bottom: 0.8vh;
+}
+
+.person {
+  background: #0b2940;
+  border: 2px solid #1b536e;
+  border-radius: 12px;
+  padding: 0.9vh 0.8vw;
+  flex: 1;
+  text-align: center;
+}
+
+.person strong {
+  display: block;
+  font-size: clamp(1.1rem, 1.4vw, 1.3rem);
+  font-weight: 800;
+}
+
+.person small {
+  display: block;
+  color: #9ac0d5;
+  font-size: clamp(0.9rem, 1.1vw, 1rem);
+  margin-top: 0.3vh;
+}
+
+.arrow {
+  color: #00e5ff;
+  font-size: clamp(1.6rem, 2.1vw, 2.2rem);
+}
+
+.amount {
+  color: #54ffd0;
+  font-size: clamp(2rem, 2.8vw, 2.8rem);
+  font-weight: 900;
+  text-align: center;
+  margin: 0.6vh 0;
+  text-shadow: 0 0 24px rgba(84, 255, 208, 0.4);
+}
+
+.tx-caption {
+  text-align: center;
+  color: #9abdd0;
+  font-size: clamp(0.9rem, 1.1vw, 1rem);
+  font-weight: 500;
+}
+
+.step {
+  display: flex;
+  align-items: center;
+  gap: 0.8vw;
+  padding: 0.9vh 0.9vw;
+  border-radius: 10px;
+  margin-top: 0.6vh;
+  background: #091a2a;
+  border: 2px solid #17364a;
+  color: #a8c4d6;
+  font-size: clamp(1rem, 1.3vw, 1.2rem);
+  transition: .3s;
+  line-height: 1.3;
+  font-weight: 500;
+}
+
+.number {
+  width: clamp(30px, 2.6vw, 40px);
+  height: clamp(30px, 2.6vw, 40px);
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: #14354b;
+  color: #00dfff;
+  font-weight: 800;
+  flex-shrink: 0;
+  font-size: clamp(1rem, 1.3vw, 1.15rem);
+}
+
+.step.active {
+  border-color: #00e5ff;
+  background: #0b3042;
+  color: white;
+  box-shadow: 0 0 18px #00cfff33;
+}
+
+.step.done {
+  border-color: #00dba5;
+  color: #73ffd8;
+}
+
+.step.done .number {
+  background: #00c991;
+  color: #001c18;
+}
+
+.controls {
+  display: flex;
+  gap: 1vw;
+  margin-top: 1vh;
+  flex-shrink: 0;
+}
+
+button {
+  border: 0;
+  padding: 1vh 1.4vw;
+  border-radius: 10px;
+  background: #00d9f5;
+  color: #00121c;
+  font-weight: 800;
+  cursor: pointer;
+  font-size: clamp(1rem, 1.3vw, 1.2rem);
+  letter-spacing: 0.03em;
+  transition: .25s;
+  box-shadow: 0 0 16px rgba(0, 217, 245, 0.35);
+}
+
+button:hover { background: #9af5ff; transform: scale(1.02); }
+
+button.secondary {
+  background: #15354a;
+  color: #c7e7f4;
+  border: 2px solid #28617b;
+  box-shadow: none;
+}
+
+.bottom {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1vw;
+  margin-top: 1.2vh;
+  flex-shrink: 0;
+}
+
+.feature {
+  padding: 1vh 1vw;
+  background: #081a2a;
+  border: 2px solid #173e54;
+  border-radius: 12px;
+}
+
+.feature h3 {
+  color: #00e5ff;
+  font-size: clamp(1rem, 1.25vw, 1.15rem);
+  margin-bottom: 0.4vh;
+  letter-spacing: 0.03em;
+  font-weight: 800;
+}
+
+.feature p {
+  color: #b0c8da;
+  font-size: clamp(0.9rem, 1.1vw, 1rem);
+  line-height: 1.45;
+}
+
+.footer {
+  color: #6b8ba3;
+  font-size: clamp(0.85rem, 1.05vw, 1rem);
+  letter-spacing: 0.18em;
+  margin-top: 0.8vh;
+  flex-shrink: 0;
+  text-align: right;
+  font-weight: 600;
+}
+
+/* === iPad portrait (≤ 900px) === */
+@media (max-width: 900px) {
+  html, body { overflow: auto; }
+  .slide {
+    height: auto;
+    min-height: 100vh;
+    max-height: none;
+    overflow: auto;
+    padding: 20px 4vw 40px;
+  }
+  .main { grid-template-columns: 1fr; gap: 18px; flex: none; }
+  .scene-panel { height: 320px; min-height: 320px; }
+  .bottom { grid-template-columns: 1fr 1fr; gap: 12px; }
+  h1 { font-size: clamp(2.4rem, 8vw, 4rem); }
+  .subtitle { font-size: 1.15rem; }
+  .panel h2 { font-size: 1.15rem; }
+  .person strong { font-size: 1.15rem; }
+  .person small { font-size: 0.95rem; }
+  .amount { font-size: 2.2rem; }
+  .step { font-size: 1rem; padding: 0.8vh 0.8vw; }
+  .number { width: 30px; height: 30px; font-size: 1rem; }
+  button { font-size: 1.1rem; padding: 1vh 1.4vw; }
+  .scene-label { font-size: 1rem; }
+  .status { font-size: 1rem; }
+  .feature h3 { font-size: 1.05rem; }
+  .feature p { font-size: 0.95rem; }
+  .footer { font-size: 0.9rem; margin-top: 20px; }
+}
+
+/* === iPad landscape height-constrained === */
+@media (max-height: 760px) and (min-width: 901px) {
+  h1 { font-size: clamp(2.4rem, 4.4vw, 4rem); }
+  .subtitle { font-size: 1.1rem; }
+  .panel h2 { font-size: 1.05rem; }
+  .person strong { font-size: 1rem; }
+  .person small { font-size: 0.85rem; }
+  .amount { font-size: 1.8rem; }
+  .step { font-size: 0.9rem; padding: 0.6vh 0.7vw; }
+  .number { width: 26px; height: 26px; font-size: 0.9rem; }
+  .feature h3 { font-size: 0.9rem; }
+  .feature p { font-size: 0.8rem; }
+  .scene-label { font-size: 0.85rem; }
+  .status { font-size: 0.85rem; }
+}
+
+/* === Small phones === */
+@media (max-width: 500px) {
+  .slide { padding: 15px 4vw 30px; }
+  h1 { font-size: clamp(2rem, 9vw, 2.8rem); }
+  .subtitle { font-size: 1rem; }
+  .scene-panel { height: 260px; min-height: 260px; }
+  .panel { padding: 12px; }
+  .panel h2 { font-size: 1.05rem; }
+  .person { padding: 8px; }
+  .person strong { font-size: 1rem; }
+  .person small { font-size: 0.85rem; }
+  .amount { font-size: 1.8rem; }
+  .step { font-size: 0.9rem; padding: 6px; gap: 6px; }
+  .number { width: 26px; height: 26px; font-size: 0.9rem; }
+  button { font-size: 1rem; padding: 8px 12px; }
+  .scene-label { font-size: 0.85rem; top: 10px; left: 10px; }
+  .status { font-size: 0.85rem; padding: 8px 10px; }
+  .bottom { grid-template-columns: 1fr; gap: 10px; }
+  .feature h3 { font-size: 1rem; }
+  .feature p { font-size: 0.9rem; }
+  .footer { font-size: 0.85rem; }
+}
+</style>
+</head>
+
+<body>
+<div class="slide">
+<div class="grid"></div>
+
+<div class="content">
+
+<div class="tag">BLOCKCHAIN MASTERCLASS · 07</div>
+
+<h1>TRANSACTION <span>VERIFICATION</span></h1>
+
+<p class="subtitle">
+How does Blockchain verify a transaction before adding it to a block?
+</p>
+
+<div class="main">
+
+<div style="display:flex;flex-direction:column;min-height:0;">
+<div class="scene-panel">
+<div class="scene-label">LIVE 3D NETWORK SIMULATION</div>
+<div id="scene"></div>
+<div class="status" id="status">
+Waiting for transaction... Click START VERIFICATION.
+</div>
+</div>
+
+<div class="controls">
+<button id="start">▶ START VERIFICATION</button>
+<button class="secondary" id="reset">↻ RESET</button>
+</div>
+</div>
+
+<div class="side">
+
+<div class="panel">
+<h2>TRANSACTION DETAILS</h2>
+
+<div class="transaction">
+<div class="person">
+<strong>RAHUL</strong>
+<small>Sender Wallet</small>
+</div>
+<div class="arrow">➜</div>
+<div class="person">
+<strong>PRIYA</strong>
+<small>Receiver Wallet</small>
+</div>
+</div>
+
+<div class="amount">1.00 ETH</div>
+
+<div class="tx-caption">Example Transaction · Ethereum</div>
+</div>
+
+<div class="panel">
+<h2>VERIFICATION PROCESS</h2>
+
+<div class="step" id="s1">
+<div class="number">1</div>
+Transaction Initiated
+</div>
+
+<div class="step" id="s2">
+<div class="number">2</div>
+Network Broadcast
+</div>
+
+<div class="step" id="s3">
+<div class="number">3</div>
+Digital Signature Check
+</div>
+
+<div class="step" id="s4">
+<div class="number">4</div>
+Balance &amp; Rules Check
+</div>
+
+<div class="step" id="s5">
+<div class="number">5</div>
+Block Confirmation
+</div>
+</div>
+
+</div>
+</div>
+
+<div class="bottom">
+<div class="feature">
+<h3>01 · DIGITAL SIGNATURE</h3>
+<p>Sender proves authorization using cryptographic keys.</p>
+</div>
+
+<div class="feature">
+<h3>02 · VALIDATION</h3>
+<p>Nodes check transaction format, balance and protocol rules.</p>
+</div>
+
+<div class="feature">
+<h3>03 · CONSENSUS</h3>
+<p>Network follows its consensus mechanism to accept blocks.</p>
+</div>
+
+<div class="feature">
+<h3>04 · CONFIRMATION</h3>
+<p>Transaction gets included in a block and gains confirmation.</p>
+</div>
+</div>
+
+<div class="footer">
+LEARN CRYPTO ACADEMY · UNDERSTAND BLOCKCHAIN
+</div>
+</div>
+</div>
+
+<script type="module">
+import * as THREE from 'three';
+
+const container = document.getElementById('scene');
+
+const scene = new THREE.Scene();
+
+const camera = new THREE.PerspectiveCamera(
+  45,
+  container.clientWidth / container.clientHeight,
+  0.1, 100
+);
+
+camera.position.set(0, 0, 10);
+
+const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+renderer.setSize(container.clientWidth, container.clientHeight);
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+renderer.setClearColor(0x000000, 0);
+container.appendChild(renderer.domElement);
+
+scene.add(new THREE.AmbientLight(0x9bdfff, 1.5));
+
+const light = new THREE.PointLight(0x00dfff, 35);
+light.position.set(2, 4, 5);
+scene.add(light);
+
+const nodes = [];
+const nodePositions = [
+  [-3, 0, 0],
+  [-1.5, 1.6, 0],
+  [-1.5, -1.6, 0],
+  [0, 0, 0],
+  [1.5, 1.6, 0],
+  [1.5, -1.6, 0],
+  [3, 0, 0]
+];
+
+const nodeMaterial = new THREE.MeshStandardMaterial({
+  color: 0x075276,
+  emissive: 0x007da5,
+  emissiveIntensity: 1.4,
+  metalness: 0.5,
+  roughness: 0.3
+});
+
+nodePositions.forEach((position) => {
+  const mesh = new THREE.Mesh(
+    new THREE.IcosahedronGeometry(0.37, 2),
+    nodeMaterial.clone()
+  );
+  mesh.position.set(...position);
+  scene.add(mesh);
+  nodes.push(mesh);
+
+  const ring = new THREE.Mesh(
+    new THREE.TorusGeometry(0.55, 0.012, 8, 60),
+    new THREE.MeshBasicMaterial({ color: 0x008dbb })
+  );
+  ring.position.copy(mesh.position);
+  scene.add(ring);
+});
+
+// Network connections
+const connections = [
+  [0, 1], [0, 2], [1, 3], [2, 3],
+  [3, 4], [3, 5], [4, 6], [5, 6], [1, 4], [2, 5]
+];
+
+connections.forEach(([a, b]) => {
+  const points = [
+    new THREE.Vector3(...nodePositions[a]),
+    new THREE.Vector3(...nodePositions[b])
+  ];
+  const line = new THREE.Line(
+    new THREE.BufferGeometry().setFromPoints(points),
+    new THREE.LineBasicMaterial({
+      color: 0x08749b,
+      transparent: true,
+      opacity: 0.55
+    })
+  );
+  scene.add(line);
+});
+
+// Transaction packet
+const packet = new THREE.Mesh(
+  new THREE.SphereGeometry(0.12, 24, 24),
+  new THREE.MeshBasicMaterial({ color: 0x00ffcc })
+);
+packet.visible = false;
+scene.add(packet);
+
+const packetGlow = new THREE.PointLight(0x00ffbb, 3);
+scene.add(packetGlow);
+
+// Central verification ring
+const core = new THREE.Mesh(
+  new THREE.TorusGeometry(0.5, 0.035, 12, 80),
+  new THREE.MeshBasicMaterial({ color: 0x00dfff })
+);
+core.position.set(0, 0, 0.2);
+scene.add(core);
+
+let active = false;
+let phase = 0;
+let progress = 0;
+let packetFrom = 0;
+let packetTo = 1;
+
+const status = document.getElementById('status');
+
+const messages = [
+  'Step 1: Rahul signs and submits the transaction.',
+  'Step 2: Transaction is broadcast to network nodes.',
+  'Step 3: Nodes verify the digital signature.',
+  'Step 4: Nodes check balance and protocol rules.',
+  'Step 5: A valid transaction is included in a confirmed block.'
+];
+
+const stepIds = ['s1', 's2', 's3', 's4', 's5'];
+
+function setPhase(value) {
+  phase = value;
+  stepIds.forEach((id, index) => {
+    const el = document.getElementById(id);
+    el.classList.remove('active', 'done');
+    if (index < value) el.classList.add('done');
+    if (index === value) el.classList.add('active');
+  });
+  status.textContent = messages[value];
+}
+
+function reset() {
+  active = false;
+  phase = 0;
+  progress = 0;
+  packetFrom = 0;
+  packetTo = 1;
+  packet.visible = false;
+
+  stepIds.forEach(id => {
+    document.getElementById(id).classList.remove('active', 'done');
+  });
+  status.textContent = 'Waiting for transaction... Click START VERIFICATION.';
+}
+
+function start() {
+  if (active) return;
+  reset();
+  active = true;
+  packet.visible = true;
+  setPhase(0);
+}
+
+document.getElementById('start').addEventListener('click', start);
+document.getElementById('reset').addEventListener('click', reset);
+
+const clock = new THREE.Clock();
+
+function animate() {
+  requestAnimationFrame(animate);
+  const time = clock.getElapsedTime();
+
+  nodes.forEach((node, i) => {
+    node.rotation.x += 0.003;
+    node.rotation.y += 0.005;
+    node.position.y = nodePositions[i][1] + Math.sin(time * 1.5 + i) * 0.035;
+  });
+
+  core.rotation.z += 0.006;
+
+  if (active) {
+    progress += 0.012;
+    if (progress >= 1) {
+      progress = 0;
+      if (phase < 4) {
+        setPhase(phase + 1);
+        packetFrom = phase;
+        packetTo = (phase + 1) % nodes.length;
+      } else {
+        active = false;
+        packet.visible = false;
+        stepIds.forEach(id => {
+          document.getElementById(id).classList.remove('active');
+          document.getElementById(id).classList.add('done');
+        });
+        status.textContent = '✓ Transaction included in a block. Confirmation achieved in this demo.';
+      }
+    }
+
+    const startPos = new THREE.Vector3(...nodePositions[packetFrom]);
+    const endPos = new THREE.Vector3(...nodePositions[packetTo]);
+    packet.position.lerpVectors(startPos, endPos, progress);
+    packet.position.z = 0.25;
+    packetGlow.position.copy(packet.position);
+  }
+
+  renderer.render(scene, camera);
+}
+animate();
+
+// Resize handling
+function resizeScene() {
+  const w = container.clientWidth;
+  const h = container.clientHeight;
+  if (w === 0 || h === 0) return;
+  camera.aspect = w / h;
+  camera.updateProjectionMatrix();
+  renderer.setSize(w, h);
+}
+
+window.addEventListener('resize', resizeScene);
+window.addEventListener('orientationchange', () => setTimeout(resizeScene, 300));
+window.addEventListener('load', resizeScene);
+setTimeout(resizeScene, 150);
+
+if (window.ResizeObserver) {
+  const ro = new ResizeObserver(() => resizeScene());
+  ro.observe(container);
+}
+</script>
+
+<script type="module" src="./07-transaction-verification.js"></script>
+</body>
+</html>

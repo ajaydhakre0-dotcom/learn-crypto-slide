@@ -1,0 +1,846 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Physical Gold - Liquidity & Trading</title>
+
+<!-- Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@500;700;900&family=Bebas+Neue&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;box-sizing:border-box}
+body{
+  background:#030509;
+  color:white;
+  font-family:'Noto Sans Devanagari', Arial, Helvetica, sans-serif;
+  overflow:hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+#scene{position:fixed;inset:0}
+canvas{display:block}
+
+/* Overlay ONLY on right side to protect 3D chart, ZERO overlay on text side */
+.overlay{
+ position:absolute;inset:0;z-index:2;
+ pointer-events:none;
+ background:linear-gradient(90deg,transparent 0%,transparent 45%,rgba(3,5,10,.5) 65%,rgba(3,5,10,.8) 100%);
+}
+
+.top{
+ position:absolute;top:6%;left:7%;
+ color:#5fcf9a;font-size:12px;letter-spacing:5px;
+ font-family:Arial, Helvetica, sans-serif;
+ z-index:3;
+ font-weight:bold;
+}
+
+.content{
+ position:absolute;top:20%;left:7%;width:55%;
+ z-index:4; /* Above overlay */
+}
+
+.tag{
+ color:#33ff99;font-size:13px;
+ letter-spacing:4px;font-weight:bold;
+ margin-bottom:18px;
+ font-family:Arial, Helvetica, sans-serif;
+ opacity:0;
+ animation:show 0.6s 0.3s forwards; /* Fast reveal */
+}
+
+h1{
+ font-family:'Bebas Neue', Arial, sans-serif;
+ font-size:clamp(46px,6.4vw,90px);
+ line-height:.92;font-weight:400;
+ text-transform:uppercase;
+ letter-spacing:2px;
+ color:#ffffff;
+ opacity:0;animation:show 0.8s 0.5s forwards;
+ text-shadow: 0 4px 20px rgba(0,0,0,1); /* Strong separation */
+}
+
+h1 span{color:#33ff99;display:block;
+ text-shadow:0 0 30px rgba(51,255,153,.6), 0 4px 20px rgba(0,0,0,1);}
+
+/* High Contrast Hindi Text with solid backdrop pill */
+.desc{
+ margin-top:22px;
+ color:#ffffff;
+ font-size:clamp(16px,1.6vw,20px);
+ line-height:1.8;
+ max-width:540px;
+ font-weight:500; 
+ background: rgba(5, 10, 15, 0.7); /* Solid background pill */
+ padding: 16px 20px;
+ border-radius: 8px;
+ border-left: 3px solid #33ff99;
+ backdrop-filter: blur(6px);
+ opacity:0;
+ animation:show 0.8s 1s forwards;
+}
+
+.warning{
+ margin-top:24px;
+ padding:16px 20px;
+ border-left:4px solid #33ff99;
+ background:#0a1510; /* Solid dark green box */
+ color:#ffffff;
+ font-size:16px;
+ letter-spacing:0;
+ line-height:1.6;
+ width:fit-content;
+ font-weight:700;
+ box-shadow:0 0 25px rgba(51,255,153,.2);
+ opacity:0;
+ animation:show 0.8s 1.5s forwards;
+}
+
+.ticker-card{
+ position:absolute;
+ right:6%;
+ top:22%;
+ z-index:4;
+ width:260px;
+ background:rgba(5,10,15,.95);
+ border:1px solid rgba(51,204,153,.4);
+ padding:20px;
+ backdrop-filter:blur(8px);
+ box-shadow:0 0 50px rgba(51,204,153,.2);
+ opacity:0;
+ animation:show 0.8s 2s forwards;
+}
+
+.ticker-card .lbl{
+ color:#7a9a8a;
+ font-size:10px;
+ letter-spacing:3px;
+ font-family:Arial, Helvetica, sans-serif;
+ margin-bottom:6px;
+}
+
+.ticker-card .price{
+ font-family:'JetBrains Mono', monospace;
+ font-size:34px;
+ font-weight:700;
+ color:#fff;
+ line-height:1;
+}
+
+.ticker-card .price.up{color:#33ff99}
+.ticker-card .price.down{color:#ff5555}
+
+.ticker-card .chg{
+ margin-top:4px;
+ font-family:'JetBrains Mono', monospace;
+ font-size:13px;
+ color:#33cc99;
+}
+
+.ticker-card .spread{
+ margin-top:14px;
+ padding-top:12px;
+ border-top:1px solid rgba(51,204,153,.2);
+ display:flex;
+ justify-content:space-between;
+ font-size:11px;
+ font-family:'JetBrains Mono', monospace;
+}
+
+.ticker-card .spread span:first-child{color:#7a9a8a; letter-spacing:1px}
+.ticker-card .spread span:last-child{color:#33ff99; font-weight:700}
+
+.ticker-card .bars{
+ margin-top:12px;
+ display:flex;
+ gap:3px;
+ height:30px;
+ align-items:flex-end;
+}
+
+.ticker-card .bars div{
+ flex:1;
+ background:linear-gradient(0deg,#33ff99,#1a7a5a);
+ border-radius:1px 1px 0 0;
+ animation:barPulse 1.4s ease-in-out infinite;
+}
+
+@keyframes barPulse{
+ 0%,100%{opacity:.4}
+ 50%{opacity:1}
+}
+
+.bottom{
+ position:absolute;bottom:6%;left:7%;right:7%;
+ display:flex;justify-content:space-between;
+ color:#a7a9af;font-size:11px;letter-spacing:3px;
+ font-family:Arial, Helvetica, sans-serif;
+ z-index:4;
+ font-weight:bold;
+}
+
+.number{color:#5fcf9a}
+
+.controls{
+ position:absolute;right:5%;bottom:12%;
+ z-index:5;display:flex;gap:8px;
+}
+button{
+ padding:10px 15px;
+ background:#2aa87a;
+ border:0;
+ color:#05090d;
+ font-weight:bold;
+ cursor:pointer;
+ font-family:Arial, Helvetica, sans-serif;
+ letter-spacing:1px;
+}
+button:hover{background:#33ff99}
+
+@keyframes show{
+ to{opacity:1;transform:translateY(0)}
+}
+
+@media(max-width:850px){
+ .ticker-card{display:none}
+ .overlay{background:linear-gradient(90deg,transparent 0%,rgba(3,5,10,.5) 50%,rgba(3,5,10,.8) 100%)}
+}
+@media(max-width:650px){
+ .content{width:88%;top:16%}
+ h1{font-size:46px;letter-spacing:1px}
+ .desc{font-size:15px; line-height:1.7; padding:12px 15px}
+ .warning{font-size:13px; padding:12px 15px}
+ .top{font-size:9px;letter-spacing:3px}
+ .bottom{font-size:8px;letter-spacing:1px}
+}
+</style>
+</head>
+
+<body>
+<div id="scene"></div>
+<div class="overlay"></div>
+
+<div class="top">PHYSICAL GOLD / MARKET ANALYSIS</div>
+
+<div class="content">
+ <div class="tag">FACTOR 04 / LIQUIDITY</div>
+
+ <h1>
+  LIQUIDITY
+  <span>&amp; TRADING.</span>
+ </h1>
+
+ <div class="desc">
+  सोना बेचना उतना आसान नहीं जितना खरीदना। शुद्धता जाँच,
+  बायर ढूँढना, बार्गेनिंग और डिस्काउंट — हर कदम पर
+  आपकी कीमत कटती है। डिजिटल गोल्ड में ट्रेडिंग सेकंडों में पूरी होती है।
+ </div>
+
+ <div class="warning">
+  ⚠ धीमी बिक्री • कम बायर • हाई स्प्रेड • डिस्काउंट लॉस
+ </div>
+</div>
+
+<div class="ticker-card">
+ <div class="lbl">LIVE · XAU / INR</div>
+ <div class="price" id="tickerPrice">₹72,480</div>
+ <div class="chg" id="tickerChg">▲ +0.42% today</div>
+
+ <div class="spread">
+  <span>SPREAD</span>
+  <span id="spreadVal">0.08%</span>
+ </div>
+
+ <div class="spread">
+  <span>SETTLEMENT</span>
+  <span>INSTANT</span>
+ </div>
+
+ <div class="bars" id="tickerBars"></div>
+</div>
+
+<div class="bottom">
+ <span>PHYSICAL GOLD / SLOW &amp; COSTLY</span>
+ <span class="number">38 / 100</span>
+ <span>LEARN CRYPTO ACADEMY</span>
+</div>
+
+<div class="controls">
+ <button id="pause">PAUSE</button>
+ <button id="replay">REPLAY</button>
+</div>
+
+<script type="importmap">
+{
+ "imports":{
+ "three":"https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js",
+ "gsap":"https://cdn.jsdelivr.net/npm/gsap@3.14.2/index.js"
+ }
+}
+</script>
+
+<script type="module">
+import * as THREE from "three";
+import {gsap} from "gsap";
+
+// -------------------------
+// SCENE
+// -------------------------
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x05070b);
+scene.fog = new THREE.Fog(0x05070b, 12, 34);
+
+const camera = new THREE.PerspectiveCamera(40, innerWidth/innerHeight, .1, 100);
+camera.position.set(8, 5, 16);
+
+const renderer = new THREE.WebGLRenderer({antialias:true});
+renderer.setSize(innerWidth, innerHeight);
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.45;
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+document.getElementById("scene").appendChild(renderer.domElement);
+
+// -------------------------
+// ENVIRONMENT MAP
+// -------------------------
+const pmremGenerator = new THREE.PMREMGenerator(renderer);
+pmremGenerator.compileEquirectangularShader();
+
+const envScene = new THREE.Scene();
+envScene.add(new THREE.Mesh(
+  new THREE.SphereGeometry(10, 32, 32),
+  new THREE.MeshBasicMaterial({side: THREE.BackSide, color: 0x0e1520})
+));
+
+for (let i = 0; i < 8; i++) {
+  const m = new THREE.MeshBasicMaterial({color: i % 2 ? 0x66ffcc : 0x4488ff});
+  const mesh = new THREE.Mesh(new THREE.PlaneGeometry(6, 0.5), m);
+  const ang = (i / 8) * Math.PI * 2;
+  mesh.position.set(Math.cos(ang) * 8, Math.sin(ang * 1.5) * 5, Math.sin(ang) * 8);
+  mesh.lookAt(0, 0, 0);
+  envScene.add(mesh);
+}
+const envMap = pmremGenerator.fromScene(envScene, 0.04).texture;
+
+// -------------------------
+// LIGHTS
+// -------------------------
+scene.add(new THREE.AmbientLight(0xffffff, 0.35));
+
+const keyLight = new THREE.PointLight(0x66ffcc, 140, 35);
+keyLight.position.set(0, 6, 2);
+keyLight.castShadow = true;
+scene.add(keyLight);
+
+const goldAccent = new THREE.PointLight(0xffbb48, 120, 30);
+goldAccent.position.set(-6, 4, 4);
+scene.add(goldAccent);
+
+const topFill = new THREE.DirectionalLight(0xffffff, 0.55);
+topFill.position.set(3, 10, 5);
+scene.add(topFill);
+
+const chartSpot = new THREE.SpotLight(0x33ffbb, 280, 22, Math.PI/5, 0.4, 1);
+chartSpot.position.set(2, 8, 4);
+chartSpot.target.position.set(1.6, 1, -1.5);
+scene.add(chartSpot);
+scene.add(chartSpot.target);
+
+// -------------------------
+// FLOOR
+// -------------------------
+const floor = new THREE.Mesh(
+  new THREE.PlaneGeometry(70, 70),
+  new THREE.MeshStandardMaterial({
+    color: 0x10151b,
+    metalness: 0.85,
+    roughness: 0.24,
+    envMap: envMap,
+    envMapIntensity: 0.5
+  })
+);
+floor.rotation.x = -Math.PI / 2;
+floor.position.y = -2;
+floor.receiveShadow = true;
+scene.add(floor);
+
+const grid = new THREE.GridHelper(60, 60, 0x1a5a45, 0x0e2e22);
+grid.position.y = -1.99;
+grid.material.transparent = true;
+grid.material.opacity = 0.4;
+scene.add(grid);
+
+// Back wall
+const wall = new THREE.Mesh(
+  new THREE.BoxGeometry(20, 10, 0.6),
+  new THREE.MeshStandardMaterial({color: 0x161f24, metalness: 0.55, roughness: 0.7})
+);
+wall.position.set(0, 3, -5);
+scene.add(wall);
+
+// -------------------------
+// MATERIALS
+// -------------------------
+const goldMat = new THREE.MeshStandardMaterial({
+  color: 0xffc329,
+  metalness: 1,
+  roughness: 0.16,
+  envMap: envMap,
+  envMapIntensity: 1.8,
+  emissive: 0x2a1a00,
+  emissiveIntensity: 0.12
+});
+
+const greenMat = new THREE.MeshStandardMaterial({
+  color: 0x33cc99,
+  metalness: 0.6,
+  roughness: 0.25,
+  envMap: envMap,
+  envMapIntensity: 1.0,
+  emissive: 0x0a2a1e,
+  emissiveIntensity: 1
+});
+
+const redMat = new THREE.MeshStandardMaterial({
+  color: 0xff4455,
+  metalness: 0.6,
+  roughness: 0.3,
+  envMap: envMap,
+  envMapIntensity: 0.9,
+  emissive: 0x2a0808,
+  emissiveIntensity: 1
+});
+
+// -------------------------
+// 3D CANDLESTICK CHART
+// -------------------------
+const chartGroup = new THREE.Group();
+chartGroup.position.set(1.6, -2, -1.5);
+scene.add(chartGroup);
+
+const basePlate = new THREE.Mesh(
+  new THREE.BoxGeometry(10, 0.18, 3.4),
+  new THREE.MeshStandardMaterial({
+    color: 0x121a1f, metalness: 0.8, roughness: 0.3,
+    envMap: envMap, envMapIntensity: 0.6
+  })
+);
+basePlate.position.set(0, 0.09, 0);
+basePlate.receiveShadow = true;
+chartGroup.add(basePlate);
+
+const candleData = [];
+let price = 100;
+const candleCount = 22;
+for (let i = 0; i < candleCount; i++) {
+  const open = price;
+  const drift = 1.2 + Math.random() * 2.2;
+  const close = open + drift + (Math.random() - 0.4) * 1.5;
+  const high = Math.max(open, close) + Math.random() * 1.2;
+  const low = Math.min(open, close) - Math.random() * 1.2;
+  candleData.push({open, close, high, low, bullish: close >= open});
+  price = close;
+}
+
+const allHighs = candleData.map(d => d.high);
+const allLows = candleData.map(d => d.low);
+const maxHigh = Math.max(...allHighs);
+const minLow = Math.min(...allLows);
+const range = maxHigh - minLow;
+const scaleY = 5.0 / range;
+const baseY = 0.18;
+
+const candleMeshes = [];
+
+candleData.forEach((d, i) => {
+  const x = -4.5 + i * 0.42;
+  const bodyTop = (d.high - Math.max(d.open, d.close)) * scaleY;
+  const bodyBottom = (Math.max(d.open, d.close) - Math.min(d.open, d.close)) * scaleY;
+  const bodyH = Math.max(0.08, bodyBottom);
+  const wickTopH = bodyTop;
+  const wickBotH = (Math.min(d.open, d.close) - d.low) * scaleY;
+
+  const bodyY = baseY + (Math.max(d.open, d.close) - minLow) * scaleY - bodyH / 2;
+  const mat = d.bullish ? greenMat.clone() : redMat.clone();
+  mat.emissiveIntensity = 1;
+
+  const body = new THREE.Mesh(
+    new THREE.BoxGeometry(0.26, bodyH, 0.26),
+    mat
+  );
+  body.position.set(x, bodyY, 0);
+  body.scale.y = 0.001;
+  body.castShadow = true;
+  chartGroup.add(body);
+
+  const wickH = bodyTop + bodyH + wickBotH;
+  const wick = new THREE.Mesh(
+    new THREE.BoxGeometry(0.05, wickH, 0.05),
+    mat
+  );
+  wick.position.set(x, bodyY + bodyH / 2 + wickBotH - wickH / 2 + bodyH, 0);
+  wick.position.y = baseY + (d.high - minLow) * scaleY - wickH / 2;
+  wick.scale.y = 0.001;
+  chartGroup.add(wick);
+
+  candleMeshes.push({body, wick, d, mat});
+});
+
+const avgPoints = [];
+let runningSum = 0;
+candleData.forEach((d, i) => {
+  runningSum += d.close;
+  const ma = runningSum / (i + 1);
+  const y = baseY + (ma - minLow) * scaleY;
+  avgPoints.push(new THREE.Vector3(-4.5 + i * 0.42, y, 0.4));
+});
+
+const maGeo = new THREE.BufferGeometry().setFromPoints(avgPoints);
+const maLine = new THREE.Line(
+  maGeo,
+  new THREE.LineBasicMaterial({color: 0x33ffcc, transparent: true, opacity: 0.9})
+);
+maLine.scale.set(1, 0.001, 1);
+chartGroup.add(maLine);
+
+const pulseDot = new THREE.Mesh(
+  new THREE.SphereGeometry(0.13, 16, 16),
+  new THREE.MeshBasicMaterial({color: 0x33ffcc})
+);
+pulseDot.position.copy(avgPoints[avgPoints.length - 1]);
+chartGroup.add(pulseDot);
+
+const pulseGlow = new THREE.Mesh(
+  new THREE.SphereGeometry(0.3, 16, 16),
+  new THREE.MeshBasicMaterial({
+    color: 0x33ffcc, transparent: true, opacity: 0.35,
+    blending: THREE.AdditiveBlending, depthWrite: false
+  })
+);
+pulseGlow.position.copy(pulseDot.position);
+chartGroup.add(pulseGlow);
+
+// Title card
+const titleCanvas = document.createElement("canvas");
+titleCanvas.width = 1024;
+titleCanvas.height = 300;
+const tctx = titleCanvas.getContext("2d");
+tctx.clearRect(0, 0, 1024, 300);
+tctx.fillStyle = "#33cc99";
+tctx.font = "bold 80px 'Bebas Neue', Arial";
+tctx.textAlign = "center";
+tctx.fillText("DIGITAL GOLD · LIVE MARKET", 512, 100);
+tctx.font = "bold 56px Arial";
+tctx.fillStyle = "#66ffcc";
+tctx.fillText("INSTANT SETTLEMENT · TIGHT SPREAD", 512, 180);
+tctx.font = "bold 42px 'Noto Sans Devanagari', Arial";
+tctx.fillStyle = "#a0ffd4";
+tctx.fillText("सेकंडों में ट्रेडिंग", 512, 260);
+
+const titleTex = new THREE.CanvasTexture(titleCanvas);
+titleTex.colorSpace = THREE.SRGBColorSpace;
+const titleMesh = new THREE.Mesh(
+  new THREE.PlaneGeometry(11, 3.2),
+  new THREE.MeshBasicMaterial({
+    map: titleTex, transparent: true, toneMapped: false, depthWrite: false
+  })
+);
+titleMesh.position.set(1.6, 3.8, -3.4);
+scene.add(titleMesh);
+
+// -------------------------
+// PHYSICAL BAR
+// -------------------------
+const physicalGroup = new THREE.Group();
+physicalGroup.position.set(-4.2, -1.6, 2.0);
+physicalGroup.rotation.y = 0.4;
+physicalGroup.scale.setScalar(0.001);
+scene.add(physicalGroup);
+
+const heavyBar = new THREE.Mesh(
+  new THREE.BoxGeometry(1.6, 0.7, 1.0),
+  goldMat
+);
+heavyBar.position.y = 0.35;
+heavyBar.castShadow = true;
+heavyBar.receiveShadow = true;
+physicalGroup.add(heavyBar);
+
+const chainMat = new THREE.MeshStandardMaterial({
+  color: 0x777070, metalness: 0.9, roughness: 0.4
+});
+for (let i = 0; i < 3; i++) {
+  const link = new THREE.Mesh(
+    new THREE.TorusGeometry(0.12, 0.035, 8, 16),
+    chainMat
+  );
+  link.position.y = 0.7 + i * 0.28;
+  link.rotation.x = Math.PI / 2;
+  link.rotation.z = i * 0.3;
+  physicalGroup.add(link);
+}
+
+const slowLight = new THREE.Mesh(
+  new THREE.SphereGeometry(0.12, 16, 16),
+  new THREE.MeshBasicMaterial({color: 0xff4455})
+);
+slowLight.position.set(0, 1.6, 0);
+physicalGroup.add(slowLight);
+
+const slowHalo = new THREE.Mesh(
+  new THREE.SphereGeometry(0.28, 16, 16),
+  new THREE.MeshBasicMaterial({
+    color: 0xff4455, transparent: true, opacity: 0.3,
+    blending: THREE.AdditiveBlending, depthWrite: false
+  })
+);
+slowHalo.position.copy(slowLight.position);
+physicalGroup.add(slowHalo);
+
+// -------------------------
+// PARTICLES
+// -------------------------
+const streamCount = 100;
+const streamPositions = new Float32Array(streamCount * 3);
+const streamData = [];
+
+for (let i = 0; i < streamCount; i++) {
+  const startX = -4.5 + (Math.random() - 0.5) * 3;
+  const startY = (Math.random() - 0.5) * 3 + 0.5;
+  const startZ = 2 + (Math.random() - 0.5) * 2;
+  streamPositions[i * 3] = startX;
+  streamPositions[i * 3 + 1] = startY;
+  streamPositions[i * 3 + 2] = startZ;
+  streamData.push({startX, startY, startZ, speed: 0.3 + Math.random() * 0.4, offset: Math.random()});
+}
+
+const streamGeo = new THREE.BufferGeometry();
+streamGeo.setAttribute("position", new THREE.BufferAttribute(streamPositions, 3));
+
+const streamMat = new THREE.PointsMaterial({
+  color: 0x33ffbb,
+  size: 0.08,
+  transparent: true,
+  opacity: 0.85,
+  blending: THREE.AdditiveBlending,
+  depthWrite: false
+});
+const stream = new THREE.Points(streamGeo, streamMat);
+scene.add(stream);
+
+const particleCount = 500;
+const positions = new Float32Array(particleCount * 3);
+const sizes = new Float32Array(particleCount);
+for (let i = 0; i < particleCount; i++) {
+  positions[i * 3]     = (Math.random() - 0.5) * 22;
+  positions[i * 3 + 1] = Math.random() * 10 - 2;
+  positions[i * 3 + 2] = (Math.random() - 0.5) * 14;
+  sizes[i] = 0.4 + Math.random() * 0.8;
+}
+
+const pg = new THREE.BufferGeometry();
+pg.setAttribute("position", new THREE.BufferAttribute(positions, 3));
+pg.setAttribute("aSize", new THREE.BufferAttribute(sizes, 1));
+
+const dustMat = new THREE.ShaderMaterial({
+  transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
+  uniforms: {
+    uColor: {value: new THREE.Color(0x33ffaa)},
+    uSize: {value: 0.04},
+    uTime: {value: 0}
+  },
+  vertexShader: `
+    attribute float aSize;
+    uniform float uSize;
+    uniform float uTime;
+    varying float vAlpha;
+    void main() {
+      vec3 pos = position;
+      pos.y += sin(uTime * 0.35 + pos.x * 1.2) * 0.18;
+      vec4 mv = modelViewMatrix * vec4(pos, 1.0);
+      gl_PointSize = aSize * uSize * (300.0 / -mv.z);
+      gl_Position = projectionMatrix * mv;
+      vAlpha = smoothstep(0.0, 1.0, aSize);
+    }
+  `,
+  fragmentShader: `
+    uniform vec3 uColor;
+    varying float vAlpha;
+    void main() {
+      vec2 c = gl_PointCoord - vec2(0.5);
+      float d = length(c);
+      if (d > 0.5) discard;
+      float glow = smoothstep(0.5, 0.0, d);
+      gl_FragColor = vec4(uColor, glow * vAlpha * 0.7);
+    }
+  `
+});
+const dust = new THREE.Points(pg, dustMat);
+scene.add(dust);
+
+// -------------------------
+// ANIMATION TIMELINE
+// -------------------------
+const tl = gsap.timeline({paused: true});
+
+tl.to(camera.position, {
+  x: 5, y: 4, z: 12, duration: 2.8, ease: "power2.inOut"
+}, 0);
+
+tl.to(physicalGroup.scale, {
+  x: 1, y: 1, z: 1, duration: 1.0, ease: "back.out(1.5)"
+}, 0.3);
+
+tl.to(physicalGroup.position, {
+  y: -2.2, duration: 2.5, ease: "power2.in"
+}, 1.5);
+
+candleMeshes.forEach((entry, i) => {
+  tl.to(entry.body.scale, {
+    y: 1, duration: 0.4, ease: "back.out(2)"
+  }, 2.0 + i * 0.08);
+  tl.to(entry.wick.scale, {
+    y: 1, duration: 0.4, ease: "back.out(2)"
+  }, 2.0 + i * 0.08);
+});
+
+tl.to(maLine.scale, {
+  y: 1, duration: 1.5, ease: "power2.out"
+}, 3.5);
+
+tl.to(pulseDot.position, {
+  x: avgPoints[0].x,
+  y: avgPoints[0].y,
+  duration: 2.0,
+  ease: "none"
+}, 5).to(pulseDot.position, {
+  x: avgPoints[avgPoints.length - 1].x,
+  y: avgPoints[avgPoints.length - 1].y,
+  duration: 2.5,
+  ease: "none"
+}, 7);
+
+tl.to(chartSpot, {
+  intensity: 450, duration: 0.5, yoyo: true, repeat: 4
+}, 4);
+
+tl.to(slowLight.scale, {
+  x: 1.5, y: 1.5, z: 1.5, duration: 0.35, yoyo: true, repeat: 5
+}, 1.5);
+tl.to(slowHalo.scale, {
+  x: 2.0, y: 2.0, z: 2.0, duration: 0.35, yoyo: true, repeat: 5
+}, 1.5);
+
+tl.to(camera.position, {
+  x: 3, y: 3.5, z: 10, duration: 3, ease: "power2.inOut"
+}, 4);
+
+tl.to(camera.position, {
+  x: 4, y: 3, z: 11, duration: 2.5, ease: "power1.inOut"
+}, 8);
+
+tl.play();
+
+// -------------------------
+// TICKER
+// -------------------------
+const barsContainer = document.getElementById('tickerBars');
+for (let i = 0; i < 20; i++) {
+  const b = document.createElement('div');
+  b.style.height = (20 + Math.random() * 80) + '%';
+  b.style.animationDelay = (i * 0.05) + 's';
+  barsContainer.appendChild(b);
+}
+
+let basePrice = 72480;
+const priceEl = document.getElementById('tickerPrice');
+const chgEl = document.getElementById('tickerChg');
+
+setInterval(() => {
+  if (tl.paused()) return;
+  const delta = (Math.random() - 0.42) * 12;
+  basePrice += delta;
+  const changePct = ((basePrice - 72480) / 72480 * 100);
+  priceEl.textContent = '₹' + Math.round(basePrice).toLocaleString('en-IN');
+  priceEl.className = 'price ' + (delta >= 0 ? 'up' : 'down');
+  chgEl.textContent = (changePct >= 0 ? '▲ +' : '▼ ') + changePct.toFixed(2) + '% today';
+  chgEl.style.color = changePct >= 0 ? '#33cc99' : '#ff5555';
+
+  const bars = barsContainer.children;
+  const randomIdx = Math.floor(Math.random() * bars.length);
+  bars[randomIdx].style.height = (20 + Math.random() * 80) + '%';
+}, 400);
+
+// -------------------------
+// LOOP
+// -------------------------
+const clock = new THREE.Clock();
+
+function animate() {
+  requestAnimationFrame(animate);
+  const t = clock.getElapsedTime();
+
+  dust.rotation.y = t * 0.02;
+  dustMat.uniforms.uTime.value = t;
+  keyLight.intensity = 140 + Math.sin(t * 1.4) * 15;
+
+  chartSpot.intensity = 280 + Math.sin(t * 2) * 35;
+
+  pulseGlow.scale.setScalar(1 + Math.sin(t * 4) * 0.3);
+  pulseGlow.material.opacity = 0.25 + Math.sin(t * 4) * 0.12;
+
+  if (t < 4) {
+    slowHalo.material.opacity = 0.25 + Math.sin(t * 5) * 0.2;
+  }
+
+  const positionsAttr = stream.geometry.attributes.position;
+  for (let i = 0; i < streamData.length; i++) {
+    const d = streamData[i];
+    const progress = ((t * d.speed + d.offset) % 1);
+    const x = d.startX + progress * 6.2;
+    const y = d.startY + Math.sin(progress * Math.PI * 2 + d.offset * 10) * 0.3;
+    positionsAttr.array[i * 3] = x;
+    positionsAttr.array[i * 3 + 1] = y;
+    positionsAttr.array[i * 3 + 2] = d.startZ;
+  }
+  positionsAttr.needsUpdate = true;
+
+  camera.lookAt(1.6, 0.9, -1.5);
+
+  renderer.render(scene, camera);
+}
+animate();
+
+// -------------------------
+// CONTROLS
+// -------------------------
+document.getElementById("pause").onclick = () => {
+  if (tl.paused()) {
+    tl.resume();
+    document.getElementById("pause").textContent = "PAUSE";
+  } else {
+    tl.pause();
+    document.getElementById("pause").textContent = "PLAY";
+  }
+};
+
+document.getElementById("replay").onclick = () => {
+  tl.restart();
+  document.getElementById("pause").textContent = "PAUSE";
+};
+
+// RESIZE
+window.addEventListener("resize", () => {
+  camera.aspect = innerWidth / innerHeight;
+  camera.updateProjectionMatrix();
+  renderer.setSize(innerWidth, innerHeight);
+});
+</script>
+</body>
+</html>

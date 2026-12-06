@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>39 - Risks, Fees & Gold Backing</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@600;800;900&family=Bebas+Neue&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;box-sizing:border-box}
+body{
+  background:#030509;
+  color:white;
+  font-family:'Noto Sans Devanagari', Arial, sans-serif;
+  overflow:hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+#scene{position:fixed;inset:0}
+canvas{display:block}
+
+.overlay{
+ position:absolute;inset:0;z-index:2;
+ pointer-events:none;
+ background:linear-gradient(90deg, rgba(3,5,10,0.2) 0%, rgba(3,5,10,0.1) 40%, transparent 100%);
+}
+
+.top{
+ position:absolute;top:6%;left:7%;
+ color:#ff5555;font-size:12px;letter-spacing:5px;
+ font-family:Arial, Helvetica, sans-serif;
+ z-index:3; font-weight:bold;
+ text-shadow: 0 2px 5px rgba(0,0,0,.9);
+}
+
+.content{
+ position:absolute;top:18%;left:7%;width:55%;
+ z-index:4;
+}
+
+.tag{
+ color:#ff5555;font-size:13px;
+ letter-spacing:4px;font-weight:bold;
+ margin-bottom:18px;
+ font-family:Arial, Helvetica, sans-serif;
+ opacity:0;
+ animation:show 0.5s 0.1s forwards;
+}
+
+h1{
+ font-family:'Bebas Neue', Arial, sans-serif;
+ font-size:clamp(46px,6.4vw,90px);
+ line-height:.92;font-weight:400;
+ text-transform:uppercase;
+ letter-spacing:2px;
+ color:#ffffff;
+ opacity:0;animation:show 0.6s 0.2s forwards;
+ text-shadow: 0 4px 20px rgba(0,0,0,1);
+}
+
+h1 span{color:#ff5555;display:block;
+ text-shadow:0 0 30px rgba(255,85,85,.5), 0 4px 20px rgba(0,0,0,1);}
+
+.desc{
+ margin-top:22px;
+ color:#ffffff;
+ font-size:clamp(16px,1.6vw,20px);
+ line-height:1.8;
+ max-width:540px;
+ font-weight:600;
+ background: rgba(0, 0, 0, 0.85); /* Solid dark box */
+ padding: 16px 20px;
+ border-radius: 8px;
+ border-left: 3px solid #ff5555;
+ backdrop-filter: blur(8px);
+ text-shadow: 0 1px 2px rgba(0,0,0,0.8);
+ opacity:0;
+ animation:show 0.6s 0.4s forwards;
+}
+
+.warning{
+ margin-top:24px;
+ padding:16px 20px;
+ border-left:4px solid #ff5555;
+ background:#1a0a0a;
+ color:#ffcccc;
+ font-size:16px;
+ letter-spacing:0;
+ line-height:1.6;
+ width:fit-content;
+ font-weight:800;
+ box-shadow:0 0 25px rgba(255,85,85,.2);
+ opacity:0;
+ animation:show 0.6s 0.6s forwards;
+}
+
+.bottom{
+ position:absolute;bottom:6%;left:7%;right:7%;
+ display:flex;justify-content:space-between;
+ color:#ffffff;font-size:11px;letter-spacing:3px;
+ font-family:Arial, Helvetica, sans-serif;
+ z-index:4; font-weight:bold;
+ text-shadow: 0 2px 5px rgba(0,0,0,.9);
+}
+
+.number{color:#ff5555}
+
+.controls{
+ position:absolute;right:5%;bottom:12%;
+ z-index:5;display:flex;gap:8px;
+}
+button{
+ padding:10px 15px;
+ background:#ff5555;
+ border:0;
+ color:#05090d;
+ font-weight:bold;
+ cursor:pointer;
+ font-family:Arial, Helvetica, sans-serif;
+ letter-spacing:1px;
+}
+button:hover{background:#ff8888}
+
+@keyframes show{
+ to{opacity:1;transform:translateY(0)}
+}
+
+@media(max-width:650px){
+ .content{width:88%;top:15%}
+ h1{font-size:46px;letter-spacing:1px}
+ .desc{font-size:15px; line-height:1.7; padding:12px 15px; font-weight:700;}
+ .warning{font-size:13px; padding:12px 15px}
+ .top{font-size:9px;letter-spacing:3px}
+ .bottom{font-size:8px;letter-spacing:1px}
+}
+</style>
+</head>
+
+<body>
+<div id="scene"></div>
+<div class="overlay"></div>
+
+<div class="top">PHYSICAL GOLD / RISK ANALYSIS</div>
+
+<div class="content">
+ <div class="tag">FACTOR 05 / RISK</div>
+
+ <h1>
+  RISKS &amp;<br>
+  <span>BACKING.</span>
+ </h1>
+
+ <div class="desc">
+  Digital Gold सिर्फ तब सुरक्षित है जब वह 100% भौतिक सोने से
+  backed हो। लेकिन platform fees, redemption charges और
+  custody risks इसे जटिल बनाते हैं। हर layer पर आपका return कम होता है।
+ </div>
+
+ <div class="warning">
+  ⚠ जोखिम • छिपी फीस • रिडेम्पशन चार्ज • कस्टडी रिस्क
+ </div>
+</div>
+
+<div class="bottom">
+ <span>DIGITAL GOLD / TRANSPARENCY IS KEY</span>
+ <span class="number">39 / 100</span>
+ <span>LEARN CRYPTO ACADEMY</span>
+</div>
+
+<div class="controls">
+ <button id="pause">PAUSE</button>
+ <button id="replay">REPLAY</button>
+</div>
+
+<script type="importmap">
+{
+ "imports":{
+ "three":"https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js",
+ "gsap":"https://cdn.jsdelivr.net/npm/gsap@3.14.2/index.js"
+ }
+}
+</script>
+
+<script type="module">
+import * as THREE from "three";
+import {gsap} from "gsap";
+
+// -------------------------
+// SCENE SETUP
+// -------------------------
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x05070b);
+scene.fog = new THREE.Fog(0x05070b, 12, 34);
+
+const camera = new THREE.PerspectiveCamera(40, innerWidth/innerHeight, .1, 100);
+camera.position.set(8, 5, 16);
+
+const renderer = new THREE.WebGLRenderer({antialias:true});
+renderer.setSize(innerWidth, innerHeight);
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.45;
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+document.getElementById("scene").appendChild(renderer.domElement);
+
+// -------------------------
+// ENVIRONMENT MAP
+// -------------------------
+const pmremGenerator = new THREE.PMREMGenerator(renderer);
+pmremGenerator.compileEquirectangularShader();
+
+const envScene = new THREE.Scene();
+envScene.add(new THREE.Mesh(
+  new THREE.SphereGeometry(10, 32, 32),
+  new THREE.MeshBasicMaterial({side: THREE.BackSide, color: 0x0e1520})
+));
+
+for (let i = 0; i < 8; i++) {
+  const m = new THREE.MeshBasicMaterial({color: i % 2 ? 0xff7777 : 0xffaa44});
+  const mesh = new THREE.Mesh(new THREE.PlaneGeometry(6, 0.5), m);
+  const ang = (i / 8) * Math.PI * 2;
+  mesh.position.set(Math.cos(ang) * 8, Math.sin(ang * 1.5) * 5, Math.sin(ang) * 8);
+  mesh.lookAt(0, 0, 0);
+  envScene.add(mesh);
+}
+const envMap = pmremGenerator.fromScene(envScene, 0.04).texture;
+
+// -------------------------
+// LIGHTS
+// -------------------------
+scene.add(new THREE.AmbientLight(0xffffff, 0.35));
+
+const keyLight = new THREE.PointLight(0xff7777, 140, 35);
+keyLight.position.set(0, 6, 2);
+keyLight.castShadow = true;
+scene.add(keyLight);
+
+const goldAccent = new THREE.PointLight(0xffbb48, 120, 30);
+goldAccent.position.set(-6, 4, 4);
+scene.add(goldAccent);
+
+const topFill = new THREE.DirectionalLight(0xffffff, 0.55);
+topFill.position.set(3, 10, 5);
+scene.add(topFill);
+
+const chartSpot = new THREE.SpotLight(0xff7777, 280, 22, Math.PI/5, 0.4, 1);
+chartSpot.position.set(2, 8, 4);
+chartSpot.target.position.set(1.6, 1, -1.5);
+scene.add(chartSpot);
+scene.add(chartSpot.target);
+
+// -------------------------
+// FLOOR
+// -------------------------
+const floor = new THREE.Mesh(
+  new THREE.PlaneGeometry(70, 70),
+  new THREE.MeshStandardMaterial({
+    color: 0x10151b,
+    metalness: 0.85,
+    roughness: 0.24,
+    envMap: envMap,
+    envMapIntensity: 0.5
+  })
+);
+floor.rotation.x = -Math.PI / 2;
+floor.position.y = -2;
+floor.receiveShadow = true;
+scene.add(floor);
+
+const grid = new THREE.GridHelper(60, 60, 0x5a1a1a, 0x2e0e0e);
+grid.position.y = -1.99;
+grid.material.transparent = true;
+grid.material.opacity = 0.4;
+scene.add(grid);
+
+// Back wall
+const wall = new THREE.Mesh(
+  new THREE.BoxGeometry(20, 10, 0.6),
+  new THREE.MeshStandardMaterial({color: 0x161f24, metalness: 0.55, roughness: 0.7})
+);
+wall.position.set(0, 3, -5);
+scene.add(wall);
+
+// -------------------------
+// MATERIALS
+// -------------------------
+const goldMat = new THREE.MeshStandardMaterial({
+  color: 0xffc329,
+  metalness: 1,
+  roughness: 0.16,
+  envMap: envMap,
+  envMapIntensity: 1.8,
+  emissive: 0x2a1a00,
+  emissiveIntensity: 0.12
+});
+
+const redMat = new THREE.MeshStandardMaterial({
+  color: 0xff3344,
+  metalness: 0.6,
+  roughness: 0.25,
+  envMap: envMap,
+  envMapIntensity: 1.0,
+  emissive: 0x550000,
+  emissiveIntensity: 0.5
+});
+
+const greenMat = new THREE.MeshStandardMaterial({
+  color: 0x33cc99,
+  metalness: 0.6,
+  roughness: 0.25,
+  envMap: envMap,
+  envMapIntensity: 1.0,
+  emissive: 0x0a2a1e,
+  emissiveIntensity: 1
+});
+
+// -------------------------
+// 3D CHART (Fees breakdown)
+// -------------------------
+const chartGroup = new THREE.Group();
+chartGroup.position.set(2.5, -2, -1.5);
+scene.add(chartGroup);
+
+const basePlate = new THREE.Mesh(
+  new THREE.BoxGeometry(9, 0.18, 3.4),
+  new THREE.MeshStandardMaterial({
+    color: 0x121a1f, metalness: 0.8, roughness: 0.3,
+    envMap: envMap, envMapIntensity: 0.6
+  })
+);
+basePlate.position.set(0, 0.09, 0);
+basePlate.receiveShadow = true;
+chartGroup.add(basePlate);
+
+// Bar definitions: [Name, Height, Color, X-position]
+const barDefs = [
+  {name: "PLATFORM FEE", h: 2.2, color: 0xff7777, x: -3.2},
+  {name: "REDEMPTION", h: 3.4, color: 0xff4444, x: -1.6},
+  {name: "CUSTODY RISK", h: 4.5, color: 0xff2222, x: 0},
+  {name: "100% BACKING", h: 1.2, color: 0x33cc99, x: 2.0},
+  {name: "AUDITED", h: 0.8, color: 0x33ff99, x: 3.2}
+];
+
+const barMeshes = [];
+
+barDefs.forEach((def, i) => {
+  const barMat = new THREE.MeshStandardMaterial({
+    color: def.color,
+    metalness: 0.65,
+    roughness: 0.28,
+    envMap: envMap,
+    envMapIntensity: 0.9,
+    emissive: new THREE.Color(def.color).multiplyScalar(0.2),
+    emissiveIntensity: 0.8
+  });
+
+  const bar = new THREE.Mesh(
+    new THREE.BoxGeometry(1.0, def.h, 1.0),
+    barMat
+  );
+  bar.position.set(def.x, 0.18 + def.h / 2, 0);
+  bar.scale.y = 0.001;
+  bar.castShadow = true;
+  bar.receiveShadow = true;
+  chartGroup.add(bar);
+
+  // Glowing cap
+  const cap = new THREE.Mesh(
+    new THREE.BoxGeometry(1.08, 0.08, 1.08),
+    new THREE.MeshBasicMaterial({color: def.color})
+  );
+  cap.position.set(def.x, 0.18 + def.h, 0);
+  cap.scale.y = 0.001;
+  chartGroup.add(cap);
+
+  // Label
+  const c = document.createElement("canvas");
+  c.width = 256; c.height = 128;
+  const cx = c.getContext("2d");
+  cx.clearRect(0, 0, 256, 128);
+  cx.fillStyle = "#ffffff";
+  cx.font = "bold 36px Arial";
+  cx.textAlign = "center";
+  cx.fillText(def.name, 128, 55);
+  
+  const tex = new THREE.CanvasTexture(c);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  tex.anisotropy = renderer.capabilities.getMaxAnisotropy();
+
+  const labelMesh = new THREE.Mesh(
+    new THREE.PlaneGeometry(1.8, 0.9),
+    new THREE.MeshBasicMaterial({
+      map: tex, transparent: true, toneMapped: false, depthWrite: false
+    })
+  );
+  labelMesh.position.set(def.x, 0.18 + def.h + 0.65, 0.65);
+  labelMesh.scale.setScalar(0.001);
+  chartGroup.add(labelMesh);
+
+  barMeshes.push({bar, cap, labelMesh, def});
+});
+
+// Axis
+const axisLine = new THREE.Mesh(
+  new THREE.BoxGeometry(0.05, 5.2, 0.05),
+  new THREE.MeshBasicMaterial({color: 0x6b2a2a})
+);
+axisLine.position.set(-4.4, 2.6, 0);
+chartGroup.add(axisLine);
+
+// -------------------------
+// WARNING SYMBOL (3D)
+// -------------------------
+const warnGroup = new THREE.Group();
+warnGroup.position.set(4.5, 1.5, 1.5);
+scene.add(warnGroup);
+
+const warnTri = new THREE.Mesh(
+  new THREE.CylinderGeometry(0.8, 0.8, 0.2, 3),
+  new THREE.MeshStandardMaterial({color: 0xff2222, emissive: 0x880000, emissiveIntensity: 0.5})
+);
+warnTri.rotation.x = Math.PI / 2;
+warnTri.rotation.z = Math.PI;
+warnGroup.add(warnTri);
+
+const warnExclaim = new THREE.Mesh(
+  new THREE.BoxGeometry(0.15, 0.4, 0.1),
+  new THREE.MeshBasicMaterial({color: 0xffffff})
+);
+warnExclaim.position.set(0, 0, 0.15);
+warnGroup.add(warnExclaim);
+
+const warnDot = new THREE.Mesh(
+  new THREE.SphereGeometry(0.08, 16, 16),
+  new THREE.MeshBasicMaterial({color: 0xffffff})
+);
+warnDot.position.set(0, -0.3, 0.15);
+warnGroup.add(warnDot);
+
+// -------------------------
+// GOLD BACKING VAULT (Right side)
+// -------------------------
+const vaultGroup = new THREE.Group();
+vaultGroup.position.set(-3.8, -1.2, 2.5);
+vaultGroup.scale.setScalar(0.001);
+scene.add(vaultGroup);
+
+// Vault box
+const vaultBox = new THREE.Mesh(
+  new THREE.BoxGeometry(2.2, 2.2, 2.2),
+  new THREE.MeshStandardMaterial({
+    color: 0x3a424d, metalness: 0.9, roughness: 0.3,
+    envMap: envMap, envMapIntensity: 1.2
+  })
+);
+vaultBox.position.y = 1.1;
+vaultBox.castShadow = true;
+vaultGroup.add(vaultBox);
+
+// Vault door circle
+const vaultDoor = new THREE.Mesh(
+  new THREE.CylinderGeometry(0.9, 0.9, 0.1, 32),
+  new THREE.MeshStandardMaterial({
+    color: 0x7a8794, metalness: 1, roughness: 0.2,
+    envMap: envMap, envMapIntensity: 1.4
+  })
+);
+vaultDoor.rotation.z = Math.PI / 2;
+vaultDoor.position.set(1.12, 1.1, 0);
+vaultGroup.add(vaultDoor);
+
+// Vault wheel
+const vaultWheel = new THREE.Mesh(
+  new THREE.TorusGeometry(0.35, 0.06, 12, 48),
+  new THREE.MeshStandardMaterial({
+    color: 0xd4b16b, metalness: 1, roughness: 0.2,
+    envMap: envMap, envMapIntensity: 1.5
+  })
+);
+vaultWheel.rotation.y = Math.PI / 2;
+vaultWheel.position.set(1.18, 1.1, 0);
+vaultGroup.add(vaultWheel);
+
+// Gold bars inside/around vault
+const barStack = new THREE.Group();
+barStack.position.set(0, 0, 1.4);
+vaultGroup.add(barStack);
+
+const miniBarGeo = new THREE.BoxGeometry(0.45, 0.15, 0.25);
+for (let r = 0; r < 3; r++) {
+  for (let c = 0; c < 2; c++) {
+    const b = new THREE.Mesh(miniBarGeo, goldMat);
+    b.position.set(c * 0.48, 0.1 + r * 0.16, 0);
+    b.rotation.y = (Math.random() - 0.5) * 0.1;
+    b.castShadow = true;
+    barStack.add(b);
+  }
+}
+
+// -------------------------
+// PARTICLES
+// -------------------------
+const particleCount = 500;
+const positions = new Float32Array(particleCount * 3);
+const sizes = new Float32Array(particleCount);
+for (let i = 0; i < particleCount; i++) {
+  positions[i * 3]     = (Math.random() - 0.5) * 22;
+  positions[i * 3 + 1] = Math.random() * 10 - 2;
+  positions[i * 3 + 2] = (Math.random() - 0.5) * 14;
+  sizes[i] = 0.4 + Math.random() * 0.8;
+}
+
+const pg = new THREE.BufferGeometry();
+pg.setAttribute("position", new THREE.BufferAttribute(positions, 3));
+pg.setAttribute("aSize", new THREE.BufferAttribute(sizes, 1));
+
+const dustMat = new THREE.ShaderMaterial({
+  transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
+  uniforms: {
+    uColor: {value: new THREE.Color(0xff7777)},
+    uSize: {value: 0.04},
+    uTime: {value: 0}
+  },
+  vertexShader: `
+    attribute float aSize;
+    uniform float uSize;
+    uniform float uTime;
+    varying float vAlpha;
+    void main() {
+      vec3 pos = position;
+      pos.y += sin(uTime * 0.35 + pos.x * 1.2) * 0.18;
+      vec4 mv = modelViewMatrix * vec4(pos, 1.0);
+      gl_PointSize = aSize * uSize * (300.0 / -mv.z);
+      gl_Position = projectionMatrix * mv;
+      vAlpha = smoothstep(0.0, 1.0, aSize);
+    }
+  `,
+  fragmentShader: `
+    uniform vec3 uColor;
+    varying float vAlpha;
+    void main() {
+      vec2 c = gl_PointCoord - vec2(0.5);
+      float d = length(c);
+      if (d > 0.5) discard;
+      float glow = smoothstep(0.5, 0.0, d);
+      gl_FragColor = vec4(uColor, glow * vAlpha * 0.7);
+    }
+  `
+});
+const dust = new THREE.Points(pg, dustMat);
+scene.add(dust);
+
+// -------------------------
+// ANIMATION TIMELINE
+// -------------------------
+const tl = gsap.timeline({paused: true});
+
+tl.to(camera.position, {
+  x: 5, y: 4, z: 12, duration: 2.8, ease: "power2.inOut"
+}, 0);
+
+// Bars grow one by one
+barMeshes.forEach((entry, i) => {
+  tl.to(entry.bar.scale, {
+    y: 1, duration: 0.8, ease: "power3.out"
+  }, 0.8 + i * 0.2);
+  tl.to(entry.cap.scale, {
+    y: 1, duration: 0.8, ease: "power3.out"
+  }, 0.8 + i * 0.2);
+  tl.to(entry.labelMesh.scale, {
+    x: 1, y: 1, z: 1, duration: 0.6, ease: "back.out(1.5)"
+  }, 1.2 + i * 0.2);
+});
+
+// Vault appears
+tl.to(vaultGroup.scale, {
+  x: 1, y: 1, z: 1, duration: 1.2, ease: "back.out(1.5)"
+}, 0.5);
+
+// Warning symbol pulses
+tl.to(warnGroup.scale, {
+  x: 1.2, y: 1.2, z: 1.2, duration: 0.4, yoyo: true, repeat: 5
+}, 2.5);
+
+// Camera pan
+tl.to(camera.position, {
+  x: 3, y: 3.5, z: 10, duration: 3, ease: "power2.inOut"
+}, 4);
+
+tl.play();
+
+// -------------------------
+// RENDER LOOP
+// -------------------------
+const clock = new THREE.Clock();
+
+function animate() {
+  requestAnimationFrame(animate);
+  const t = clock.getElapsedTime();
+
+  dust.rotation.y = t * 0.02;
+  dustMat.uniforms.uTime.value = t;
+  keyLight.intensity = 140 + Math.sin(t * 1.4) * 15;
+
+  chartSpot.intensity = 280 + Math.sin(t * 2) * 35;
+
+  // Warning symbol continuous pulse
+  warnGroup.rotation.y = Math.sin(t * 2) * 0.2;
+  warnTri.material.emissiveIntensity = 0.5 + Math.sin(t * 3) * 0.3;
+
+  // Vault wheel rotation
+  vaultWheel.rotation.x = t * 0.5;
+  
+  // Bar stack subtle float
+  barStack.position.y = Math.sin(t * 1.5) * 0.05;
+
+  camera.lookAt(1.6, 0.9, -1.5);
+  renderer.render(scene, camera);
+}
+animate();
+
+// -------------------------
+// CONTROLS
+// -------------------------
+document.getElementById("pause").onclick = () => {
+  if (tl.paused()) {
+    tl.resume();
+    document.getElementById("pause").textContent = "PAUSE";
+  } else {
+    tl.pause();
+    document.getElementById("pause").textContent = "PLAY";
+  }
+};
+
+document.getElementById("replay").onclick = () => {
+  tl.restart();
+  document.getElementById("pause").textContent = "PAUSE";
+};
+
+// RESIZE
+window.addEventListener("resize", () => {
+  camera.aspect = innerWidth / innerHeight;
+  camera.updateProjectionMatrix();
+  renderer.setSize(innerWidth, innerHeight);
+});
+</script>
+</body>
+</html>

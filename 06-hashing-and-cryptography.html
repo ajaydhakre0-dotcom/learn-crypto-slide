@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hashing & Cryptography | Blockchain Masterclass</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{
+  width:100%;height:100%;
+  background:#050914;color:#fff;
+  font-family:Arial,sans-serif;
+  overflow:hidden;
+}
+
+/* FIXED SINGLE-SCREEN LAYOUT */
+.slide{
+  width:100vw;
+  height:100vh;
+  max-height:100vh;
+  padding:2vh 4vw;
+  position:relative;
+  overflow:hidden;
+  background:radial-gradient(circle at 75% 45%,#102d48 0%,#071321 35%,#050914 75%);
+  display:flex;
+  flex-direction:column;
+}
+
+.grid{
+  position:absolute;inset:0;opacity:.18;
+  background-image:linear-gradient(#1684a5 1px,transparent 1px),
+  linear-gradient(90deg,#1684a5 1px,transparent 1px);
+  background-size:45px 45px;
+  transform:perspective(500px) rotateX(60deg) scale(2);
+  transform-origin:bottom;
+  pointer-events:none;
+}
+
+.content{
+  position:relative;z-index:2;
+  display:flex;
+  flex-direction:column;
+  flex:1;
+  min-height:0;
+}
+
+/* --- LARGER TAG & HEADING --- */
+.tag{
+  color:#00e5ff;
+  letter-spacing:4px;
+  font-size:clamp(11px,1.1vw,18px);
+  font-weight:bold;
+  flex-shrink:0;
+}
+
+h1{
+  font-size:clamp(28px,3.8vw,58px);
+  margin:0.5vh 0;
+  font-weight:900;
+  letter-spacing:-1px;
+  line-height:1.1;
+  flex-shrink:0;
+}
+h1 span{color:#00e5ff}
+
+.subtitle{
+  color:#a9bfd0;
+  font-size:clamp(12px,1.3vw,20px);
+  max-width:900px;
+  line-height:1.5;
+  flex-shrink:0;
+}
+
+.layout{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:2vw;
+  margin-top:1.5vh;
+  align-items:stretch;
+  flex:1;
+  min-height:0;
+}
+
+/* --- LARGER PANEL TEXT --- */
+.panel{
+  background:rgba(9,25,43,.88);
+  border:1.5px solid #164a65;
+  border-radius:14px;
+  padding:1.5vh 1.5vw;
+  box-shadow:0 0 30px #00c8ff18;
+  display:flex;
+  flex-direction:column;
+  min-height:0;
+  overflow:hidden;
+}
+.panel h2{
+  font-size:clamp(13px,1.4vw,22px);
+  margin-bottom:1vh;
+  color:#00e5ff;
+  letter-spacing:0.5px;
+  flex-shrink:0;
+}
+label{
+  display:block;
+  color:#9bb6c9;
+  font-size:clamp(10px,1vw,16px);
+  margin-bottom:0.5vh;
+  font-weight:600;
+  flex-shrink:0;
+}
+textarea{
+  width:100%;
+  height:clamp(45px,8vh,80px);
+  resize:none;
+  padding:1vh 1vw;
+  background:#030b16;
+  color:white;
+  border:1.5px solid #23617a;
+  border-radius:8px;
+  font-size:clamp(11px,1.1vw,18px);
+  outline:none;
+  font-family:monospace;
+  flex-shrink:0;
+}
+button{
+  background:#00cde9;
+  color:#00111c;
+  border:0;
+  padding:1vh 1.5vw;
+  border-radius:8px;
+  font-weight:bold;
+  cursor:pointer;
+  margin-top:1vh;
+  font-size:clamp(11px,1.1vw,18px);
+  letter-spacing:0.5px;
+  flex-shrink:0;
+  align-self:flex-start;
+}
+button:hover{background:#8af4ff}
+
+.hash{
+  margin-top:1vh;
+  background:#020811;
+  padding:1vh 1vw;
+  border-radius:8px;
+  color:#5fffd0;
+  font-family:monospace;
+  overflow-wrap:anywhere;
+  line-height:1.5;
+  min-height:clamp(40px,7vh,70px);
+  max-height:clamp(60px,12vh,110px);
+  overflow-y:auto;
+  font-size:clamp(9px,0.9vw,15px);
+  border:1px solid #0a2a3a;
+  flex-shrink:1;
+}
+
+.note{
+  color:#9ab2c4;
+  font-size:clamp(9px,0.9vw,15px);
+  margin-top:1vh;
+  line-height:1.5;
+  flex-shrink:0;
+}
+
+.visual{
+  position:relative;
+  border:1.5px solid #17435d;
+  border-radius:14px;
+  background:radial-gradient(circle,#10304a55,transparent 70%);
+  overflow:hidden;
+  min-height:0;
+}
+#scene{width:100%;height:100%}
+
+.visual-label{
+  position:absolute;
+  top:1.5vh;
+  left:1.5vw;
+  color:#00e5ff;
+  font-size:clamp(10px,1vw,16px);
+  letter-spacing:2px;
+  font-weight:700;
+  z-index:2;
+}
+
+/* --- LARGER BOTTOM FEATURES --- */
+.bottom{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:1.5vw;
+  margin-top:1.5vh;
+  flex-shrink:0;
+}
+.feature{
+  background:#0a1b2c;
+  border:1.5px solid #183b52;
+  padding:1.2vh 1.2vw;
+  border-radius:10px;
+}
+.feature h3{
+  color:#00e5ff;
+  font-size:clamp(11px,1.1vw,18px);
+  margin-bottom:0.5vh;
+  letter-spacing:0.3px;
+}
+.feature p{
+  font-size:clamp(9px,0.9vw,15px);
+  color:#a8bdce;
+  line-height:1.5;
+}
+
+.footer{
+  color:#648399;
+  font-size:clamp(8px,0.8vw,13px);
+  letter-spacing:2px;
+  margin-top:1vh;
+  flex-shrink:0;
+}
+
+/* --- RESPONSIVE FOR NARROW SCREENS --- */
+@media(max-width:900px){
+  html,body{overflow:auto}
+  .slide{
+    height:auto;
+    min-height:100vh;
+    max-height:none;
+    overflow:auto;
+    padding:20px 4vw 40px;
+  }
+  .layout{grid-template-columns:1fr;gap:20px}
+  .visual{min-height:280px}
+  .bottom{grid-template-columns:1fr;gap:12px}
+  .panel{padding:16px}
+  .tag{font-size:13px}
+  .subtitle{font-size:15px}
+  .panel h2{font-size:18px}
+  label{font-size:13px}
+  textarea{font-size:14px;height:70px}
+  button{font-size:14px;padding:10px 16px}
+  .hash{font-size:11px;min-height:60px}
+  .note{font-size:12px}
+  .feature h3{font-size:15px}
+  .feature p{font-size:12px}
+  .visual-label{font-size:12px}
+  .footer{font-size:10px;margin-top:20px}
+}
+
+@media(max-width:480px){
+  h1{font-size:clamp(24px,8vw,40px)}
+  .subtitle{font-size:13px}
+  .panel h2{font-size:16px}
+  label{font-size:12px}
+  textarea{font-size:13px;height:60px;padding:8px}
+  button{font-size:12px;padding:8px 14px}
+  .hash{font-size:10px;padding:8px;min-height:50px}
+  .note{font-size:11px}
+  .feature{padding:10px}
+  .feature h3{font-size:13px}
+  .feature p{font-size:11px}
+  .visual{min-height:220px}
+  .visual-label{font-size:10px;top:10px;left:10px}
+}
+</style>
+
+<script type="importmap">
+{
+ "imports":{
+  "three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"
+ }
+}
+</script>
+</head>
+
+<body>
+<div class="slide">
+<div class="grid"></div>
+
+<div class="content">
+<div class="tag">BLOCKCHAIN MASTERCLASS · 06</div>
+<h1>HASHING & <span>CRYPTOGRAPHY</span></h1>
+<p class="subtitle">
+Blockchain में data की security केवल passwords से नहीं,
+बल्कि powerful mathematical techniques से आती है।
+</p>
+
+<div class="layout">
+
+<div class="panel">
+<h2>01 / SHA-256 HASH GENERATOR</h2>
+
+<label>Enter your message</label>
+<textarea id="input">Hello Blockchain</textarea>
+
+<button id="generate">GENERATE HASH ↗</button>
+
+<label style="margin-top:1.2vh">SHA-256 Output</label>
+<div class="hash" id="output">
+Your hash will appear here...
+</div>
+
+<p class="note">
+एक छोटा सा input change भी completely different hash generate कर सकता है।
+इसे Avalanche Effect कहते हैं।
+</p>
+</div>
+
+<div class="visual">
+<div class="visual-label">02 / CRYPTOGRAPHIC ENGINE</div>
+<div id="scene"></div>
+</div>
+
+</div>
+
+<div class="bottom">
+<div class="feature">
+<h3>01 · HASHING</h3>
+<p>Data को fixed-length digital fingerprint में convert करता है।</p>
+</div>
+<div class="feature">
+<h3>02 · ENCRYPTION</h3>
+<p>Data को key की मदद से unreadable format में बदलता है।</p>
+</div>
+<div class="feature">
+<h3>03 · VERIFICATION</h3>
+<p>Hash comparison से पता चलता है कि data change हुआ है या नहीं।</p>
+</div>
+</div>
+
+<div class="footer">LEARN CRYPTO ACADEMY · BLOCKCHAIN TECHNOLOGY</div>
+</div>
+</div>
+
+<script type="module">
+import * as THREE from 'three';
+
+const container = document.getElementById('scene');
+
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(
+  45,
+  container.clientWidth / container.clientHeight,
+  0.1,
+  100
+);
+camera.position.set(0,0,8);
+
+const renderer = new THREE.WebGLRenderer({antialias:true,alpha:true});
+renderer.setSize(container.clientWidth,container.clientHeight);
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+container.appendChild(renderer.domElement);
+
+scene.add(new THREE.AmbientLight(0x8bdfff,1.5));
+
+const light = new THREE.PointLight(0x00dfff,35);
+light.position.set(3,4,5);
+scene.add(light);
+
+const group = new THREE.Group();
+scene.add(group);
+
+// Central cryptographic core
+const core = new THREE.Mesh(
+ new THREE.IcosahedronGeometry(1.15,2),
+ new THREE.MeshStandardMaterial({
+  color:0x073b59,
+  emissive:0x007ca5,
+  emissiveIntensity:1.5,
+  metalness:.7,
+  roughness:.2,
+  wireframe:true
+ })
+);
+group.add(core);
+
+// Inner glowing sphere
+const sphere = new THREE.Mesh(
+ new THREE.SphereGeometry(.65,32,32),
+ new THREE.MeshBasicMaterial({
+  color:0x00dfff,
+  wireframe:true
+ })
+);
+group.add(sphere);
+
+// Orbit rings
+for(let i=0;i<3;i++){
+ const ring = new THREE.Mesh(
+  new THREE.TorusGeometry(1.65+i*.25,.012,8,120),
+  new THREE.MeshBasicMaterial({
+   color:i===1?0x00ffbb:0x00aaff
+  })
+ );
+ ring.rotation.x=Math.PI/2+i*.5;
+ group.add(ring);
+}
+
+// Floating data particles
+const particleGeometry = new THREE.BufferGeometry();
+const positions = [];
+for(let i=0;i<500;i++){
+ positions.push(
+  (Math.random()-.5)*9,
+  (Math.random()-.5)*6,
+  (Math.random()-.5)*5
+ );
+}
+particleGeometry.setAttribute(
+ 'position',
+ new THREE.Float32BufferAttribute(positions,3)
+);
+const particles = new THREE.Points(
+ particleGeometry,
+ new THREE.PointsMaterial({
+  color:0x00cfff,size:.025,transparent:true,opacity:.8
+ })
+);
+scene.add(particles);
+
+// Animation
+function animate(){
+ requestAnimationFrame(animate);
+
+ core.rotation.x+=.003;
+ core.rotation.y+=.006;
+ sphere.rotation.y-=.008;
+ group.rotation.y+=.002;
+ particles.rotation.y+=.0005;
+
+ renderer.render(scene,camera);
+}
+animate();
+
+// Use ResizeObserver for accurate responsive sizing
+const resizeObserver = new ResizeObserver(() => {
+ const w = container.clientWidth;
+ const h = container.clientHeight;
+ if (w === 0 || h === 0) return;
+ camera.aspect = w / h;
+ camera.updateProjectionMatrix();
+ renderer.setSize(w, h);
+});
+resizeObserver.observe(container);
+
+// SHA-256 using browser Web Crypto API
+async function generateHash(){
+ const message=document.getElementById('input').value;
+ const output=document.getElementById('output');
+
+ output.textContent='Generating cryptographic hash...';
+
+ try{
+  const data=new TextEncoder().encode(message);
+  const hashBuffer=await crypto.subtle.digest('SHA-256',data);
+
+  const hashArray=Array.from(new Uint8Array(hashBuffer));
+  const hashHex=hashArray
+   .map(byte=>byte.toString(16).padStart(2,'0'))
+   .join('');
+
+  output.textContent=hashHex;
+ }catch(error){
+  output.textContent='Hash generation failed. Open this page through localhost.';
+ }
+}
+
+document.getElementById('generate')
+ .addEventListener('click',generateHash);
+
+generateHash();
+</script>
+
+<script type="module" src="./06-hashing-and-cryptography.js"></script>
+</body>
+</html>

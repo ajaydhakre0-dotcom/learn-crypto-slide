@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Types of Crypto: Volatile, Stable, Meme, RWA · learncrypto.online</title>
+<style>
+:root{--bg:#05050f;--accent:#00e5ff;--amber:#ffb020;--pink:#ff5ca8;--danger:#ff4d4d;--good:#22c55e;--ink:#03121f;--glass:rgba(6,16,36,.9);--font:'Calibri','Carlito','Segoe UI',Arial,sans-serif;--hi:'Nirmala UI','Noto Sans Devanagari','Mangal',sans-serif;color-scheme:dark}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%;overflow:hidden;background:var(--bg);color:#fff;font-family:var(--font)}
+#deck{position:fixed;inset:0;background:radial-gradient(circle at 82% 40%,rgba(0,119,255,.28),transparent 42%),radial-gradient(circle at 12% 85%,rgba(255,92,168,.12),transparent 45%),var(--bg)}
+#gl{position:absolute;inset:0;width:100%;height:100%}
+.slide{position:absolute;inset:0;z-index:5;display:flex;flex-direction:column;padding:calc(env(safe-area-inset-top,0px) + 70px) 5vw calc(env(safe-area-inset-bottom,0px) + 90px);overflow-y:auto;opacity:0;visibility:hidden;transform:translateX(5%);transition:opacity .5s,transform .5s,visibility 0s .5s}
+.slide.before{transform:translateX(-5%)}
+.slide.active{opacity:1;visibility:visible;transform:none;transition:opacity .5s,transform .5s}
+.inner{margin:auto 0;width:100%;max-width:1300px;align-self:center}
+.band{display:inline;padding:.1em .55em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.cy{background:var(--accent);color:var(--ink)}.am{background:var(--amber);color:var(--ink)}.pk{background:var(--pink);color:var(--ink)}.gd{background:var(--good);color:#04210f}.wh{background:#fff;color:#06142a}.gl{background:var(--glass)}.bl{background:linear-gradient(90deg,#0062e0,#00a6ff)}
+.title{font-size:clamp(28px,4.6vw,60px);font-weight:900;text-transform:uppercase;letter-spacing:.04em;line-height:1.7;margin-bottom:.5em}
+.h1{font-size:clamp(36px,7vw,92px);font-weight:900;line-height:1.3;margin-bottom:.15em}
+.lead{font-size:clamp(20px,2.8vw,36px);font-weight:600;line-height:1.8;margin-bottom:.5em}
+.hi{font-family:var(--hi);font-size:clamp(20px,2.6vw,32px);line-height:1.9;margin:.5em 0}
+.lbl{font-size:clamp(15px,1.9vw,24px);font-weight:700;letter-spacing:.2em;text-transform:uppercase;margin-bottom:.8em;line-height:1.9}
+.note{margin-top:14px;font-size:15px;opacity:.78;line-height:1.5}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:18px;align-items:start}
+.card{background:var(--glass);border:3px solid var(--c,var(--accent));border-radius:18px;padding:16px 20px}
+.card h3{font-size:clamp(20px,2.6vw,34px);font-weight:900;color:var(--c,var(--accent));text-transform:uppercase;letter-spacing:.05em;margin-bottom:.4em}
+.card li,.card p{font-size:clamp(17px,2vw,26px);font-weight:600;line-height:1.55;list-style:none}
+.stats{display:flex;flex-wrap:wrap;gap:12px;margin:.7em 0}
+.stat{background:var(--glass);border:2px solid var(--c,var(--accent));border-radius:16px;padding:.5em 1.1em;text-align:center;min-width:140px}
+.stat b{display:block;font-size:clamp(20px,2.8vw,38px);font-weight:900;color:var(--c,var(--accent));line-height:1.25}
+.stat span{font-size:clamp(13px,1.5vw,19px);font-weight:700;letter-spacing:.06em}
+.risk{display:flex;gap:6px;margin-top:8px}.risk i{flex:1;height:12px;border-radius:6px;background:rgba(255,255,255,.18)}.risk i.on{background:var(--c,var(--accent))}
+.gfx{background:rgba(6,16,36,.7);border:2px solid rgba(0,229,255,.45);border-radius:18px;padding:.5em}
+.gfx svg{display:block;width:100%;height:auto;max-height:42vh}
+svg text{font-family:var(--font);font-weight:800}
+.ln{stroke-dasharray:1;stroke-dashoffset:1}.slide.active .ln{animation:dr 2s .4s ease-out forwards}
+@keyframes dr{to{stroke-dashoffset:0}}
+table{width:100%;border-collapse:separate;border-spacing:6px;font-size:clamp(14px,1.8vw,24px);text-align:left}
+th,td{padding:.4em .7em;border-radius:10px;font-weight:700;line-height:1.35}
+th{color:var(--ink)}td.f{background:#fff;color:#06142a;font-weight:900}td.g{background:var(--glass)}
+.brand{position:fixed;top:calc(env(safe-area-inset-top,0px) + 12px);right:5vw;z-index:40;padding:.45em 1.1em;background:var(--accent);color:var(--ink);border-radius:50px;font-weight:800;letter-spacing:.05em;text-decoration:none;font-size:15px}
+.brand em{font-style:normal;color:#fff;background:var(--ink);padding:0 .3em;border-radius:5px}
+.nav{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 16px);transform:translateX(-50%);z-index:40;display:flex;align-items:center;gap:16px;padding:8px 14px;background:var(--glass);border:1px solid rgba(0,229,255,.45);border-radius:60px}
+.nav button{width:52px;height:52px;border:2px solid var(--accent);border-radius:50%;background:transparent;color:var(--accent);font-size:24px;font-weight:900;cursor:pointer}
+.nav button:disabled{opacity:.3}
+#c{min-width:4.6em;text-align:center;font-weight:900;letter-spacing:.1em}
+#bar{position:fixed;top:0;left:0;height:6px;width:0;z-index:60;background:linear-gradient(90deg,var(--accent),var(--good),var(--pink),var(--amber));transition:width .4s}
+@keyframes rise{from{opacity:0;translate:0 24px}to{opacity:1;translate:0 0}}
+.slide.active .inner>*,.slide.active .card,.slide.active .stat,.slide.active tr{animation:rise .6s calc(var(--i,0)*.09s) both}
+@media(prefers-reduced-motion:reduce){.slide.active *{animation:none!important}}
+</style>
+</head>
+<body>
+<div id="bar"></div>
+<a class="brand" href="https://learncrypto.online" target="_blank" rel="noopener">learn<em>crypto</em>.online</a>
+<div id="deck"><canvas id="gl" aria-hidden="true"></canvas>
+
+<section class="slide active"><div class="inner">
+<div class="lbl"><span class="band gl">CRYPTO BASICS · TYPES OF CRYPTO</span></div>
+<div class="h1"><span class="band cy">VOLATILE</span> <span class="band gd">STABLE</span></div>
+<div class="h1"><span class="band pk">MEME</span> <span class="band am">RWA</span></div>
+<p class="lead"><span class="band gl">4 kinds of crypto, 4 very different jobs</span></p>
+<p class="hi" lang="hi"><span class="band bl">अस्थिर कॉइन, स्टेबलकॉइन, मीम कॉइन और RWA टोकन: फ़र्क़ क्या है?</span></p>
+</div></section>
+
+<section class="slide"><div class="inner">
+<div class="title"><span class="band wh">The 4 Types at a Glance</span></div>
+<div class="grid">
+<div class="card"><h3>📈 Volatile coins</h3><p>Price moves with demand. Example: <b>BTC</b> (also ETH, SOL).</p></div>
+<div class="card" style="--c:var(--good)"><h3>⚖ Stablecoins</h3><p>Tries to hold a fixed price, usually $1. <b>USDT, USDC, DAI</b>.</p></div>
+<div class="card" style="--c:var(--pink)"><h3>🐶 Meme coins</h3><p>Powered by jokes, hype and community. Dogecoin, PEPE.</p></div>
+<div class="card" style="--c:var(--amber)"><h3>🏠 RWA tokens</h3><p>Digital claims on real assets: gold (<b>PAXG</b>), stocks (<b>Tesla TSLAx</b>), bonds, property.</p></div>
+</div></div></section>
+
+<section class="slide"><div class="inner">
+<div class="title"><span class="band cy">Volatile Coins (Unstable)</span></div>
+<div class="grid">
+<div class="card"><h3>What they are</h3><ul><li>• Native coins of blockchains</li><li>• Main example: <b>₿ BTC</b> (Bitcoin)</li><li>• Others: ETH, SOL</li><li>• Price set by buyers and sellers 24/7</li></ul></div>
+<div class="card"><h3>Why they swing</h3><ul><li>• News, regulation, adoption</li><li>• Leverage and big holders</li><li>• Thin liquidity, global trading</li></ul></div>
+<div class="card" style="--c:var(--amber)"><h3>Uses</h3><ul><li>• Pay network fees (gas)</li><li>• Long-term holding</li><li>• Securing the network (staking)</li></ul><div class="risk" style="--c:var(--amber)"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></div></div>
+</div></div></section>
+
+<section class="slide"><div class="inner">
+<div class="title"><span class="band gd">Stablecoins: A Fixed Price</span></div>
+<div class="grid">
+<div class="gfx"><svg viewBox="0 0 600 240" role="img" aria-label="A volatile coin price zigzags while a stablecoin stays flat at one dollar">
+<line x1="20" y1="120" x2="580" y2="120" stroke="#22c55e" stroke-width="3" stroke-dasharray="8 8" opacity=".5"/>
+<path class="ln" pathLength="1" d="M20 150L70 90L110 170L170 60L220 140L280 40L330 180L390 80L440 200L500 70L580 130" stroke="#00e5ff" stroke-width="6" fill="none" stroke-linejoin="round"/>
+<path class="ln" pathLength="1" d="M20 120H580" stroke="#22c55e" stroke-width="8" fill="none"/>
+<text x="30" y="30" font-size="24" fill="#00e5ff">Volatile coin</text><text x="30" y="226" font-size="24" fill="#22c55e">Stablecoin ≈ $1</text></svg></div>
+<div class="card" style="--c:var(--good)"><h3>3 ways to hold the peg</h3><ul><li>• <b>Fiat-backed:</b> cash and T-bills in reserve (USDT, USDC)</li><li>• <b>Crypto-backed:</b> over-collateralized (DAI)</li><li>• <b>Algorithmic:</b> code and incentives only</li></ul></div>
+<div class="card" style="--c:var(--danger)"><h3>Risks</h3><ul><li>• Depeg if reserves are weak</li><li>• Issuer and regulation risk</li><li>• TerraUSD (algorithmic) collapsed in May 2022</li></ul></div>
+</div></div></section>
+
+<section class="slide"><div class="inner">
+<div class="title"><span class="band gd">Stablecoin Names: USDT · USDC · DAI</span></div>
+<div class="grid">
+<div class="card" style="--c:var(--good)"><h3>USDT · Tether</h3><p><span class="band am">FIAT-BACKED</span></p><ul><li>• Most traded stablecoin</li><li>• Used for trading pairs and transfers</li><li>• You trust the issuer's reserves</li></ul></div>
+<div class="card" style="--c:var(--good)"><h3>USDC · Circle</h3><p><span class="band am">FIAT-BACKED</span></p><ul><li>• Reserves in cash and short-term US Treasuries</li><li>• Regulated issuer, regular reserve reports</li><li>• Popular in DeFi and payments</li></ul></div>
+<div class="card" style="--c:var(--good)"><h3>DAI · MakerDAO</h3><p><span class="band cy">CRYPTO-BACKED</span></p><ul><li>• Users lock crypto in smart contracts to mint it</li><li>• Over-collateralized, no bank holds it</li><li>• Now part of the Sky ecosystem</li></ul></div>
+</div>
+<p class="hi" lang="hi"><span class="band bl">तीनों का लक्ष्य $1 है, पर सहारा अलग-अलग है।</span></p>
+</div></section>
+
+<section class="slide"><div class="inner">
+<div class="title"><span class="band pk">Meme Coins</span></div>
+<div class="grid">
+<div class="card" style="--c:var(--pink)"><h3>What they are</h3><ul><li>• Value comes from hype and community</li><li>• Dogecoin began in 2013 as a joke</li><li>• Others: Shiba Inu, PEPE and thousands more</li></ul></div>
+<div class="card" style="--c:var(--pink)"><h3>Why they pump</h3><ul><li>• Social media and influencers</li><li>• Cheap price, "get rich" stories</li><li>• FOMO buying</li></ul></div>
+<div class="card" style="--c:var(--danger)"><h3>Biggest risks</h3><ul><li>• Rug pulls and scams</li><li>• Few real uses</li><li>• Can drop 90%+ fast</li></ul><div class="risk" style="--c:var(--danger)"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div></div>
+</div></div></section>
+
+<section class="slide"><div class="inner">
+<div class="title"><span class="band am">RWA Tokens: Real-World Assets</span></div>
+<div class="grid">
+<div class="card" style="--c:var(--amber)"><h3>What they are</h3><p>A token that represents a real asset, such as government bonds, gold, real estate or private credit, with a legal claim behind it.</p></div>
+<div class="card" style="--c:var(--good)"><h3>Why people like them</h3><ul><li>• Trade 24/7</li><li>• Fractional ownership</li><li>• Faster settlement, less paperwork</li></ul></div>
+<div class="card" style="--c:var(--danger)"><h3>Watch out</h3><ul><li>• You trust the issuer and custodian</li><li>• Laws differ by country</li><li>• Token may be hard to sell</li></ul></div>
+</div></div></section>
+
+<section class="slide"><div class="inner">
+<div class="title"><span class="band am">RWA Names: PAXG · Tesla (TSLAx)</span></div>
+<div class="grid">
+<div class="card" style="--c:var(--amber)"><h3>🥇 PAXG · Gold</h3><ul><li>• Issued by Paxos</li><li>• 1 token = 1 fine troy ounce of vaulted London Good Delivery gold</li><li>• Can be split into tiny fractions</li><li>• Redeemable for physical gold (large minimums and fees)</li><li>• Price follows gold, so it still moves</li></ul></div>
+<div class="card"><h3>🚗 TSLAx · Tesla</h3><ul><li>• Tesla "xStock" by Backed (launched on Solana, Jun 2025)</li><li>• 1 token backed by 1 real Tesla share in custody</li><li>• Tracks the TSLA price, trades 24/7</li><li>• A tracker: no voting or shareholder rights</li><li>• Not for US persons</li></ul></div>
+<div class="card" style="--c:var(--danger)"><h3>Watch out</h3><ul><li>• Not pegged to $1: both swing with their asset</li><li>• You trust the issuer and custodian</li><li>• Check if your country is allowed</li></ul></div>
+</div>
+<p class="hi" lang="hi"><span class="band bl">PAXG = टोकन में सोना · TSLAx = टोकन में टेस्ला शेयर की कीमत</span></p>
+</div></section>
+
+<section class="slide"><div class="inner">
+<div class="title"><span class="band wh">Compare All 4</span></div>
+<table>
+<tr><th style="background:#fff"></th><th style="background:var(--accent)">Volatile</th><th style="background:var(--good)">Stable</th><th style="background:var(--pink)">Meme</th><th style="background:var(--amber)">RWA</th></tr>
+<tr><td class="f">Price</td><td class="g">Moves a lot</td><td class="g">Pegged ~$1</td><td class="g">Wild swings</td><td class="g">Tracks the asset</td></tr>
+<tr><td class="f">Backed by</td><td class="g">Network demand</td><td class="g">Reserves / collateral</td><td class="g">Hype</td><td class="g">Real assets</td></tr>
+<tr><td class="f">Main use</td><td class="g">Fees, holding</td><td class="g">Payments, trading</td><td class="g">Speculation</td><td class="g">On-chain finance</td></tr>
+<tr><td class="f">Examples</td><td class="g">BTC</td><td class="g">USDT, USDC, DAI</td><td class="g">DOGE, PEPE</td><td class="g">PAXG, TSLAx, tokenized bonds</td></tr>
+<tr><td class="f">Risk</td><td class="g">Medium–High</td><td class="g">Low–Medium</td><td class="g">Very high</td><td class="g">Medium</td></tr>
+</table>
+<p class="hi" lang="hi"><span class="band bl">पहचानें: यह कॉइन किस काम के लिए बना है और उसे क्या सहारा देता है?</span></p>
+<p class="note">Educational content, not financial advice. Rules and taxes differ by country, so check your local regulations.</p>
+</div></section>
+</div>
+<nav class="nav"><button id="p" aria-label="Previous">‹</button><div id="c">1 / 8</div><button id="n" aria-label="Next">›</button></nav>
+<script>
+(()=>{const S=[...document.querySelectorAll('.slide')],p=document.getElementById('p'),n=document.getElementById('n'),c=document.getElementById('c'),b=document.getElementById('bar');let i=0;
+S.forEach(s=>s.querySelectorAll('.inner>*,.card,.stat,tr').forEach((e,k)=>e.style.setProperty('--i',k)));
+function go(k){i=Math.max(0,Math.min(S.length-1,k));S.forEach((s,j)=>{s.classList.toggle('active',j===i);s.classList.toggle('before',j<i)});p.disabled=!i;n.disabled=i===S.length-1;c.textContent=(i+1)+' / '+S.length;b.style.width=((i+1)/S.length*100)+'%';try{history.replaceState(null,'','#'+(i+1))}catch(e){}}
+p.onclick=()=>go(i-1);n.onclick=()=>go(i+1);
+addEventListener('keydown',e=>{if(['ArrowRight','ArrowDown','PageDown',' '].includes(e.key)){e.preventDefault();go(i+1)}else if(['ArrowLeft','ArrowUp','PageUp'].includes(e.key)){e.preventDefault();go(i-1)}});
+let x=0;document.addEventListener('touchstart',e=>x=e.touches[0].clientX,{passive:true});document.addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-x;if(Math.abs(d)>50)go(i+(d<0?1:-1))},{passive:true});
+const h=parseInt(location.hash.slice(1),10);go(isNaN(h)?0:h-1)})();
+(()=>{const cv=document.getElementById('gl'),x=cv.getContext('2d');let W,H;
+function rs(){const d=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;cv.width=W*d;cv.height=H*d;x.setTransform(d,0,0,d,0,0)}
+rs();addEventListener('resize',rs);
+const V=[[-1,-1,-1],[1,-1,-1],[1,1,-1],[-1,1,-1],[-1,-1,1],[1,-1,1],[1,1,1],[-1,1,1]],E=[[0,1],[1,2],[2,3],[3,0],[4,5],[5,6],[6,7],[7,4],[0,4],[1,5],[2,6],[3,7]],R=(a,b)=>a+Math.random()*(b-a),K=['0,229,255','34,197,94','255,92,168','255,176,32'];
+const C=Array.from({length:8},(_,i)=>({x:R(0,1),y:R(0,1),z:R(.4,1),s:R(14,40),ax:R(0,6),ay:R(0,6),vx:R(-.012,.012),vy:R(-.012,.012),ph:R(0,6),col:K[i%4]}));
+const P=Array.from({length:16},()=>({x:R(0,1),y:R(0,1),v:R(.0004,.002)}));
+const B=Array.from({length:4},()=>({x:R(0,1),y:R(0,1),r:R(18,36),ph:R(0,6),sp:R(.0006,.0016)}));
+function draw(t){x.clearRect(0,0,W,H);
+P.forEach(p=>{p.y-=p.v;if(p.y<0)p.y=1;x.fillStyle='rgba(0,229,255,.22)';x.fillRect(p.x*W,p.y*H,2,2)});
+B.forEach(b=>{const cx=b.x*W+Math.sin(t/2500+b.ph)*34,cy=b.y*H+Math.cos(t/2000+b.ph)*40,f=Math.abs(Math.cos(t*b.sp+b.ph));x.save();x.shadowColor='#f7931a';x.shadowBlur=10;x.fillStyle='rgba(247,147,26,.1)';x.strokeStyle='rgba(247,147,26,.4)';x.lineWidth=3;x.beginPath();x.ellipse(cx,cy,b.r*(.2+.8*f),b.r,0,0,7);x.fill();x.stroke();x.restore();if(f>.45){x.save();x.translate(cx,cy);x.scale(f,1);x.fillStyle='rgba(255,200,110,.55)';x.font='900 '+b.r*1.2+'px Arial';x.textAlign='center';x.textBaseline='middle';x.fillText('₿',0,0);x.restore()}});
+C.forEach(c=>{c.ax+=c.vx;c.ay+=c.vy;const cx=c.x*W+Math.sin(t/1800+c.ph)*28,cy=c.y*H+Math.cos(t/2200+c.ph)*28,s=c.s*c.z;
+const q=V.map(([a,b,d])=>{const y1=b*Math.cos(c.ax)-d*Math.sin(c.ax),z1=b*Math.sin(c.ax)+d*Math.cos(c.ax),x2=a*Math.cos(c.ay)+z1*Math.sin(c.ay),z2=-a*Math.sin(c.ay)+z1*Math.cos(c.ay),k=1/(1+z2*.18);return[cx+x2*s*k,cy+y1*s*k]});
+x.strokeStyle='rgba('+c.col+','+(.1+.12*c.z)+')';x.lineWidth=1.5;x.beginPath();E.forEach(([a,b])=>{x.moveTo(q[a][0],q[a][1]);x.lineTo(q[b][0],q[b][1])});x.stroke()})}
+if(matchMedia('(prefers-reduced-motion: reduce)').matches)draw(0);else(function L(t){draw(t);requestAnimationFrame(L)})(0)})();
+</script>
+</body>
+</html>
